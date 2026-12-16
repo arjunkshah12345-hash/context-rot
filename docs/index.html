@@ -189,21 +189,21 @@
 
     <section class="tldr">
       <p class="label">TL;DR</p>
-      <p><strong>Isolated KV chunks fail when the long context holds look-alike entities</strong>, because their keys were never written to discriminate against competitors. Target-aware contrast prefixes repair that damage in controlled transplants; a fully query-agnostic end-to-end pipeline still leaves a large gap to full prefill.</p>
+      <p><strong>Isolated KV chunks fail when the long context holds look-alike entities</strong>, because their write-time representations were never shaped against competitors (with a key/value-consistency caveat on key-only transplants). Target-aware contrast prefixes repair that damage in controlled transplants; a fully query-agnostic end-to-end pipeline still leaves a large gap to full prefill.</p>
     </section>
 
     <section class="abstract">
       <p class="label">Abstract</p>
-      <p>Serving systems increasingly reuse key–value (KV) caches computed for a chunk of text <em>in isolation</em> and later spliced into a long context. Existing repairs treat the resulting accuracy loss as a generic distribution shift, fixing it by recomputing tokens, patching the cache, or adding a shared prefix. Using RoPE-corrected KV transplants in three open models (Qwen2.5-1.5B/3B, Granite-3.3-2B), we show that the loss is not generic. (i) Long-context retrieval itself barely degrades (94–100% at 30k tokens), and reading a block’s long-context KV from a short position is harmless: the damage is entirely <em>write-time</em>, carried mainly by the keys of later layers. (ii) It appears almost only when the context contains look-alike entities (records sharing the target’s first or last name). (iii) An offline per-layer mean-shift correction repairs chunks encoded after ≥500 tokens of same-genre text but makes isolated chunks <em>worse</em> and does not transfer across genres. (iv) What restores accuracy is not prefix length or genre but whether the prefix contains <em>competitors of the chunk’s own entities</em>: a 2k-token prefix of records with unrelated names recovers 4–35% accuracy, while one whose names collide with the target’s recovers 31–100% (92–100% with a calibrated shift), matching full recomputation. (v) Accuracy rises monotonically with the fraction of competitors, and the competitors must cover <em>both</em> ways the target can be confused; first-name-only or last-name-only look-alikes fail. (vi) 250 tokens (about 25 lines) of competitors suffice when they target one entity, whereas spreading them across all entities in a chunk recovers only 19–77%. A chunk’s keys thus encode <em>how it differs from what came before it</em>. Target-aware contrast prefixes repair write-time damage in controlled transplants, but in a fully query-agnostic end-to-end setting a contrast prefix is no better than an unrelated prefix of the same length, a mean-shift correction does not transfer, and a large gap to full prefill remains.</p>
+      <p>Serving systems increasingly reuse key–value (KV) caches computed for a chunk of text <em>in isolation</em> and later spliced into a long context. Existing repairs treat the resulting accuracy loss as a generic distribution shift, fixing it by recomputing tokens, patching the cache, or adding a shared prefix. On a synthetic name→city retrieval task with single-token answers, using RoPE-corrected KV transplants in three open 1.5–3B models (Qwen2.5-1.5B/3B, Granite-3.3-2B), we show that the loss is not generic in this setting. (i) Long-context retrieval itself barely degrades (94–100% at 30k tokens), and reading a block’s long-context KV from a short position is harmless: under these transplants the damage is <em>write-time</em>, with isolated key transplants (mixed with native values) failing most sharply in later layers—subject to a key/value consistency caveat. (ii) It appears almost only when the context contains look-alike entities (records sharing the target’s first or last name). (iii) An offline per-layer mean-shift correction repairs chunks encoded after ≥500 tokens of same-genre text but makes isolated chunks <em>worse</em> and does not transfer across genres. (iv) What restores accuracy is not prefix length or genre but whether the prefix contains <em>competitors of the chunk’s own entities</em>: a 2k-token prefix of records with unrelated names recovers 4–35% accuracy, while one whose names collide with the target’s recovers 31–100% (92–100% with a calibrated shift), matching full recomputation. (v) Accuracy rises monotonically with the fraction of competitors, and the competitors must cover <em>both</em> ways the target can be confused; first-name-only or last-name-only look-alikes fail. (vi) 250 tokens (about 25 lines) of competitors suffice when they target one entity, whereas spreading them across all entities in a chunk recovers only 19–77%. Target-aware contrast prefixes repair write-time damage in controlled transplants, but in a fully query-agnostic end-to-end setting a contrast prefix is no better than an unrelated prefix of the same length, a mean-shift correction does not transfer, and a large gap to full prefill remains.</p>
     </section>
 
     <section class="findings">
       <p class="label">Key findings</p>
       <ol>
-        <li><strong>Write-time, key-borne damage.</strong> Full long-context accuracy stays at 0.94–1.00 at 30k tokens; reading long-written KV from short positions is nearly free (0.91–1.00). Writing the block with no prefix drops accuracy to 0.28–0.50; transplanting only keys drops it to 0.03.</li>
-        <li><strong>Competitors, not length or genre.</strong> A 2k-token prefix of unrelated-name records recovers 4–35% raw accuracy; colliding names recover 31–100% (92–100% with a calibrated shift).</li>
-        <li><strong>Dose and structure matter.</strong> With a calibrated shift, accuracy rises monotonically with competitor fraction (e.g. Qwen2.5-1.5B 30k: 0.23 → 0.96 as <em>p</em> goes 0 → 1). First-name-only or last-name-only prefixes fail relative to mixed competitors (0.96–1.00).</li>
-        <li><strong>End-to-end gap remains.</strong> On near contexts, CONTRAST reaches 0.38 vs ISO 0.17, but FULL is still 0.69; clean FULL is 0.97 vs ISO 0.50. Query-agnostic chunked reuse leaves a large gap (near ≤0.42, clean ≤0.66).</li>
+        <li><strong>Write-time damage (with a K/V caveat).</strong> Full long-context accuracy stays at 0.94–1.00 at 30k tokens; reading long-written KV from short positions is nearly free (0.91–1.00). Writing the block with no prefix drops accuracy to 0.28–0.50; transplanting only keys with native values drops it to 0.03—worse than isolating both, so the key-only failure is not a pure key attribution.</li>
+        <li><strong>Competitors, not length or genre.</strong> A 2k-token prefix of unrelated-name records recovers 4–35% raw accuracy; colliding names recover 31–100% (92–100% with a calibrated shift). Both name halves and dose matter; spreading competitors dilutes the repair.</li>
+        <li><strong>End-to-end gap remains.</strong> On near contexts, CONTRAST reaches 0.38 vs ISO 0.17 (McNemar <em>p</em>=0.021), but is no better than RAND (McNemar <em>p</em>=0.815); FULL is still 0.69 (vs ISO McNemar <em>p</em>=1.6×10<sup>−6</sup>). Mean-shift corrections do not transfer to fully chunked inference.</li>
+        <li><strong>Positioning.</strong> CacheBlend/EPIC repair via selective recomputation; Peng et al. (arXiv:2611.06397) study distractor structure and repair budgets. We add write/read localization and competitor-structure ablations on synthetic name→city retrieval—not a matched-compute serving baseline.</li>
       </ol>
     </section>
 
@@ -230,7 +230,7 @@
     </figure>
 
     <h2>End-to-end results</h2>
-    <p class="note">Query-agnostic chunk encoding on Qwen2.5-1.5B-Instruct (~8k tokens, 40 entities/chunk). FULL is ordinary prefill. TRUE uses each chunk’s real preceding text (†near: 12/16 subset). +shift: per-layer mean correction calibrated on 8 near samples.</p>
+    <p class="note">Query-agnostic chunk encoding on Qwen2.5-1.5B-Instruct (~8k tokens, 40 entities/chunk). FULL is ordinary prefill. TRUE† is a pipeline sanity check on <em>n</em>=16 near samples only (12/16 correct); validating TRUE on the full near set is future work. +shift: per-layer mean correction calibrated on 8 near samples. Brackets are 95% Wilson intervals. Paired McNemar tests replace earlier Fisher <em>p</em>-values for these comparisons.</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -247,19 +247,24 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td>FULL</td><td>0.69</td><td>—</td><td>0.97</td><td>—</td></tr>
-          <tr><td>TRUE</td><td>0.75†</td><td>—</td><td>—</td><td>—</td></tr>
-          <tr><td>ISO</td><td>0.17</td><td>0.04</td><td>0.50</td><td>0.16</td></tr>
-          <tr><td>SHARED</td><td>0.35</td><td>0.12</td><td>0.56</td><td>0.38</td></tr>
-          <tr><td>CONTRAST</td><td>0.38</td><td>0.42</td><td>0.56</td><td>0.56</td></tr>
-          <tr><td>RAND</td><td>0.33</td><td>0.21</td><td>0.66</td><td>0.59</td></tr>
+          <tr><td>FULL</td><td>0.69 [0.55,0.80]</td><td>—</td><td>0.97 [0.84,0.99]</td><td>—</td></tr>
+          <tr><td>TRUE</td><td>0.75† [0.51,0.90]</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>ISO</td><td>0.17 [0.09,0.30]</td><td>0.04</td><td>0.50 [0.34,0.66]</td><td>0.16</td></tr>
+          <tr><td>SHARED</td><td>0.35 [0.23,0.50]</td><td>0.12</td><td>0.56 [0.39,0.72]</td><td>0.38</td></tr>
+          <tr><td>CONTRAST</td><td>0.38 [0.25,0.52]</td><td>0.42</td><td>0.56 [0.39,0.72]</td><td>0.56</td></tr>
+          <tr><td>RAND</td><td>0.33 [0.22,0.47]</td><td>0.21</td><td>0.66 [0.48,0.80]</td><td>0.59</td></tr>
         </tbody>
       </table>
     </div>
 
+
+    <section class="findings">
+      <p class="label">Related work (positioning)</p>
+      <p>Lost in the Middle (Liu et al., arXiv:2307.03172) and Chroma’s Context Rot report (Hong et al., 2025) study long-context reading. CacheBlend (Yao et al., arXiv:2405.16444) and EPIC (Hu et al., arXiv:2410.15332) repair non-prefix reuse by selective recomputation. Peng et al. (arXiv:2611.06397) study distractor structure and where a KV-repair budget should go. SurroKV (anonymous ICLR 2027; no public arXiv ID) encodes chunks behind a fixed surrogate preceding context. This paper’s contribution is mechanistic localization and competitor-structure ablations on synthetic retrieval—not a new recomputation or surrogate serving method.</p>
+    </section>
     <section class="limits">
       <p class="label">Limitations</p>
-      <p>Synthetic single-fact retrieval with single-token answers; three models of 1.5–3B parameters for the transplant study, and a single model (Qwen2.5-1.5B-Instruct, CPU fp32) for the end-to-end test; 32–48 evaluation samples per cell; the end-to-end shift is calibrated on only 8 near samples. Competitor generation here uses the task’s known name structure; real corpora would need an entity linker or a model to propose look-alikes. Natural-language RAG benchmarks with entity-dense documents and larger models are future work. Transplant “with shift” numbers use a mean shift calibrated on held-out samples of the same configuration, so they are an upper bound on what an offline correction achieves.</p>
+      <p>Synthetic name→city retrieval only, with single-token answers and no natural-language documents; 1.5–3B models for transplants and a single 1.5B model for end-to-end; TRUE sanity check on only 16 near samples; no matched-compute comparison against CacheBlend, EPIC, or SurroKV. Competitor generation uses the task’s known name structure. Accuracy figures include 95% Wilson intervals; end-to-end significance uses paired McNemar / Wilcoxon. Transplant “with shift” numbers are an upper bound on offline correction.</p>
     </section>
 
     <section class="cite">
