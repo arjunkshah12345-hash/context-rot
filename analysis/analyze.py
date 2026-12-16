@@ -99,13 +99,46 @@ def models_in(exp):
     return [m for m in MODEL_ORDER if m in seen]
 
 
-def grouped_bars(ax, groups, series, values, labels, colors=None):
-    n = len(series); width = 0.8 / n
+def wilson_ci(p, n, z=1.96):
+    """95% Wilson score interval for a binomial proportion."""
+    if n is None or n <= 0 or p is None:
+        return (None, None)
+    den = 1.0 + z * z / n
+    center = (p + z * z / (2 * n)) / den
+    half = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / den
+    return (max(0.0, center - half), min(1.0, center + half))
+
+
+# Per-condition evaluation counts from results/*/log.txt and JSON `n` fields.
+N_BY_EXP = {"exp2": 32, "exp3": 32, "exp4": 48, "exp5": 48, "exp6": 48, "exp7": 48}
+
+
+def yerr_wilson(p, n):
+    lo, hi = wilson_ci(p, n)
+    if lo is None:
+        return None
+    return [[p - lo], [hi - p]]
+
+
+def grouped_bars(ax, groups, series, values, labels, colors=None, n=None):
+    ns = len(series); width = 0.8 / ns
     for j, s in enumerate(series):
-        xs = [i + (j - (n - 1) / 2) * width for i in range(len(groups))]
+        xs = [i + (j - (ns - 1) / 2) * width for i in range(len(groups))]
         ys = [values.get((g, s)) for g in groups]
-        ax.bar([x for x, y in zip(xs, ys) if y is not None], [y for y in ys if y is not None],
-               width * 0.92, color=(colors or SERIES)[j], label=labels[j])
+        plot_x, plot_y, yerr = [], [], [[], []]
+        for x, y in zip(xs, ys):
+            if y is None:
+                continue
+            plot_x.append(x); plot_y.append(y)
+            if n:
+                lo, hi = wilson_ci(y, n)
+                yerr[0].append(max(0.0, y - lo)); yerr[1].append(max(0.0, hi - y))
+        kwargs = dict(color=(colors or SERIES)[j], label=labels[j],
+                      error_kw=dict(ecolor=INK, lw=0.8, capsize=2))
+        if n and plot_y:
+            ax.bar(plot_x, plot_y, width * 0.92, yerr=yerr, **kwargs)
+        else:
+            ax.bar(plot_x, plot_y, width * 0.92, color=(colors or SERIES)[j], label=labels[j])
     ax.set_xticks(range(len(groups))); ax.set_ylim(0, 1.05); ax.set_ylabel("accuracy")
 
 
@@ -115,29 +148,44 @@ if ms:
     conds = [("long", "full long context"), ("R", "read short (long-written KV)"),
              ("A", "written w/ other same-length prefix"), ("W", "written w/o prefix"),
              ("W_K", "…keys only"), ("W_V", "…values only")]
+    n1 = N_BY_EXP["exp2"]
     fig, axes = plt.subplots(1, len(ms), figsize=(3.2 * len(ms), 2.8), sharey=True, squeeze=False)
     for ax, m in zip(axes[0], ms):
         Lmax = max(r["L"] for r in rows if r["exp"] == "exp2" and r["model"] == m and r["kind"] == "near")
         vals = [get(exp="exp2", model=m, kind="near", L=Lmax, cond=c) for c, _ in conds]
-        ax.bar(range(len(conds)), [v or 0 for v in vals], 0.7,
-               color=[SERIES[0], SERIES[0], SERIES[0], SERIES[1], SERIES[1], SERIES[1]])
+        ys = [v or 0 for v in vals]
+        yerr = [[], []]
+        for y in ys:
+            lo, hi = wilson_ci(y, n1)
+            yerr[0].append(max(0.0, y - lo)); yerr[1].append(max(0.0, hi - y))
+        ax.bar(range(len(conds)), ys, 0.7,
+               color=[SERIES[0], SERIES[0], SERIES[0], SERIES[1], SERIES[1], SERIES[1]],
+               yerr=yerr, error_kw=dict(ecolor=INK, lw=0.8, capsize=2))
         ax.set_xticks(range(len(conds))); ax.set_xticklabels([c for c, _ in conds], rotation=0)
         ax.set_title(f"{m}  (L={Lmax // 1000}k)", color=INK); ax.set_ylim(0, 1.05)
     axes[0][0].set_ylabel("accuracy")
-    fig.text(0.5, -0.08, "  ·  ".join(f"{c}: {d}" for c, d in conds), ha="center", color=MUTED, fontsize=7)
+    fig.text(0.5, -0.08, "  ·  ".join(f"{c}: {d}" for c, d in conds) + f"  ·  95% Wilson CI (n={n1})",
+             ha="center", color=MUTED, fontsize=7)
     fig.savefig(os.path.join(OUT, "fig1_decomposition.pdf")); fig.savefig(os.path.join(OUT, "fig1_decomposition.png"))
     plt.close(fig)
 
 # Fig 2 (exp3): accuracy vs source-prefix length, raw vs mean-shift (near task, LT=30000, target-line scope)
 ms = models_in("exp3")
 if ms:
+    n3 = N_BY_EXP["exp3"]
     fig, axes = plt.subplots(1, len(ms), figsize=(3.2 * len(ms), 2.6), sharey=True, squeeze=False)
     for ax, m in zip(axes[0], ms):
         for j, (mode, lab) in enumerate([("raw", "raw transplant"), ("shift", "+ offline mean shift")]):
             pts = sorted((int(r["cond"][1:]), r["acc"]) for r in rows if r["exp"] == "exp3" and r["model"] == m
                          and r["kind"] == "near" and r["L"] == 30000 and r["scope"] == "tgt" and r["mode"] == mode)
             if pts:
-                ax.plot([p[0] for p in pts], [p[1] for p in pts], "-o", color=SERIES[j], lw=2, ms=4, label=lab)
+                xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+                yerr = [[], []]
+                for y in ys:
+                    lo, hi = wilson_ci(y, n3)
+                    yerr[0].append(max(0.0, y - lo)); yerr[1].append(max(0.0, hi - y))
+                ax.errorbar(xs, ys, yerr=yerr, fmt="-o", color=SERIES[j], lw=2, ms=4, label=lab,
+                            ecolor=SERIES[j], elinewidth=0.8, capsize=2)
         ax.set_xscale("symlog", linthresh=500); ax.set_xticks([0, 500, 2000, 8000, 16000])
         ax.set_xticklabels(["0", "500", "2k", "8k", "16k"]); ax.set_title(m, color=INK)
         ax.set_xlabel("source prefix tokens")
@@ -157,7 +205,8 @@ if ms:
             ax = axes[row][col]
             vals = {(c, mo): get(exp="exp5", model=m, kind="near", L=L, cond=c, scope="tgt", mode=mo)
                     for c, _ in conds for mo in ["raw", "own"]}
-            grouped_bars(ax, [c for c, _ in conds], ["raw", "own"], vals, ["raw", "+ calibrated shift"])
+            grouped_bars(ax, [c for c, _ in conds], ["raw", "own"], vals, ["raw", "+ calibrated shift"],
+                         n=N_BY_EXP["exp5"])
             ax.set_xticklabels([d for _, d in conds], fontsize=7)
             lg = get(exp="exp5", model=m, kind="near", L=L, cond="LONG")
             if lg is not None:
@@ -181,15 +230,21 @@ if ms:
                 pts = [(p, get(exp="exp6", model=m, kind="near", L=L, cond=c, scope="tgt", mode=mode)) for c, p in dose]
                 pts = [(p, a) for p, a in pts if a is not None]
                 if pts:
-                    ax.plot([p for p, _ in pts], [a for _, a in pts], ls, marker="o" if mode == "own" else None,
-                            color=SERIES[MODEL_ORDER.index(m)], lw=2 if mode == "own" else 1.2, ms=4, label=m + lab)
+                    xs, ys = [p for p, _ in pts], [a for _, a in pts]
+                    yerr = [[], []]
+                    for y in ys:
+                        lo, hi = wilson_ci(y, N_BY_EXP["exp6"])
+                        yerr[0].append(max(0.0, y - lo)); yerr[1].append(max(0.0, hi - y))
+                    ax.errorbar(xs, ys, yerr=yerr, fmt=ls + ("o" if mode == "own" else ""),
+                                color=SERIES[MODEL_ORDER.index(m)], lw=2 if mode == "own" else 1.2, ms=4,
+                                label=m + lab, ecolor=SERIES[MODEL_ORDER.index(m)], elinewidth=0.7, capsize=2)
         ax.set_xscale("symlog", linthresh=0.02); ax.set_xticks([0, .02, .1, .3, 1])
         ax.set_xticklabels(["0", ".02", ".1", ".3", "1"]); ax.set_ylim(0, 1.05)
         ax.set_xlabel("fraction of competing-name lines", fontsize=8); ax.set_title(f"{L // 1000}k: dose", color=INK)
         vals = {(c, m): get(exp="exp6", model=m, kind="near", L=L, cond=c, scope="tgt", mode="own")
                 for c in ["FIRST", "LAST", "P100"] for m in ms}
         grouped_bars(bx, ["FIRST", "LAST", "P100"], ms, {(c, m): v for (c, m), v in vals.items()}, ms,
-                     [SERIES[MODEL_ORDER.index(m)] for m in ms])
+                     [SERIES[MODEL_ORDER.index(m)] for m in ms], n=N_BY_EXP["exp6"])
         bx.set_xticklabels(["first\nonly", "last\nonly", "both"], fontsize=7); bx.set_ylabel("")
         bx.set_title(f"{L // 1000}k: which name", color=INK)
     axes[0].set_ylabel("accuracy (target-line transplant)"); axes[0].legend(fontsize=6, loc="upper left")
@@ -258,8 +313,14 @@ if ms:
                 pts = [(n, get67(model=m, kind="near", L=L, cond=fam + suf, scope="block", mode="own")) for suf, n in lens]
                 pts = [(n, a) for n, a in pts if a is not None]
                 if pts:
-                    ax.plot([n for n, _ in pts], [a for _, a in pts], ls, marker="o", color=SERIES[MODEL_ORDER.index(m)], lw=2, ms=4,
-                            label=f"{m} · {'target-aware' if fam == 'P100' else 'query-agnostic'}")
+                    xs, ys = [n for n, _ in pts], [a for _, a in pts]
+                    yerr = [[], []]
+                    for y in ys:
+                        lo, hi = wilson_ci(y, N_BY_EXP["exp7"])
+                        yerr[0].append(max(0.0, y - lo)); yerr[1].append(max(0.0, hi - y))
+                    ax.errorbar(xs, ys, yerr=yerr, fmt=ls + "o", color=SERIES[MODEL_ORDER.index(m)], lw=2, ms=4,
+                                label=f"{m} · {'target-aware' if fam == 'P100' else 'query-agnostic'}",
+                                ecolor=SERIES[MODEL_ORDER.index(m)], elinewidth=0.7, capsize=2)
             s0 = get67(model=m, kind="near", L=L, cond="S0", scope="block", mode="own")
             if s0 is not None:
                 ax.scatter([150], [s0], color=SERIES[MODEL_ORDER.index(m)], marker="x", s=30)
