@@ -1,0 +1,58 @@
+model Qwen/Qwen2.5-1.5B-Instruct torch 2.11.0+cu130
+layers 28 heads 12 head_dim 128
+single-token cities 71
+wiki tokens 678739
+[A] dist L=     0 ntok~   116 acc=0.000 lp=nan t=7s
+[A] dist L=  1000 ntok~  1123 acc=0.000 lp=nan t=24s
+[A] dist L=  2000 ntok~  2123 acc=0.000 lp=nan t=67s
+[A] dist L=  4000 ntok~  4123 acc=0.000 lp=nan t=204s
+[A] dist L=  8000 ntok~  8123 acc=0.000 lp=nan t=688s
+OOM dist 16000
+OOM dist 30000
+[A] text L=     0 ntok~   116 acc=0.000 lp=nan t=693s
+[A] text L=  1000 ntok~  1117 acc=0.000 lp=nan t=713s
+[A] text L=  2000 ntok~  2117 acc=0.000 lp=nan t=761s
+[A] text L=  4000 ntok~  4117 acc=0.000 lp=nan t=894s
+[A] text L=  8000 ntok~  8117 acc=0.000 lp=nan t=1376s
+OOM text 16000
+OOM text 30000
+top retrieval heads (layer,head,mass): [(0, 0, 0.065), (0, 7, 0.037), (0, 4, 0.03), (0, 2, 0.028), (0, 9, 0.005), (0, 11, 0.005), (0, 5, 0.005), (0, 8, 0.002), (0, 10, 0.0), (0, 6, 0.0), (18, 8, nan), (18, 2, nan)]
+[B] sample 16 gap=nan done (1) t=1413s
+[B] sample 17 gap=nan done (2) t=1450s
+[B] sample 18 gap=nan done (3) t=1487s
+[B] sample 19 gap=nan done (4) t=1524s
+[B] sample 20 gap=nan done (5) t=1561s
+[B] sample 21 gap=nan done (6) t=1598s
+[B] sample 22 gap=nan done (7) t=1635s
+[B] sample 23 gap=nan done (8) t=1672s
+[B] sample 24 gap=nan done (9) t=1709s
+[B] sample 25 gap=nan done (10) t=1746s
+[B] sample 26 gap=nan done (11) t=1783s
+[B] sample 27 gap=nan done (12) t=1820s
+[B] sample 28 gap=nan done (13) t=1857s
+[B] sample 29 gap=nan done (14) t=1894s
+[B] sample 30 gap=nan done (15) t=1931s
+[B] sample 31 gap=nan done (16) t=1968s
+[B] sample 32 gap=nan done (17) t=2005s
+[B] sample 33 gap=nan done (18) t=2042s
+[B] sample 34 gap=nan done (19) t=2079s
+[B] sample 35 gap=nan done (20) t=2116s
+[B] sample 36 gap=nan done (21) t=2153s
+[B] sample 37 gap=nan done (22) t=2190s
+[B] sample 38 gap=nan done (23) t=2227s
+[B] sample 39 gap=nan done (24) t=2264s
+[B] sample 40 gap=nan done (25) t=2301s
+[B] sample 41 gap=nan done (26) t=2338s
+[B] sample 42 gap=nan done (27) t=2375s
+[B] sample 43 gap=nan done (28) t=2412s
+[B] sample 44 gap=nan done (29) t=2449s
+[B] sample 45 gap=nan done (30) t=2486s
+[B] sample 46 gap=nan done (31) t=2522s
+[B] sample 47 gap=nan done (32) t=2559s
+[B] top patch heads: [(18, 4, nan), (19, 2, nan), (19, 1, nan), (19, 0, nan), (18, 11, nan), (18, 10, nan), (18, 9, nan), (18, 8, nan), (18, 7, nan), (18, 6, nan), (18, 5, nan), (19, 3, nan)]
+[B] layer recovery: [nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan]
+[C] dist L=0 base={'acc': 1.0, 'lp': -0.0002327684545662123} best=[('none', {'acc': 1.0, 'lp': -0.0002327684545662123}), ('ret4_b1.25', {'acc': 1.0, 'lp': -0.0002326385391029362}), ('ret4_b1.5', {'acc': 1.0, 'lp': -0.00023621587416755574}), ('ret4_b2.0', {'acc': 1.0, 'lp': -0.00024508307490123116}), ('rand4_b1.5', {'acc': 1.0, 'lp': -0.00025543091692270536}), ('ret8_b1.25', {'acc': 1.0, 'lp': -0.00021419113465981354})]
+[C] dist L=4000 base={'acc': 0.96875, 'lp': -0.025320822968694756} best=[('rand4_b1.5', {'acc': 1.0, 'lp': -0.017647602554717423}), ('ret8_b1.25', {'acc': 1.0, 'lp': -0.018994241506902654}), ('ret8_b1.5', {'acc': 1.0, 'lp': -0.01805413322796312}), ('ret8_b2.0', {'acc': 1.0, 'lp': -0.017115513200536725}), ('rand8_b1.5', {'acc': 1.0, 'lp': -0.021485328462830466}), ('ret16_b1.25', {'acc': 1.0, 'lp': -0.02237165168449451})]
+[C] text L=0 base={'acc': 1.0, 'lp': -0.0002327684545662123} best=[('none', {'acc': 1.0, 'lp': -0.0002327684545662123}), ('ret4_b1.25', {'acc': 1.0, 'lp': -0.0002326385391029362}), ('ret4_b1.5', {'acc': 1.0, 'lp': -0.00023621587416755574}), ('ret4_b2.0', {'acc': 1.0, 'lp': -0.00024508307490123116}), ('rand4_b1.5', {'acc': 1.0, 'lp': -0.00025543091692270536}), ('ret8_b1.25', {'acc': 1.0, 'lp': -0.00021419113465981354})]
+[C] text L=4000 base={'acc': 1.0, 'lp': -0.0006726280429347753} best=[('none', {'acc': 1.0, 'lp': -0.0006726280429347753}), ('ret4_b1.25', {'acc': 1.0, 'lp': -0.0006744083561329717}), ('ret4_b1.5', {'acc': 1.0, 'lp': -0.0006985703566044776}), ('ret4_b2.0', {'acc': 1.0, 'lp': -0.0007020903681791424}), ('rand4_b1.5', {'acc': 1.0, 'lp': -0.0006497432698324701}), ('ret8_b1.25', {'acc': 1.0, 'lp': -0.0006038931020384553})]
+DONE 2839.3480212688446

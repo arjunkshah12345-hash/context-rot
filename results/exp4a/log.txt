@@ -1,0 +1,67 @@
+=== Qwen/Qwen2.5-1.5B-Instruct layers=28
+[cal] near LT=8000 t=52s
+[cal] near LT=30000 t=308s
+[cal] text LT=8000 t=360s
+[cal] text LT=30000 t=612s
+[near LT=8000 t=880s] long acc=1.00 lp=-0.036 n=48
+   S0   block raw:0.73/-1.12  own:0.04/-5.38  xkind:0.08/-4.57  xLT:0.06/-5.92  loo:0.02/-5.44
+   S0   tgt   raw:0.27/-3.13  own:0.04/-5.39  xkind:0.06/-4.96  xLT:0.04/-5.47  loo:0.06/-5.17
+   ANC  block raw:0.08/-4.72  own:0.04/-5.28  xkind:0.52/-2.39  xLT:0.02/-5.68  loo:0.08/-4.82
+   ANC  tgt   raw:0.04/-5.22  own:0.04/-5.32  xkind:0.17/-4.26  xLT:0.06/-5.40  loo:0.08/-4.81
+   SAME block raw:0.96/-0.21  own:1.00/-0.13  xkind:1.00/-0.03  xLT:0.98/-0.18  loo:1.00/-0.05
+   SAME tgt   raw:0.85/-0.59  own:0.98/-0.14  xkind:1.00/-0.08  xLT:0.98/-0.09  loo:0.98/-0.06
+[near LT=30000 t=1915s] long acc=0.96 lp=-0.258 n=48
+   S0   block raw:0.44/-2.29  own:0.04/-5.13  xkind:0.23/-3.44  xLT:0.04/-5.15  loo:0.06/-4.56
+   S0   tgt   raw:0.06/-5.53  own:0.02/-5.21  xkind:0.04/-4.45  xLT:0.02/-5.30  loo:0.02/-4.97
+   ANC  block raw:0.06/-5.23  own:0.02/-5.42  xkind:0.62/-1.64  xLT:0.02/-5.62  loo:0.12/-4.46
+   ANC  tgt   raw:0.04/-4.94  own:0.02/-5.22  xkind:0.23/-4.06  xLT:0.02/-5.36  loo:0.06/-4.88
+   SAME block raw:0.48/-2.51  own:0.92/-0.60  xkind:0.96/-0.37  xLT:0.79/-1.32  loo:0.85/-0.95
+   SAME tgt   raw:0.40/-2.88  own:0.92/-0.35  xkind:1.00/-0.15  xLT:0.75/-1.24  loo:0.90/-0.76
+[text LT=8000 t=2180s] long acc=1.00 lp=-0.003 n=48
+   S0   block raw:0.96/-0.21  own:1.00/-0.00  xkind:0.83/-0.53  xLT:1.00/-0.00  loo:0.98/-0.21
+   S0   tgt   raw:0.98/-0.08  own:0.96/-0.09  xkind:0.58/-2.71  xLT:0.98/-0.05  loo:0.77/-1.25
+   ANC  block raw:1.00/-0.00  own:1.00/-0.00  xkind:0.96/-0.21  xLT:1.00/-0.01  loo:0.98/-0.06
+   ANC  tgt   raw:0.98/-0.03  own:1.00/-0.02  xkind:0.77/-1.35  xLT:1.00/-0.01  loo:0.92/-0.49
+   SAME block raw:1.00/-0.00  own:1.00/-0.00  xkind:1.00/-0.00  xLT:1.00/-0.00  loo:1.00/-0.00
+   SAME tgt   raw:0.98/-0.07  own:1.00/-0.02  xkind:0.98/-0.04  xLT:1.00/-0.00  loo:1.00/-0.01
+[text LT=30000 t=3205s] long acc=0.98 lp=-0.073 n=48
+   S0   block raw:0.79/-1.37  own:1.00/-0.00  xkind:0.83/-0.48  xLT:0.98/-0.04  loo:0.92/-0.23
+   S0   tgt   raw:0.31/-4.46  own:0.96/-0.21  xkind:0.40/-3.82  xLT:0.94/-0.40  loo:0.71/-2.54
+   ANC  block raw:0.96/-0.25  own:1.00/-0.00  xkind:0.98/-0.18  xLT:1.00/-0.01  loo:1.00/-0.01
+   ANC  tgt   raw:0.90/-0.49  own:0.98/-0.04  xkind:0.60/-2.45  xLT:0.96/-0.13  loo:0.75/-1.43
+   SAME block raw:0.94/-0.23  own:1.00/-0.00  xkind:1.00/-0.01  xLT:0.98/-0.03  loo:1.00/-0.00
+   SAME tgt   raw:0.92/-0.53  own:1.00/-0.01  xkind:0.98/-0.12  xLT:0.94/-0.17  loo:0.98/-0.07
+=== ibm-granite/granite-3.3-2b-instruct layers=40
+[cal] near LT=8000 t=108s
+[cal] near LT=30000 t=667s
+[cal] text LT=8000 t=773s
+[cal] text LT=30000 t=1326s
+[near LT=8000 t=1845s] long acc=1.00 lp=-0.003 n=48
+   S0   block raw:0.46/-2.01  own:0.02/-7.03  xkind:0.12/-4.03  xLT:0.08/-5.33  loo:0.15/-3.86
+   S0   tgt   raw:0.06/-4.11  own:0.02/-6.91  xkind:0.04/-5.32  xLT:0.10/-5.04  loo:0.10/-4.80
+   ANC  block raw:0.29/-3.33  own:0.12/-5.17  xkind:0.56/-1.53  xLT:0.44/-2.55  loo:0.65/-1.26
+   ANC  tgt   raw:0.21/-3.84  own:0.10/-5.61  xkind:0.31/-2.75  xLT:0.40/-2.42  loo:0.58/-1.77
+   SAME block raw:1.00/-0.00  own:1.00/-0.01  xkind:1.00/-0.00  xLT:1.00/-0.00  loo:1.00/-0.00
+   SAME tgt   raw:1.00/-0.01  own:1.00/-0.00  xkind:1.00/-0.00  xLT:1.00/-0.00  loo:1.00/-0.00
+[near LT=30000 t=4087s] long acc=0.96 lp=-0.170 n=48
+   S0   block raw:0.17/-5.09  own:0.04/-6.81  xkind:0.38/-3.47  xLT:0.02/-8.57  loo:0.04/-7.41
+   S0   tgt   raw:0.02/-5.77  own:0.02/-7.39  xkind:0.04/-5.69  xLT:0.02/-8.57  loo:0.04/-7.28
+   ANC  block raw:0.08/-6.99  own:0.19/-5.06  xkind:0.69/-1.41  xLT:0.06/-8.28  loo:0.17/-5.04
+   ANC  tgt   raw:0.04/-6.14  own:0.12/-5.88  xkind:0.42/-2.76  xLT:0.04/-8.19  loo:0.08/-6.49
+   SAME block raw:0.85/-0.50  own:1.00/-0.00  xkind:1.00/-0.00  xLT:0.92/-0.33  loo:1.00/-0.00
+   SAME tgt   raw:0.79/-0.72  own:0.98/-0.03  xkind:1.00/-0.00  xLT:0.79/-0.81  loo:0.98/-0.06
+[text LT=8000 t=4602s] long acc=1.00 lp=-0.002 n=48
+   S0   block raw:0.94/-0.18  own:0.94/-0.35  xkind:0.83/-0.92  xLT:0.94/-0.30  loo:0.94/-0.14
+   S0   tgt   raw:0.85/-0.56  own:0.92/-0.67  xkind:0.58/-2.89  xLT:0.94/-0.25  loo:0.90/-0.58
+   ANC  block raw:0.98/-0.03  own:1.00/-0.01  xkind:0.79/-0.96  xLT:1.00/-0.01  loo:0.90/-0.35
+   ANC  tgt   raw:0.96/-0.26  own:0.92/-0.46  xkind:0.81/-1.08  xLT:1.00/-0.01  loo:0.90/-0.40
+   SAME block raw:1.00/-0.00  own:1.00/-0.00  xkind:1.00/-0.00  xLT:0.98/-0.02  loo:1.00/-0.00
+   SAME tgt   raw:0.98/-0.04  own:1.00/-0.01  xkind:0.98/-0.05  xLT:1.00/-0.00  loo:1.00/-0.00
+[text LT=30000 t=6812s] long acc=0.98 lp=-0.026 n=48
+   S0   block raw:0.96/-0.11  own:0.94/-0.22  xkind:0.88/-0.32  xLT:0.96/-0.24  loo:0.92/-0.15
+   S0   tgt   raw:0.77/-1.12  own:0.94/-0.37  xkind:0.60/-2.70  xLT:0.83/-1.11  loo:0.50/-3.34
+   ANC  block raw:0.98/-0.07  own:0.98/-0.05  xkind:0.77/-1.18  xLT:0.98/-0.03  loo:0.81/-0.62
+   ANC  tgt   raw:0.94/-0.24  own:0.96/-0.12  xkind:0.75/-1.85  xLT:0.73/-1.11  loo:0.62/-2.87
+   SAME block raw:1.00/-0.00  own:1.00/-0.01  xkind:1.00/-0.00  xLT:1.00/-0.00  loo:1.00/-0.00
+   SAME tgt   raw:0.94/-0.37  own:0.98/-0.03  xkind:1.00/-0.00  xLT:0.98/-0.12  loo:0.98/-0.09
+DONE

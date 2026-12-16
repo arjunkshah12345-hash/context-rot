@@ -1,0 +1,43 @@
+=== Qwen/Qwen2.5-1.5B-Instruct layers=28
+[cal] near LT=8000 t=61s
+[cal] near LT=30000 t=341s
+[near LT=8000 t=630s] long acc=0.98 lp=-0.062 n=48
+   S0   block raw:0.81/-0.85  own:0.06/-5.24  xLT:0.04/-5.72
+   S0   tgt   raw:0.35/-2.79  own:0.02/-5.38  xLT:0.02/-5.45
+   ANC  block raw:0.12/-4.50  own:0.04/-5.12  xLT:0.06/-5.50
+   ANC  tgt   raw:0.02/-5.16  own:0.02/-5.33  xLT:0.04/-5.38
+   ANCR block raw:0.23/-4.42  own:0.33/-3.67  xLT:0.31/-3.95
+   ANCR tgt   raw:0.10/-5.15  own:0.31/-3.81  xLT:0.35/-3.69
+   SAME block raw:0.94/-0.28  own:0.94/-0.20  xLT:0.96/-0.12
+   SAME tgt   raw:0.83/-0.75  own:0.94/-0.21  xLT:0.96/-0.12
+[near LT=30000 t=1690s] long acc=0.96 lp=-0.196 n=48
+   S0   block raw:0.50/-1.89  own:0.02/-5.39  xLT:0.02/-5.52
+   S0   tgt   raw:0.12/-5.70  own:0.04/-5.51  xLT:0.04/-5.62
+   ANC  block raw:0.06/-5.22  own:0.02/-5.61  xLT:0.02/-5.97
+   ANC  tgt   raw:0.04/-5.17  own:0.02/-5.54  xLT:0.02/-5.68
+   ANCR block raw:0.06/-6.50  own:0.19/-4.62  xLT:0.08/-5.45
+   ANCR tgt   raw:0.06/-6.06  own:0.23/-4.55  xLT:0.17/-5.20
+   SAME block raw:0.42/-3.00  own:0.85/-0.51  xLT:0.62/-1.68
+   SAME tgt   raw:0.31/-3.32  own:0.92/-0.33  xLT:0.65/-1.52
+=== ibm-granite/granite-3.3-2b-instruct layers=40
+[cal] near LT=8000 t=137s
+[cal] near LT=30000 t=744s
+[near LT=8000 t=1316s] long acc=1.00 lp=-0.002 n=48
+   S0   block raw:0.52/-1.61  own:0.02/-6.68  xLT:0.10/-5.36
+   S0   tgt   raw:0.23/-3.79  own:0.02/-6.75  xLT:0.10/-5.05
+   ANC  block raw:0.31/-2.98  own:0.17/-4.95  xLT:0.44/-2.24
+   ANC  tgt   raw:0.19/-4.04  own:0.08/-5.41  xLT:0.50/-2.47
+   ANCR block raw:0.29/-4.28  own:0.46/-3.21  xLT:0.58/-1.70
+   ANCR tgt   raw:0.23/-4.64  own:0.48/-3.02  xLT:0.75/-0.83
+   SAME block raw:0.98/-0.04  own:1.00/-0.01  xLT:1.00/-0.00
+   SAME tgt   raw:0.98/-0.04  own:1.00/-0.01  xLT:1.00/-0.00
+[near LT=30000 t=3606s] long acc=0.83 lp=-0.639 n=48
+   S0   block raw:0.17/-4.18  own:0.04/-6.20  xLT:0.02/-7.86
+   S0   tgt   raw:0.12/-4.98  own:0.02/-6.75  xLT:0.02/-7.96
+   ANC  block raw:0.06/-6.43  own:0.21/-4.40  xLT:0.02/-7.97
+   ANC  tgt   raw:0.02/-5.57  own:0.10/-5.57  xLT:0.02/-7.80
+   ANCR block raw:0.17/-7.63  own:0.29/-4.01  xLT:0.19/-6.37
+   ANCR tgt   raw:0.10/-7.56  own:0.29/-4.32  xLT:0.10/-6.75
+   SAME block raw:0.83/-0.71  own:1.00/-0.00  xLT:0.90/-0.41
+   SAME tgt   raw:0.69/-1.33  own:1.00/-0.02  xLT:0.71/-1.47
+DONE

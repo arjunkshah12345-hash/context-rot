@@ -1,0 +1,22 @@
+=== Qwen/Qwen2.5-3B-Instruct layers=36
+[cal] near LT=8000 t=118s
+[cal] near LT=30000 t=618s
+[near LT=8000 t=1129s] long acc=1.00 lp=-0.000 n=48
+   S0   block raw:0.77/-0.83  own:0.19/-5.17  xLT:0.21/-4.69
+   S0   tgt   raw:0.31/-5.44  own:0.06/-8.15  xLT:0.15/-6.65
+   ANC  block raw:0.40/-3.66  own:0.19/-5.28  xLT:0.27/-4.36
+   ANC  tgt   raw:0.08/-8.72  own:0.12/-8.00  xLT:0.19/-6.31
+   ANCR block raw:0.40/-3.71  own:0.60/-2.38  xLT:0.69/-1.71
+   ANCR tgt   raw:0.35/-5.53  own:0.62/-2.93  xLT:0.81/-1.50
+   SAME block raw:1.00/-0.00  own:1.00/-0.00  xLT:1.00/-0.00
+   SAME tgt   raw:1.00/-0.00  own:1.00/-0.00  xLT:1.00/-0.00
+[near LT=30000 t=2965s] long acc=1.00 lp=-0.015 n=48
+   S0   block raw:0.31/-3.15  own:0.19/-4.60  xLT:0.12/-5.09
+   S0   tgt   raw:0.04/-8.60  own:0.04/-8.03  xLT:0.02/-9.06
+   ANC  block raw:0.31/-3.63  own:0.17/-5.30  xLT:0.10/-6.48
+   ANC  tgt   raw:0.04/-9.41  own:0.06/-7.96  xLT:0.04/-9.16
+   ANCR block raw:0.25/-5.18  own:0.58/-2.58  xLT:0.46/-3.44
+   ANCR tgt   raw:0.04/-8.42  own:0.60/-2.80  xLT:0.31/-5.43
+   SAME block raw:1.00/-0.01  own:1.00/-0.00  xLT:1.00/-0.00
+   SAME tgt   raw:0.62/-1.90  own:1.00/-0.00  xLT:1.00/-0.01
+DONE

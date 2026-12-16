@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,booktabs,amsmath,xcolor,microtype}
+\usepackage[section]{placeins}
+\usepackage{float}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\title{Encoded Alone, Lost in a Crowd:\\Precomputed KV Chunks Fail on Look-alike Entities\\Because They Never Saw Their Competitors}
+\author{Arjun Shah}
+\date{}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Serving systems increasingly reuse key--value (KV) caches computed for a chunk of text \emph{in isolation} and later spliced into a long context. Existing repairs treat the resulting accuracy loss as a generic distribution shift, fixing it by recomputing tokens, patching the cache, or adding a shared prefix. Using RoPE-corrected KV transplants in three open models (Qwen2.5-1.5B/3B, Granite-3.3-2B), we show that the loss is not generic. (i) Long-context retrieval itself barely degrades (94--100\% at 30k tokens), and reading a block's long-context KV from a short position is harmless: the damage is entirely \emph{write-time}, carried mainly by the keys of later layers. (ii) It appears almost only when the context contains look-alike entities (records sharing the target's first or last name). (iii) An offline per-layer mean-shift correction repairs chunks encoded after $\ge$500 tokens of same-genre text but makes isolated chunks \emph{worse} and does not transfer across genres. (iv) What restores accuracy is not prefix length or genre but whether the prefix contains \emph{competitors of the chunk's own entities}: a 2k-token prefix of records with unrelated names recovers 4--35\% accuracy, while one whose names collide with the target's recovers 31--100\% (92--100\% with a calibrated shift), matching full recomputation. (v) Accuracy rises monotonically with the fraction of competitors, and the competitors must cover \emph{both} ways the target can be confused; first-name-only or last-name-only look-alikes fail. (vi) 250 tokens (about 25 lines) of competitors suffice when they target one entity, whereas spreading them across all entities in a chunk recovers only 19--77\%. A chunk's keys thus encode \emph{how it differs from what came before it}. Target-aware contrast prefixes repair write-time damage in controlled transplants, but in a fully query-agnostic end-to-end setting a contrast prefix is no better than an unrelated prefix of the same length, a mean-shift correction does not transfer, and a large gap to full prefill remains (\S\ref{sec:e2e}).
+\end{abstract}
+
+\section{Introduction}
+Long-context LLM serving and retrieval-augmented generation (RAG) amortize prefill by caching the KV states of documents, tool outputs or memory chunks and reusing them in new contexts~\cite{cacheblend,epic,ape,cacheclip,prophetkv}. Because each chunk is encoded without the text that will precede it at inference time, the cached keys and values differ from those full prefill would produce. Prior work measures the accuracy cost and repairs it: selectively recomputing tokens~\cite{cacheblend,epic,prophetkv}, training link tokens~\cite{kvlink}, sharing a prefix to normalize attention sinks~\cite{cacheclip,ape}, applying a per-chunk mean shift estimated at runtime~\cite{agentkvshift}, or a low-rank patch~\cite{kamera}.
+
+These repairs answer \emph{how much} to correct, not \emph{what is missing}. We ask the mechanistic question: what information does a chunk's KV acquire from its preceding context that isolated encoding lacks, and when does that information matter?
+
+Our tool is the \textbf{KV transplant}: we encode a records block under a controlled source prefix, un-rotate its keys (pre-RoPE), re-rotate them to the target position, and splice them into the cache of a long context (8k--30k tokens), keeping everything else identical. Varying the source prefix isolates which property of ``having seen preceding text'' the model relies on. Our contributions:
+\begin{enumerate}
+\item A write/read decomposition showing that ``context rot'' on retrieval in these models is almost entirely a \emph{write-time} phenomenon: the long-context reader is fine; isolated keys are not (\S\ref{sec:decomp}).
+\item Evidence that the damage is conditional on \emph{entity competition}: it is small on natural-text filler and large when the context holds near-duplicate names (\S\ref{sec:decomp}, \S\ref{sec:shift}).
+\item A negative result for offline, query-free corrections: a calibrated mean shift is length-transferable (cosine $\approx$0.95 between 8k and 30k calibrations) but genre-specific, and harmful for isolated chunks (\S\ref{sec:shift}).
+\item A prefix-content ablation showing that a prefix containing \emph{competitors of the chunk's own entities} is what restores accuracy, its monotonic dose--response, and the finding that competitors must match the structure of the read-time confusion (\S\ref{sec:prefix}).
+\item An end-to-end stress test of query-agnostic chunk encoding: contrast prefixes help over isolated encoding when look-alikes are present, but no more than a length-matched unrelated prefix; the mean-shift correction that helped in transplants hurts when applied to every chunk; and a large gap to full prefill remains (\S\ref{sec:e2e}).
+\end{enumerate}
+
+\section{Setup}\label{sec:setup}
+\paragraph{Task.} Each sample is a chat prompt: a filler context of $L$ tokens, a block ``Current records:'' of $N$ lines ``- \textit{First Last} lives in \textit{City}.'', and the question ``Which city does \textit{target} live in?''. We score the log-probability and top-1 accuracy of the first token of the correct city after ``City:''. Filler kinds: \textbf{near} (earlier records whose names share the target's first \emph{or} last name), \textbf{far} (records with unrelated names), \textbf{text} (WikiText-103).
+\paragraph{Models.} Qwen2.5-1.5B-Instruct (28 layers), Qwen2.5-3B-Instruct (36), IBM Granite-3.3-2B-Instruct (40); fp16, SDPA attention, chunked prefill of 1024 tokens, Kaggle T4 GPUs.
+\paragraph{Transplant.} Let $K^{\text{src}}_\ell,V^{\text{src}}_\ell$ be the block's KV computed after source prefix $P$ at offset $b_s$, and the long context place the block at $b_\ell$. We write $\mathrm{RoPE}(K^{\text{src}}, b_\ell-b_s)$ and $V^{\text{src}}$ into the long cache at the block positions (\emph{block} scope) or at the target line only (\emph{tgt} scope), then score the question suffix against the modified cache. A self-check (source = the long context itself) reproduces full-prefill scores exactly.
+\paragraph{Corrections.} \emph{Mean shift}: for each layer, head and dimension, the mean difference between pre-RoPE target-context and source K (and V), from $N_\text{cal}=16$ held-out samples; variants calibrated on the same configuration (\emph{own}), another context length (\emph{xLT}), another filler kind (\emph{xkind}) or pooled leave-one-out (\emph{loo}). Evaluation uses $n=32$--$48$ held-out samples per cell.
+
+\section{The damage is write-time, key-borne and late-layer}\label{sec:decomp}
+Table~\ref{tab:decomp} and Fig.~\ref{fig:decomp} show the near task. Full long-context accuracy stays at 0.94--1.00 even at 30k tokens. Reading the block's long-written KV from short positions (R) is nearly free (0.91--1.00). Writing the block without any prefix (W) drops accuracy to 0.28--0.50; transplanting only its \emph{keys} (W\_K) drops it to 0.03, whereas values alone (W\_V) cost less. Restricting the transplant to the first half of the layers is harmless (1.00), while the first three quarters already hurt (0.19--0.78): the relevant information is written in the late layers. A block written after a \emph{different} near-filler of the same length (A) is as good as native (0.91--1.00). When the filler records have unrelated names, the block-level drop is smaller (W = 0.62--0.97), although a target-line-only transplant still hurts (W\_tgt = 0.12--0.66), so competition from the block's own neighbours also contributes.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lcccccccc}\toprule
+model ($L$) & long & R & A & W & W\_K & W\_V & W\_tgt & W\_lt1/2\\\midrule
+Qwen2.5-1.5B (30k) & .94 & .91 & .91 & .50 & .03 & .53 & .06 & 1.00\\
+Qwen2.5-3B (30k)   & .97 & .97 & .97 & .34 & .03 & .31 & .06 & .97\\
+Granite-3.3-2B (16k) & 1.00 & 1.00 & 1.00 & .28 & .03 & .16 & .06 & .53\\\bottomrule
+\end{tabular}
+\caption{Write/read decomposition, near-name filler, accuracy ($n=32$). W\_lt1/2: transplant restricted to the first half of the layers. Granite at 30k ran out of memory in this experiment.}\label{tab:decomp}
+\end{table}
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{../analysis/fig1_decomposition.pdf}
+\caption{Where the transplant damage lives (near task, longest context per model).}\label{fig:decomp}\end{figure}
+
+\section{An offline offset is not the explanation}\label{sec:shift}
+If isolated encoding only lacked a generic ``has preceding text'' offset, a mean shift calibrated offline should fix it. Fig.~\ref{fig:srclen} varies the source-prefix length $S$ (same-genre near filler, different draw). Raw accuracy rises with $S$; with the shift, $S\ge 500$ is fully repaired (e.g.\ Qwen2.5-3B 30k: 0.41$\to$1.00), but at $S=0$ the shift is useless or harmful (Qwen2.5-3B: raw block 0.34 vs shifted 0.19). Across genres (Table~\ref{tab:transfer}, Appendix~\ref{app:transfer}) shift vectors are length-transferable (8k vs 30k cosine $\approx$0.95) but genre-specific (records vs WikiText value-shift cosine $\approx$0.45), and a fixed WikiText anchor prefix is as bad as no prefix on the near task (30k block: 0.06--0.35).
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{../analysis/fig2_source_length.pdf}
+\caption{Accuracy vs.\ length of the source prefix used to encode the block (near task, 30k context, target-line transplant).}\label{fig:srclen}\end{figure}
+
+
+
+\section{What the prefix must contain: competitors}\label{sec:prefix}
+We hold the prefix length at 2k tokens and vary its content (Fig.~\ref{fig:prefix}): WikiText (ANC), records with unrelated names (ANCR), and records whose names share the target's first or last name (SAME; a different random draw from the one in the test context). Records with unrelated names barely help raw (0.04--0.35) and only partially with a shift (0.23--0.62); records with colliding names restore near-native accuracy (raw 0.31--1.00; shifted 0.92--1.00). The difference between unrelated and colliding names is significant in all 12 model$\times$length$\times$correction cells (Fisher exact test, $n=48$ per arm, $p\le 3\times10^{-3}$; 9 of 12 cells $p<10^{-8}$). Since the SAME prefix shares no lines with the actual context, what the block needs is not its \emph{true} history but \emph{exposure to competitors of its own entities}.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{../analysis/fig3_prefix_type.pdf}
+\caption{Prefix-content ablation (2k-token source prefix, target-line transplant).}\label{fig:prefix}\end{figure}
+
+\paragraph{Dose--response.} We keep a 2k-token records prefix and replace a fraction $p$ of its lines with competitors (names sharing the target's first or last name, half each). Accuracy rises monotonically with $p$ (Fig.~\ref{fig:dose}): with the calibrated shift, Qwen2.5-1.5B at 30k goes 0.23, 0.27, 0.38, 0.71, 0.96 for $p=0,.02,.1,.3,1$; Granite-3.3-2B 0.29, 0.33, 0.54, 0.81, 0.98, and Qwen2.5-3B 0.52, 0.60, 0.85, 1.00, 1.00. A few percent of competitors is not enough; roughly a third of the prefix gets most of the way. The larger model needs a lower dose.
+
+\paragraph{Both kinds of competitor are needed.} Surprisingly, a prefix in which \emph{every} line shares the target's first name (FIRST) or every line shares its last name (LAST) recovers far less than the mixed prefix: with the shift, FIRST reaches 0.15--0.73 and LAST 0.06--0.60 across the three models and two lengths, versus 0.96--1.00 for the mixed prefix (Fisher $p<10^{-4}$ in all 12 comparisons), even though FIRST contains twice as many first-name competitors as the mixed prefix. The test context contains both kinds of look-alike, and the block's keys must have been written against both: what matters is that the \emph{structure} of the competition seen at write time matches the one faced at read time, not its amount.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{../analysis/fig4_dose.pdf}
+\caption{Left of each pair: accuracy vs.\ fraction of competing-name lines in a 2k-token source prefix (solid: with calibrated shift; dotted: raw). Right: prefixes whose competitors share only the first name, only the last name, or both kinds (with shift).}\label{fig:dose}\end{figure}
+
+\paragraph{Prefix length and query-agnostic prefixes.} In deployment the question is unknown when a chunk is cached. We therefore compare (a) a \emph{target-aware} prefix of competitors for the queried entity only, at 250, 500 and 2000 tokens, with (b) a \emph{query-agnostic} prefix (ALL) whose competitor lines are spread over all $K=8$ entities in the block (Fig.~\ref{fig:contrast}; whole-block transplant with shift). For Qwen2.5-3B a 250-token target-aware prefix ($\approx$25 lines) already restores 1.00 at both 8k and 30k, equal to 2k tokens. The query-agnostic prefix helps substantially (30k: 0.12 without prefix $\to$ 0.75 at 2k tokens, $p<10^{-9}$) but stays below the target-aware one ($p<10^{-3}$), and degrades with length (0.52 at 250 tokens). The two smaller models replicate the pattern and sharpen it. A 250-token target-aware prefix restores 1.00 (Granite, both lengths) and 0.83--0.88 (Qwen2.5-1.5B; 0.94--0.96 at 2k tokens), whereas the query-agnostic prefix reaches only 0.35--0.54 at 8k and 0.19--0.38 at 30k (vs.\ 0.02--0.06 without prefix), below target-aware in all four cells ($p<10^{-7}$) and, for Qwen2.5-1.5B at 30k, not significantly above no prefix ($p=0.12$). At 250 tokens it recovers just 0.10--0.29.
+
+This follows from the dose curve. ALL gives each entity only $1/K\approx 0.12$ of the lines, and on Qwen2.5-3B its accuracy (0.73--0.77) sits near the $p=0.1$ point of the dose curve (0.85--0.92). Meanwhile 25 dense competitor lines (P100@250: 1.00) beat 25 diluted ones (ALL@2k: 0.75). What matters is the \emph{proportion} of the prefix that competes with an entity, as expected if the key is shaped by an attention-weighted average over the prefix. Target-aware contrast encoding of a single entity (exactly the P100@250 condition) therefore repairs the transplanted chunk, but that setting still has the rest of the context written under full prefill. Whether a fully query-agnostic, all-chunked pipeline closes the gap is a different question, which we test next (\S\ref{sec:e2e}).
+
+\begin{figure}[t]\centering\includegraphics[width=.85\linewidth]{../analysis/fig5_contrast_prefix.pdf}
+\caption{Whole-block transplant accuracy (with shift) vs.\ contrast-prefix length. Solid: competitors of the queried entity only; dashed: competitors spread over all 8 block entities (query-agnostic); $\times$: no prefix. Target-aware lines for Qwen2.5-3B and Granite overlap at 1.00.}\label{fig:contrast}\end{figure}
+
+\section{End-to-end test: query-agnostic chunk encoding}\label{sec:e2e}
+The transplant experiments above splice one repaired block into a cache that is otherwise produced by full prefill. Serving systems instead encode \emph{every} chunk independently and concatenate the caches, with no cross-chunk attention at write time. We test that setting on Qwen2.5-1.5B-Instruct (fp32, CPU): a synthetic directory of about 8k tokens (names mapped to cities; 40 entities per chunk, about 16 chunks), with the query asking for the target's city. The \textbf{near} condition places exactly 4 look-alikes (2 sharing the target's first name, 2 its last name, different cities; at least one in the target's chunk; $n{=}48$); \textbf{clean} has no look-alikes ($n{=}32$). Every chunk is precomputed independently, re-rotated with RoPE, and concatenated, so the method is query-agnostic. An earlier attempt with finer fragmentation (8 entities per chunk, about 80 chunks, about 38 look-alikes) left all chunked methods at 0--0.19 even on clean contexts and near FULL at only 0.21; we therefore use larger chunks here.
+
+We compare five encodings: \textbf{ISO} (no prefix); \textbf{SHARED} (the same 1000-token WikiText prefix for every chunk; APE/CacheClip-style); \textbf{CONTRAST} (each chunk encoded after a 1000-token synthetic list of look-alikes of the names in that chunk); \textbf{RAND} (1000 tokens of unrelated synthetic names; a length/format-matched control); and \textbf{TRUE} (each chunk encoded after its real preceding text), a pipeline sanity check that should approximate FULL. Each method is also run with the per-layer mean-shift correction calibrated on 8 near samples (``+shift'').
+
+\begin{table}[t]\centering\small
+\input{tab_e2e.tex}
+\caption{End-to-end query-agnostic chunk encoding on Qwen2.5-1.5B-Instruct (about 8k tokens, 40 entities/chunk). FULL is ordinary prefill. TRUE uses each chunk's real preceding text ($^{\dagger}$near: 12/16 subset). +shift: per-layer mean correction calibrated on 8 near samples.}\label{tab:e2e}
+\end{table}
+
+Results are in Table~\ref{tab:e2e}. On near contexts, a prefix helps over isolated encoding: CONTRAST reaches 0.38 vs.\ ISO 0.17 (Fisher exact $p{=}0.038$). The benefit is not contrast-specific---RAND does about as well (0.33; CONTRAST vs.\ RAND $p{=}0.83$), and RAND vs.\ ISO is only marginal ($p{=}0.098$), as is SHARED vs.\ ISO ($p{=}0.062$). FULL remains far ahead of every chunked method (0.69 vs.\ ISO, $p{=}3.9{\times}10^{-7}$; vs.\ RAND, $p{=}1.0{\times}10^{-3}$). On clean contexts, FULL is 0.97 vs.\ ISO 0.50 ($p{=}2.9{\times}10^{-5}$), and all prefix methods vs.\ ISO are non-significant. TRUE is 0.75 on its near subset, approximating FULL (0.69), so the gap is missing cross-chunk context, not a pipeline bug.
+
+The mean-shift correction, which helped in the single-chunk transplants above, \emph{hurts} when applied to every chunk: ISO drops from 0.17 to 0.04 near and from 0.50 to 0.16 clean. CONTRAST is the exception (roughly unchanged or slightly up: 0.38$\to$0.42 near, 0.56$\to$0.56 clean). A global mean offset calibrated for one damaged chunk inside a full context does not transfer to an all-chunked cache.
+
+Honest takeaways: (1)~encoding chunks after a prefix helps over ISO when look-alikes are present, but the gain is not specific to contrast content; (2)~fully query-agnostic chunked reuse leaves a large gap to FULL (near $\le$0.42, clean $\le$0.66, vs.\ 0.69 / 0.97), while TRUE$\approx$FULL rules out a pipeline failure; (3)~the transplant-calibrated mean shift does not transfer to the end-to-end setting. Limitations of this test: a single model, CPU fp32, $n{=}48/32$, and shift calibration on only 8 samples.
+
+\section{Interpretation}
+Retrieving one record among near-duplicates requires the key of ``\textit{Jane Smith}'' to encode what distinguishes it from the many ``\textit{Jane X}'' and ``\textit{Y Smith}'' records in the cache. In full prefill, the late-layer keys of a record are written while attending to those look-alikes, so they emphasize the discriminating features. Encoded in isolation, the record's key never had a reason to discriminate and loses the competition at read time to in-context distractors, whose keys \emph{were} written that way. This explains why (a) the reader is unaffected (R), (b) keys matter more than values, (c) late layers matter, (d) the damage requires look-alike entities, and (e) the repair needs competitors rather than length or genre. It also explains why a single offline offset cannot work at $S=0$: the missing information depends on which entities the chunk contains.
+
+It also explains the dilution result: if a key is shaped by an attention-weighted average over its prefix, the useful signal scales with the \emph{share} of the prefix that competes with that entity, so a prefix shared by many entities helps each of them only weakly.
+
+\section{Related work}
+\textbf{KV reuse and repair.} CacheBlend~\cite{cacheblend}, EPIC~\cite{epic} and ProphetKV~\cite{prophetkv} recompute selected tokens; KVLink~\cite{kvlink} trains link tokens; APE~\cite{ape} and CacheClip~\cite{cacheclip} use a shared prefix and attention rescaling to handle sinks; AgentKVShift~\cite{agentkvshift} estimates an additive K/V shift per chunk at runtime from probe recomputation; Kamera~\cite{kamera} applies a low-rank per-chunk patch; Attuner~\cite{attuner} adapts queries. None identifies entity competition as the condition for the loss or the content of the prefix as the remedy. \textbf{Long-context degradation.} SEAL~\cite{seal} and DySCO~\cite{dysco} rescale retrieval heads; ``Length Is Cheap, Competition Is Not''~\cite{lengthcheap} shows that attention-based distractor competition, not length, predicts retrieval degradation. We give a causal write/read decomposition of that competition effect for cached chunks.
+
+\section{Limitations}
+Synthetic single-fact retrieval with single-token answers; three models of 1.5--3B parameters for the transplant study, and a single model (Qwen2.5-1.5B-Instruct, CPU fp32) for the end-to-end test; 32--48 evaluation samples per cell (binomial 95\% CI half-width $\approx$0.14 at $p=0.5$, $n=48$); the end-to-end shift is calibrated on only 8 near samples. Competitor generation here uses the task's known name structure, whereas real corpora would need an entity linker or a model to propose look-alikes. Natural-language RAG benchmarks with entity-dense documents and larger models are future work. Finally, the transplant ``with shift'' numbers use a mean shift calibrated on held-out samples of the same configuration, so they are an upper bound on what an offline correction achieves; the raw (no-shift) results show the same ordering of prefix types.
+
+\section{Conclusion}
+Isolated KV chunks fail where the long context contains look-alikes, because their keys were never written to discriminate against them. In controlled transplants, encoding an entity after a short ($\approx$250-token) synthetic list of its look-alikes, covering every way it can be confused, restores full-context accuracy, while diluting that list across many entities does not. End-to-end, however, a fully query-agnostic pipeline---every chunk encoded independently, with or without a contrast prefix---still leaves a large gap to full prefill; contrast prefixes are no better than a length-matched unrelated prefix, and the mean-shift correction that helped in transplants does not transfer. Closing that gap on natural RAG corpora with real entity collisions remains open.
+
+\section*{Code and data}
+All experiment code, per-sample logs and the analysis script that regenerates every figure and table from the logged results will be released with this paper.
+
+\begin{thebibliography}{99}
+\bibitem{cacheblend} J.~Yao, H.~Li, Y.~Liu, et al. CacheBlend: Fast large language model serving for RAG with cached knowledge fusion. arXiv:2405.16444, 2024.
+\bibitem{epic} J.~Hu, W.~Huang, W.~Wang, et al. EPIC: Efficient position-independent caching for serving large language models. arXiv:2410.15332, 2024.
+\bibitem{kvlink} J.~Yang, B.~Hou, W.~Wei, et al. KVLink: Accelerating large language models via efficient KV cache reuse. arXiv:2502.16002, 2025.
+\bibitem{ape} X.~Yang, T.~Chen, B.~Chen. APE: Faster and longer context-augmented generation via adaptive parallel encoding. arXiv:2502.05431, 2025.
+\bibitem{cacheclip} B.~Yang, Q.~Leng, J.~Zeng, et al. CacheClip: Accelerating RAG with effective KV cache reuse. arXiv:2510.10129, 2025.
+\bibitem{prophetkv} S.~Wang, J.~Chen, Y.~Pan, et al. ProphetKV: User-query-driven selective recomputation for efficient KV cache reuse in retrieval-augmented generation. arXiv:2602.02579, 2026.
+\bibitem{agentkvshift} N.~P.~Pandey, J.~Kong, L.~Hu, et al. AgentKVShift: Efficient KV cache reuse for agentic memory systems. arXiv:2607.21604, 2026.
+\bibitem{kamera} B.~Ma, J.~Eitzinger, H.~Koestler, et al. Kamera: Unified position-invariant multimodal KV cache for training-free reuse. arXiv:2606.23581, 2026.
+\bibitem{attuner} X.~Chen, J.~Dong, C.~Ke, et al. ATTUNER: Recomputation-free agentic context KV reuse. arXiv:2609.36722, 2026.
+\bibitem{seal} C.~Lee, M.~Seok, J.~Jin, et al. SEAL: Scaling to emphasize attention for long-context retrieval. arXiv:2501.15225, 2025.
+\bibitem{dysco} X.~Ye, W.~Zhang, F.~Yin, et al. DySCO: Dynamic attention-scaling decoding for long-context language models. arXiv:2602.22175, 2026.
+\bibitem{lengthcheap} Y.~Liu. Length is cheap, competition is not: Attention predicts context rot in retrieval. arXiv:2611.04169, 2026.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Full mean-shift transfer results}\label{app:transfer}
+\begin{table}[H]\centering\small
+\input{tab_transfer.tex}
+\caption{Transfer of offline mean shifts (target-line scope, accuracy, $n=48$). S0: no prefix; ANC: fixed 2k WikiText anchor; SAME: 2k near-name records (different draw).}\label{tab:transfer}
+\end{table}
+\end{document}

@@ -1,0 +1,28 @@
+=== Qwen/Qwen2.5-1.5B-Instruct layers=28 cities=71
+[dist L=4000 n=48 t=170s] gap=0.023nats  long:acc=0.98,rec=+0.00  short:acc=1.00,rec=+1.00  short_shift:acc=1.00,rec=+1.00  W:acc=0.92,rec=-11.51  W_K:acc=0.29,rec=-146.05  W_V:acc=0.33,rec=-136.85  W_tgt:acc=0.71,rec=-30.17  W_lt1/4:acc=1.00,rec=+0.53  W_lt2/4:acc=0.98,rec=-1.50  W_lt3/4:acc=0.10,rec=-219.22  R:acc=1.00,rec=+0.13  R_gap:acc=1.00,rec=+0.31  RW:acc=1.00,rec=+1.00
+OOM 16000
+OOM 30000
+[text L=4000 n=48 t=341s] gap=0.001nats  long:acc=1.00,rec=+0.00  short:acc=1.00,rec=+1.00  short_shift:acc=1.00,rec=+1.00  W:acc=0.98,rec=-63.39  W_K:acc=0.85,rec=-824.46  W_V:acc=0.94,rec=-470.85  W_tgt:acc=0.96,rec=-79.71  W_lt1/4:acc=1.00,rec=-0.26  W_lt2/4:acc=1.00,rec=-1.77  W_lt3/4:acc=0.96,rec=-146.28  R:acc=1.00,rec=+0.30  R_gap:acc=1.00,rec=+0.13  RW:acc=1.00,rec=+1.00
+OOM 16000
+OOM 30000
+=== ibm-granite/granite-3.3-2b-instruct layers=40 cities=2
+FAILED ibm-granite/granite-3.3-2b-instruct ValueError('Sample larger than population or is negative')
+Traceback (most recent call last):
+  File "/kaggle/src/script.py", line 206, in <module>
+    ALL[m] = run_model(m)
+             ~~~~~~~~~^^^
+  File "/kaggle/src/script.py", line 72, in run_model
+    samples.append(dict(names=list(names), cities=rng0.sample(cities, K_BLOCK), t=rng0.randrange(K_BLOCK), seed=1000 + i))
+                                                  ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/random.py", line 434, in sample
+    raise ValueError("Sample larger than population or is negative")
+ValueError: Sample larger than population or is negative
+
+=== Qwen/Qwen2.5-3B-Instruct layers=36 cities=71
+[dist L=4000 n=48 t=299s] gap=0.138nats  long:acc=0.94,rec=+0.00  short:acc=1.00,rec=+1.00  short_shift:acc=1.00,rec=+1.00  W:acc=0.92,rec=-1.41  W_K:acc=0.15,rec=-45.69  W_V:acc=0.52,rec=-19.94  W_tgt:acc=0.67,rec=-9.77  W_lt1/4:acc=0.94,rec=-0.03  W_lt2/4:acc=0.94,rec=-1.22  W_lt3/4:acc=0.52,rec=-32.97  R:acc=0.92,rec=-1.87  R_gap:acc=0.92,rec=-1.41  RW:acc=1.00,rec=+1.00
+OOM 16000
+OOM 30000
+[text L=4000 n=48 t=596s] gap=0.000nats  long:acc=1.00,rec=+0.00  short:acc=1.00,rec=+1.00  short_shift:acc=1.00,rec=+0.96  W:acc=1.00,rec=+2.88  W_K:acc=0.73,rec=-564268.98  W_V:acc=0.81,rec=-292937.62  W_tgt:acc=0.96,rec=-101096.31  W_lt1/4:acc=1.00,rec=+2.37  W_lt2/4:acc=1.00,rec=-31.76  W_lt3/4:acc=0.92,rec=-155872.66  R:acc=1.00,rec=-11.38  R_gap:acc=1.00,rec=-25.35  RW:acc=1.00,rec=+0.98
+OOM 16000
+OOM 30000
+DONE

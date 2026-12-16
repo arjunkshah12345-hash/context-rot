@@ -1,0 +1,32 @@
+=== Qwen/Qwen2.5-1.5B-Instruct layers=28 cities=73
+[near L=8000 n=32 t=179s] gap=0.047nats  long:acc=1.00,lp=-0.048  short:acc=1.00,lp=-0.000  short_shift:acc=1.00,lp=-0.000  W:acc=0.81,lp=-0.981  W_K:acc=0.16,lp=-4.448  W_V:acc=0.38,lp=-3.138  W_tgt:acc=0.16,lp=-3.448  W_lt1/4:acc=1.00,lp=-0.033  W_lt2/4:acc=1.00,lp=-0.036  W_lt3/4:acc=0.19,lp=-3.913  R:acc=0.88,lp=-0.411  R_gap:acc=0.94,lp=-0.230  RW:acc=1.00,lp=-0.000  A:acc=1.00,lp=-0.065  A_K:acc=0.84,lp=-0.887  A_V:acc=0.94,lp=-0.356  A_lt3/4:acc=1.00,lp=-0.170
+[near L=16000 n=32 t=600s] gap=0.015nats  long:acc=1.00,lp=-0.015  short:acc=1.00,lp=-0.000  short_shift:acc=1.00,lp=-0.000  W:acc=0.69,lp=-1.367  W_K:acc=0.06,lp=-5.078  W_V:acc=0.47,lp=-2.300  W_tgt:acc=0.06,lp=-4.686  W_lt1/4:acc=1.00,lp=-0.012  W_lt2/4:acc=1.00,lp=-0.010  W_lt3/4:acc=0.31,lp=-2.811  R:acc=0.94,lp=-0.361  R_gap:acc=0.91,lp=-0.240  RW:acc=1.00,lp=-0.000  A:acc=1.00,lp=-0.087  A_K:acc=0.91,lp=-0.493  A_V:acc=0.91,lp=-0.393  A_lt3/4:acc=0.97,lp=-0.101
+[near L=30000 n=32 t=1659s] gap=0.277nats  long:acc=0.94,lp=-0.278  short:acc=1.00,lp=-0.000  short_shift:acc=1.00,lp=-0.000  W:acc=0.50,lp=-2.260  W_K:acc=0.03,lp=-5.132  W_V:acc=0.53,lp=-2.273  W_tgt:acc=0.06,lp=-6.329  W_lt1/4:acc=1.00,lp=-0.084  W_lt2/4:acc=1.00,lp=-0.084  W_lt3/4:acc=0.47,lp=-2.721  R:acc=0.91,lp=-0.326  R_gap:acc=0.91,lp=-0.448  RW:acc=1.00,lp=-0.000  A:acc=0.91,lp=-0.338  A_K:acc=0.78,lp=-0.758  A_V:acc=0.91,lp=-0.421  A_lt3/4:acc=0.94,lp=-0.423
+[dist L=8000 n=32 t=1842s] gap=0.075nats  long:acc=0.97,lp=-0.075  short:acc=1.00,lp=-0.000  short_shift:acc=1.00,lp=-0.000  W:acc=0.94,lp=-0.312  W_K:acc=0.38,lp=-2.897  W_V:acc=0.50,lp=-2.842  W_tgt:acc=0.66,lp=-1.067  W_lt1/4:acc=1.00,lp=-0.011  W_lt2/4:acc=1.00,lp=-0.019  W_lt3/4:acc=0.25,lp=-4.726  R:acc=0.78,lp=-0.696  R_gap:acc=0.84,lp=-0.363  RW:acc=1.00,lp=-0.000  A:acc=0.94,lp=-0.312  A_K:acc=0.84,lp=-0.779  A_V:acc=0.81,lp=-0.636  A_lt3/4:acc=0.94,lp=-0.220
+[dist L=16000 n=32 t=2264s] gap=0.150nats  long:acc=0.94,lp=-0.150  short:acc=1.00,lp=-0.000  short_shift:acc=1.00,lp=-0.000  W:acc=0.97,lp=-0.440  W_K:acc=0.31,lp=-3.188  W_V:acc=0.56,lp=-2.062  W_tgt:acc=0.28,lp=-4.315  W_lt1/4:acc=1.00,lp=-0.009  W_lt2/4:acc=1.00,lp=-0.006  W_lt3/4:acc=0.28,lp=-4.279  R:acc=0.69,lp=-1.163  R_gap:acc=0.72,lp=-1.077  RW:acc=1.00,lp=-0.000  A:acc=1.00,lp=-0.004  A_K:acc=0.88,lp=-0.619  A_V:acc=0.97,lp=-0.337  A_lt3/4:acc=0.97,lp=-0.177
+[dist L=30000 n=32 t=3321s] gap=0.151nats  long:acc=0.97,lp=-0.151  short:acc=1.00,lp=-0.000  short_shift:acc=1.00,lp=-0.000  W:acc=0.69,lp=-1.791  W_K:acc=0.38,lp=-2.688  W_V:acc=0.69,lp=-1.488  W_tgt:acc=0.12,lp=-6.522  W_lt1/4:acc=1.00,lp=-0.011  W_lt2/4:acc=0.97,lp=-0.122  W_lt3/4:acc=0.34,lp=-3.979  R:acc=0.78,lp=-0.689  R_gap:acc=0.81,lp=-0.589  RW:acc=1.00,lp=-0.000  A:acc=1.00,lp=-0.062  A_K:acc=0.91,lp=-0.287  A_V:acc=0.94,lp=-0.356  A_lt3/4:acc=0.94,lp=-0.173
+=== ibm-granite/granite-3.3-2b-instruct layers=40 cities=73
+[near L=8000 n=32 t=362s] gap=-0.000nats  long:acc=1.00,lp=-0.000  short:acc=1.00,lp=-0.001  short_shift:acc=1.00,lp=-0.001  W:acc=0.47,lp=-1.897  W_K:acc=0.03,lp=-4.187  W_V:acc=0.12,lp=-7.187  W_tgt:acc=0.09,lp=-4.335  W_lt1/4:acc=1.00,lp=-0.000  W_lt2/4:acc=0.41,lp=-2.917  W_lt3/4:acc=0.38,lp=-3.354  R:acc=1.00,lp=-0.001  R_gap:acc=1.00,lp=-0.000  RW:acc=1.00,lp=-0.001  A:acc=1.00,lp=-0.000  A_K:acc=0.97,lp=-0.330  A_V:acc=0.97,lp=-0.104  A_lt3/4:acc=0.97,lp=-0.038
+[near L=16000 n=32 t=1231s] gap=0.011nats  long:acc=1.00,lp=-0.012  short:acc=1.00,lp=-0.001  short_shift:acc=1.00,lp=-0.001  W:acc=0.28,lp=-3.243  W_K:acc=0.03,lp=-4.605  W_V:acc=0.16,lp=-8.146  W_tgt:acc=0.06,lp=-4.650  W_lt1/4:acc=1.00,lp=-0.004  W_lt2/4:acc=0.53,lp=-2.370  W_lt3/4:acc=0.44,lp=-2.681  R:acc=1.00,lp=-0.005  R_gap:acc=1.00,lp=-0.001  RW:acc=1.00,lp=-0.001  A:acc=1.00,lp=-0.006  A_K:acc=0.97,lp=-0.159  A_V:acc=0.91,lp=-0.611  A_lt3/4:acc=0.97,lp=-0.094
+FAILED ibm-granite/granite-3.3-2b-instruct OutOfMemoryError('CUDA out of memory. Tried to allocate 30.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 4.81 MiB is free. Including non-PyTorch memory, this process has 14.55 GiB memory in use. Of the allocated memory 12.79 GiB is allocated by PyTorch, and 1.64 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)')
+Traceback (most recent call last):
+  File "/kaggle/src/script.py", line 235, in <module>
+    ALL[m] = run_model(m)
+             ~~~~~~~~~^^^
+  File "/kaggle/src/script.py", line 201, in run_model
+    V["W"] = score(W(KL, KS), suffix, sl)
+             ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/src/script.py", line 138, in score
+    c.update(k, v, li)
+    ~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/cache_utils.py", line 792, in update
+    keys, values = self.layers[layer_idx].update(key_states, value_states, cache_kwargs)
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/cache_utils.py", line 120, in update
+    self.keys = torch.cat([self.keys, key_states], dim=-2)
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 30.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 4.81 MiB is free. Including non-PyTorch memory, this process has 14.55 GiB memory in use. Of the allocated memory 12.79 GiB is allocated by PyTorch, and 1.64 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+DONE

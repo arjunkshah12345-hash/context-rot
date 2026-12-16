@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Context Rot in Reused KV Caches</title>
+  <meta name="description" content="Write-time damage in isolated KV chunks when contexts contain look-alike entities." />
+  <style>
+    :root {
+      --bg: #f7f5f1;
+      --fg: #1a1a1a;
+      --muted: #5a5a5a;
+      --rule: #d6d2c8;
+      --card: #fffefb;
+      --accent: #1f4b73;
+      --accent-soft: #e8eef4;
+      --code-bg: #efece6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14161a;
+        --fg: #ece8e1;
+        --muted: #a8a49c;
+        --rule: #2e333b;
+        --card: #1b1f26;
+        --accent: #8eb6d8;
+        --accent-soft: #243041;
+        --code-bg: #222831;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+      font-size: 1.05rem;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    header { margin-bottom: 2rem; }
+    h1 {
+      font-size: clamp(1.7rem, 4.2vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.6rem;
+      font-weight: 650;
+    }
+    .author {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin: 0 0 1.25rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1rem 0 0;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.55rem 0.95rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    @media (prefers-color-scheme: dark) {
+      .btn-primary { color: #10141a; }
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--accent);
+      border-color: var(--rule);
+    }
+    h2 {
+      font-size: 1.2rem;
+      margin: 2.2rem 0 0.75rem;
+      letter-spacing: -0.01em;
+    }
+    p { margin: 0.7rem 0; }
+    .tldr, .abstract, .findings, .limits, .cite {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin: 1rem 0;
+    }
+    .tldr strong { color: var(--accent); }
+    .label {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.45rem;
+      font-weight: 700;
+    }
+    .findings ol {
+      margin: 0.4rem 0 0;
+      padding-left: 1.2rem;
+    }
+    .findings li { margin: 0.55rem 0; }
+    figure {
+      margin: 1.4rem 0;
+      padding: 0;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid var(--rule);
+      background: #fff;
+    }
+    figcaption {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.45rem;
+    }
+    .table-wrap { overflow-x: auto; margin: 1rem 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.9rem;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 0.55rem 0.65rem;
+      text-align: center;
+      border-bottom: 1px solid var(--rule);
+    }
+    th { background: var(--accent-soft); font-weight: 650; }
+    td:first-child, th:first-child { text-align: left; }
+    tr:last-child td { border-bottom: none; }
+    .note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    pre {
+      margin: 0.6rem 0 0;
+      padding: 0.9rem 1rem;
+      background: var(--code-bg);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Context Rot in Reused KV Caches</h1>
+      <p class="author">Arjun Shah</p>
+      <p class="note">Write-time damage from look-alike entities when precomputed KV chunks are reused.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="paper.pdf">Paper (PDF)</a>
+        <a class="btn btn-ghost" href="https://github.com/arjunkshah12345-hash/context-rot">Code (GitHub)</a>
+      </div>
+    </header>
+
+    <section class="tldr">
+      <p class="label">TL;DR</p>
+      <p><strong>Isolated KV chunks fail when the long context holds look-alike entities</strong>, because their keys were never written to discriminate against competitors. Target-aware contrast prefixes repair that damage in controlled transplants; a fully query-agnostic end-to-end pipeline still leaves a large gap to full prefill.</p>
+    </section>
+
+    <section class="abstract">
+      <p class="label">Abstract</p>
+      <p>Serving systems increasingly reuse key–value (KV) caches computed for a chunk of text <em>in isolation</em> and later spliced into a long context. Existing repairs treat the resulting accuracy loss as a generic distribution shift, fixing it by recomputing tokens, patching the cache, or adding a shared prefix. Using RoPE-corrected KV transplants in three open models (Qwen2.5-1.5B/3B, Granite-3.3-2B), we show that the loss is not generic. (i) Long-context retrieval itself barely degrades (94–100% at 30k tokens), and reading a block’s long-context KV from a short position is harmless: the damage is entirely <em>write-time</em>, carried mainly by the keys of later layers. (ii) It appears almost only when the context contains look-alike entities (records sharing the target’s first or last name). (iii) An offline per-layer mean-shift correction repairs chunks encoded after ≥500 tokens of same-genre text but makes isolated chunks <em>worse</em> and does not transfer across genres. (iv) What restores accuracy is not prefix length or genre but whether the prefix contains <em>competitors of the chunk’s own entities</em>: a 2k-token prefix of records with unrelated names recovers 4–35% accuracy, while one whose names collide with the target’s recovers 31–100% (92–100% with a calibrated shift), matching full recomputation. (v) Accuracy rises monotonically with the fraction of competitors, and the competitors must cover <em>both</em> ways the target can be confused; first-name-only or last-name-only look-alikes fail. (vi) 250 tokens (about 25 lines) of competitors suffice when they target one entity, whereas spreading them across all entities in a chunk recovers only 19–77%. A chunk’s keys thus encode <em>how it differs from what came before it</em>. Target-aware contrast prefixes repair write-time damage in controlled transplants, but in a fully query-agnostic end-to-end setting a contrast prefix is no better than an unrelated prefix of the same length, a mean-shift correction does not transfer, and a large gap to full prefill remains.</p>
+    </section>
+
+    <section class="findings">
+      <p class="label">Key findings</p>
+      <ol>
+        <li><strong>Write-time, key-borne damage.</strong> Full long-context accuracy stays at 0.94–1.00 at 30k tokens; reading long-written KV from short positions is nearly free (0.91–1.00). Writing the block with no prefix drops accuracy to 0.28–0.50; transplanting only keys drops it to 0.03.</li>
+        <li><strong>Competitors, not length or genre.</strong> A 2k-token prefix of unrelated-name records recovers 4–35% raw accuracy; colliding names recover 31–100% (92–100% with a calibrated shift).</li>
+        <li><strong>Dose and structure matter.</strong> With a calibrated shift, accuracy rises monotonically with competitor fraction (e.g. Qwen2.5-1.5B 30k: 0.23 → 0.96 as <em>p</em> goes 0 → 1). First-name-only or last-name-only prefixes fail relative to mixed competitors (0.96–1.00).</li>
+        <li><strong>End-to-end gap remains.</strong> On near contexts, CONTRAST reaches 0.38 vs ISO 0.17, but FULL is still 0.69; clean FULL is 0.97 vs ISO 0.50. Query-agnostic chunked reuse leaves a large gap (near ≤0.42, clean ≤0.66).</li>
+      </ol>
+    </section>
+
+    <h2>Figures</h2>
+    <figure>
+      <img src="img/fig1_decomposition.png" alt="Write/read decomposition figure" loading="lazy" />
+      <figcaption>Fig. 1 — Where transplant damage lives (near task).</figcaption>
+    </figure>
+    <figure>
+      <img src="img/fig2_source_length.png" alt="Accuracy vs source prefix length" loading="lazy" />
+      <figcaption>Fig. 2 — Accuracy vs. length of the source prefix used to encode the block.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/fig3_prefix_type.png" alt="Prefix content ablation" loading="lazy" />
+      <figcaption>Fig. 3 — Prefix-content ablation (2k-token source prefix).</figcaption>
+    </figure>
+    <figure>
+      <img src="img/fig4_dose.png" alt="Dose-response to competitors" loading="lazy" />
+      <figcaption>Fig. 4 — Dose–response and competitor structure.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/fig5_contrast_prefix.png" alt="Contrast prefix length results" loading="lazy" />
+      <figcaption>Fig. 5 — Whole-block transplant accuracy vs. contrast-prefix length.</figcaption>
+    </figure>
+
+    <h2>End-to-end results</h2>
+    <p class="note">Query-agnostic chunk encoding on Qwen2.5-1.5B-Instruct (~8k tokens, 40 entities/chunk). FULL is ordinary prefill. TRUE uses each chunk’s real preceding text (†near: 12/16 subset). +shift: per-layer mean correction calibrated on 8 near samples.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2">Method</th>
+            <th colspan="2">near (n=48)</th>
+            <th colspan="2">clean (n=32)</th>
+          </tr>
+          <tr>
+            <th>raw</th>
+            <th>+shift</th>
+            <th>raw</th>
+            <th>+shift</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>FULL</td><td>0.69</td><td>—</td><td>0.97</td><td>—</td></tr>
+          <tr><td>TRUE</td><td>0.75†</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>ISO</td><td>0.17</td><td>0.04</td><td>0.50</td><td>0.16</td></tr>
+          <tr><td>SHARED</td><td>0.35</td><td>0.12</td><td>0.56</td><td>0.38</td></tr>
+          <tr><td>CONTRAST</td><td>0.38</td><td>0.42</td><td>0.56</td><td>0.56</td></tr>
+          <tr><td>RAND</td><td>0.33</td><td>0.21</td><td>0.66</td><td>0.59</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="limits">
+      <p class="label">Limitations</p>
+      <p>Synthetic single-fact retrieval with single-token answers; three models of 1.5–3B parameters for the transplant study, and a single model (Qwen2.5-1.5B-Instruct, CPU fp32) for the end-to-end test; 32–48 evaluation samples per cell; the end-to-end shift is calibrated on only 8 near samples. Competitor generation here uses the task’s known name structure; real corpora would need an entity linker or a model to propose look-alikes. Natural-language RAG benchmarks with entity-dense documents and larger models are future work. Transplant “with shift” numbers use a mean shift calibrated on held-out samples of the same configuration, so they are an upper bound on what an offline correction achieves.</p>
+    </section>
+
+    <section class="cite">
+      <p class="label">Cite</p>
+      <pre>@misc{shah2026contextrot,
+  title        = {Context Rot in Reused KV Caches},
+  author       = {Arjun Shah},
+  year         = {2026},
+  howpublished = {\url{https://arjunkshah12345-hash.github.io/context-rot/}},
+  note         = {Paper and code}
+}</pre>
+    </section>
+
+    <footer>
+      Arjun Shah · <a href="https://github.com/arjunkshah12345-hash/context-rot">github.com/arjunkshah12345-hash/context-rot</a>
+    </footer>
+  </div>
+</body>
+</html>

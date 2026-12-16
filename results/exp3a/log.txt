@@ -1,0 +1,51 @@
+=== Qwen/Qwen2.5-1.5B-Instruct layers=28
+[cal] near LT=8000 done t=48s
+[near LT=8000 t=200s] long acc=0.97 lp=-0.118 selfcheck lp=-0.118
+   S=     0 raw_block:0.81/-1.05  raw_tgt:0.38/-2.59  shift_block:0.00/-5.59  shift_tgt:0.00/-5.71  affine_block:0.00/-5.96  affine_tgt:0.00/-6.07   cosK(early/late)=0.980/0.882 cosV=0.932/0.833 normK=0.843 normV=0.984
+   S=   500 raw_block:0.78/-1.15  raw_tgt:0.56/-2.21  shift_block:0.88/-0.47  shift_tgt:0.88/-0.38  affine_block:0.69/-1.63  affine_tgt:0.56/-1.97   cosK(early/late)=0.997/0.971 cosV=0.987/0.949 normK=1.000 normV=1.015
+   S=  2000 raw_block:0.94/-0.46  raw_tgt:0.88/-0.70  shift_block:1.00/-0.05  shift_tgt:1.00/-0.03  affine_block:0.91/-0.51  affine_tgt:0.88/-0.47   cosK(early/late)=0.999/0.985 cosV=0.995/0.977 normK=1.019 normV=1.008
+[cal] near LT=30000 done t=587s
+[near LT=30000 t=1555s] long acc=0.88 lp=-0.400 selfcheck lp=-0.400
+   S=     0 raw_block:0.59/-1.97  raw_tgt:0.00/-6.53  shift_block:0.00/-5.39  shift_tgt:0.00/-5.73  affine_block:0.00/-6.22  affine_tgt:0.00/-6.13   cosK(early/late)=0.977/0.882 cosV=0.923/0.836 normK=0.842 normV=1.005
+   S=   500 raw_block:0.22/-4.92  raw_tgt:0.16/-4.96  shift_block:0.81/-0.88  shift_tgt:0.84/-0.61  affine_block:0.19/-4.59  affine_tgt:0.28/-3.75   cosK(early/late)=0.995/0.961 cosV=0.979/0.926 normK=1.000 normV=1.061
+   S=  2000 raw_block:0.34/-3.74  raw_tgt:0.31/-3.69  shift_block:0.91/-0.30  shift_tgt:1.00/-0.11  affine_block:0.53/-2.43  affine_tgt:0.50/-1.90   cosK(early/late)=0.998/0.975 cosV=0.989/0.952 normK=1.019 normV=1.058
+   S=  8000 raw_block:0.72/-1.37  raw_tgt:0.69/-1.30  shift_block:0.91/-0.35  shift_tgt:0.94/-0.23  affine_block:0.66/-1.46  affine_tgt:0.75/-1.21   cosK(early/late)=0.999/0.984 cosV=0.995/0.967 normK=1.005 normV=1.050
+   S= 16000 raw_block:0.88/-0.38  raw_tgt:0.84/-0.53  shift_block:0.94/-0.17  shift_tgt:0.94/-0.16  affine_block:0.75/-1.01  affine_tgt:0.81/-0.97   cosK(early/late)=0.999/0.989 cosV=0.997/0.977 normK=0.993 normV=1.038
+[cal] text LT=8000 done t=1604s
+[text LT=8000 t=1753s] long acc=1.00 lp=-0.009 selfcheck lp=-0.009
+   S=     0 raw_block:0.97/-0.04  raw_tgt:0.94/-0.10  shift_block:1.00/-0.00  shift_tgt:0.94/-0.31  affine_block:0.97/-0.03  affine_tgt:0.84/-0.68   cosK(early/late)=0.989/0.942 cosV=0.959/0.949 normK=0.896 normV=0.973
+   S=   500 raw_block:1.00/-0.00  raw_tgt:1.00/-0.02  shift_block:1.00/-0.00  shift_tgt:1.00/-0.01  affine_block:1.00/-0.01  affine_tgt:0.84/-0.73   cosK(early/late)=0.996/0.979 cosV=0.983/0.964 normK=0.968 normV=1.000
+   S=  2000 raw_block:1.00/-0.00  raw_tgt:1.00/-0.01  shift_block:1.00/-0.00  shift_tgt:1.00/-0.00  affine_block:1.00/-0.01  affine_tgt:0.91/-0.25   cosK(early/late)=0.998/0.984 cosV=0.989/0.973 normK=0.971 normV=1.000
+[cal] text LT=30000 done t=2134s
+[text LT=30000 t=3089s] long acc=1.00 lp=-0.003 selfcheck lp=-0.003
+   S=     0 raw_block:0.78/-1.38  raw_tgt:0.31/-4.77  shift_block:1.00/-0.00  shift_tgt:0.94/-0.32  affine_block:1.00/-0.01  affine_tgt:0.81/-0.89   cosK(early/late)=0.986/0.922 cosV=0.952/0.938 normK=0.859 normV=0.983
+   S=   500 raw_block:0.94/-0.22  raw_tgt:0.81/-0.96  shift_block:1.00/-0.00  shift_tgt:1.00/-0.00  affine_block:1.00/-0.01  affine_tgt:0.78/-0.78   cosK(early/late)=0.994/0.967 cosV=0.978/0.952 normK=0.928 normV=1.010
+   S=  2000 raw_block:1.00/-0.01  raw_tgt:0.97/-0.23  shift_block:1.00/-0.00  shift_tgt:1.00/-0.00  affine_block:1.00/-0.01  affine_tgt:0.88/-0.28   cosK(early/late)=0.997/0.973 cosV=0.985/0.961 normK=0.931 normV=1.010
+   S=  8000 raw_block:1.00/-0.00  raw_tgt:0.97/-0.09  shift_block:1.00/-0.00  shift_tgt:1.00/-0.00  affine_block:1.00/-0.01  affine_tgt:0.97/-0.10   cosK(early/late)=0.998/0.984 cosV=0.991/0.971 normK=0.960 normV=1.011
+   S= 16000 raw_block:0.97/-0.09  raw_tgt:1.00/-0.01  shift_block:0.97/-0.08  shift_tgt:1.00/-0.00  affine_block:0.97/-0.10  affine_tgt:0.97/-0.18   cosK(early/late)=0.999/0.990 cosV=0.993/0.978 normK=0.978 normV=1.007
+=== ibm-granite/granite-3.3-2b-instruct layers=40
+[cal] near LT=8000 done t=104s
+[near LT=8000 t=399s] long acc=1.00 lp=-0.001 selfcheck lp=-0.001
+   S=     0 raw_block:0.47/-2.01  raw_tgt:0.25/-4.11  shift_block:0.06/-6.60  shift_tgt:0.09/-6.61  affine_block:0.00/-7.63  affine_tgt:0.00/-7.21   cosK(early/late)=0.985/0.914 cosV=0.908/0.728 normK=0.828 normV=1.039
+   S=   500 raw_block:1.00/-0.00  raw_tgt:1.00/-0.00  shift_block:1.00/-0.01  shift_tgt:1.00/-0.00  affine_block:0.91/-0.34  affine_tgt:0.53/-1.93   cosK(early/late)=0.996/0.969 cosV=0.971/0.866 normK=0.933 normV=1.021
+   S=  2000 raw_block:1.00/-0.00  raw_tgt:0.97/-0.10  shift_block:1.00/-0.00  shift_tgt:0.97/-0.04  affine_block:1.00/-0.06  affine_tgt:0.81/-1.10   cosK(early/late)=0.999/0.982 cosV=0.989/0.927 normK=0.978 normV=1.010
+[cal] near LT=30000 done t=1231s
+[near LT=30000 t=3296s] long acc=0.84 lp=-0.415 selfcheck lp=-0.415
+   S=     0 raw_block:0.16/-4.90  raw_tgt:0.06/-5.51  shift_block:0.09/-6.77  shift_tgt:0.06/-7.02  affine_block:0.00/-9.20  affine_tgt:0.00/-8.41   cosK(early/late)=0.981/0.910 cosV=0.890/0.713 normK=0.822 normV=1.046
+   S=   500 raw_block:0.94/-0.29  raw_tgt:0.88/-0.31  shift_block:1.00/-0.00  shift_tgt:1.00/-0.01  affine_block:0.38/-2.21  affine_tgt:0.03/-6.42   cosK(early/late)=0.993/0.958 cosV=0.953/0.829 normK=0.927 normV=1.029
+   S=  2000 raw_block:0.91/-0.41  raw_tgt:0.88/-0.59  shift_block:1.00/-0.00  shift_tgt:0.97/-0.27  affine_block:0.66/-1.31  affine_tgt:0.12/-5.12   cosK(early/late)=0.997/0.974 cosV=0.976/0.893 normK=0.972 normV=1.017
+   S=  8000 raw_block:0.78/-0.58  raw_tgt:0.66/-1.76  shift_block:0.97/-0.06  shift_tgt:0.94/-0.16  affine_block:0.66/-0.92  affine_tgt:0.44/-2.87   cosK(early/late)=0.999/0.986 cosV=0.990/0.943 normK=0.995 normV=1.008
+   S= 16000 raw_block:0.94/-0.21  raw_tgt:0.78/-0.96  shift_block:0.94/-0.10  shift_tgt:0.91/-0.20  affine_block:0.81/-0.71  affine_tgt:0.53/-2.54   cosK(early/late)=1.000/0.990 cosV=0.995/0.959 normK=1.001 normV=1.001
+[cal] text LT=8000 done t=3396s
+[text LT=8000 t=3688s] long acc=1.00 lp=-0.000 selfcheck lp=-0.000
+   S=     0 raw_block:0.97/-0.07  raw_tgt:0.81/-1.25  shift_block:0.94/-0.18  shift_tgt:0.88/-0.65  affine_block:0.91/-0.46  affine_tgt:0.66/-2.03   cosK(early/late)=0.990/0.952 cosV=0.948/0.890 normK=0.886 normV=0.970
+   S=   500 raw_block:1.00/-0.00  raw_tgt:1.00/-0.01  shift_block:0.97/-0.11  shift_tgt:1.00/-0.02  affine_block:1.00/-0.01  affine_tgt:0.75/-1.69   cosK(early/late)=0.996/0.977 cosV=0.970/0.908 normK=0.960 normV=0.998
+   S=  2000 raw_block:0.97/-0.04  raw_tgt:0.97/-0.05  shift_block:0.97/-0.30  shift_tgt:1.00/-0.01  affine_block:0.97/-0.17  affine_tgt:0.75/-1.69   cosK(early/late)=0.998/0.982 cosV=0.981/0.923 normK=0.979 normV=1.000
+[cal] text LT=30000 done t=4504s
+[text LT=30000 t=6531s] long acc=1.00 lp=-0.001 selfcheck lp=-0.001
+   S=     0 raw_block:0.97/-0.09  raw_tgt:0.69/-3.10  shift_block:0.94/-0.07  shift_tgt:0.91/-0.36  affine_block:0.94/-0.29  affine_tgt:0.66/-2.80   cosK(early/late)=0.986/0.952 cosV=0.936/0.876 normK=0.875 normV=0.972
+   S=   500 raw_block:1.00/-0.02  raw_tgt:0.88/-0.86  shift_block:0.97/-0.50  shift_tgt:1.00/-0.02  affine_block:0.97/-0.10  affine_tgt:0.59/-3.74   cosK(early/late)=0.993/0.969 cosV=0.958/0.879 normK=0.948 normV=1.001
+   S=  2000 raw_block:1.00/-0.00  raw_tgt:0.88/-0.62  shift_block:0.97/-0.29  shift_tgt:1.00/-0.00  affine_block:0.97/-0.10  affine_tgt:0.62/-4.14   cosK(early/late)=0.996/0.974 cosV=0.971/0.895 normK=0.967 normV=1.003
+   S=  8000 raw_block:1.00/-0.00  raw_tgt:1.00/-0.00  shift_block:1.00/-0.00  shift_tgt:1.00/-0.00  affine_block:1.00/-0.00  affine_tgt:0.91/-0.69   cosK(early/late)=0.998/0.988 cosV=0.983/0.936 normK=0.987 normV=1.003
+   S= 16000 raw_block:1.00/-0.00  raw_tgt:0.97/-0.05  shift_block:1.00/-0.00  shift_tgt:1.00/-0.01  affine_block:1.00/-0.01  affine_tgt:0.88/-0.64   cosK(early/late)=0.999/0.992 cosV=0.988/0.950 normK=1.000 normV=1.004
+DONE

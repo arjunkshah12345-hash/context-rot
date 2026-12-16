@@ -1,0 +1,67 @@
+=== Qwen/Qwen2.5-1.5B-Instruct layers=28
+[cal] near LT=8000 t=64s
+[cal] near LT=30000 t=343s
+[near LT=8000 t=702s] long acc=1.00 lp=-0.045 n=48
+   S0   block raw:0.90/-0.70  own:0.06/-5.61  xLT:0.06/-6.08
+   S0   tgt   raw:0.27/-3.19  own:0.06/-5.54  xLT:0.06/-5.59
+   P100 block raw:0.96/-0.24  own:0.98/-0.13  xLT:0.98/-0.12
+   P100 tgt   raw:0.90/-0.55  own:1.00/-0.06  xLT:1.00/-0.03
+   ALL  block raw:0.40/-3.33  own:0.35/-3.32  xLT:0.38/-3.26
+   ALL  tgt   raw:0.25/-4.54  own:0.33/-3.68  xLT:0.35/-3.56
+   ALL@250 block raw:0.19/-4.91  own:0.10/-4.59  xLT:0.12/-4.97
+   ALL@250 tgt   raw:0.08/-5.28  own:0.12/-4.85  xLT:0.15/-4.99
+   ALL@500 block raw:0.23/-4.66  own:0.21/-4.28  xLT:0.17/-4.59
+   ALL@500 tgt   raw:0.12/-5.18  own:0.23/-4.43  xLT:0.23/-4.48
+   P100@250 block raw:0.81/-0.91  own:0.88/-0.45  xLT:0.85/-0.50
+   P100@250 tgt   raw:0.46/-2.39  own:0.94/-0.56  xLT:0.94/-0.37
+   P100@500 block raw:0.83/-0.75  own:0.94/-0.26  xLT:0.92/-0.31
+   P100@500 tgt   raw:0.60/-1.88  own:0.96/-0.25  xLT:0.98/-0.11
+[near LT=30000 t=1926s] long acc=0.94 lp=-0.168 n=48
+   S0   block raw:0.54/-2.20  own:0.06/-5.19  xLT:0.06/-5.28
+   S0   tgt   raw:0.06/-5.71  own:0.02/-5.34  xLT:0.02/-5.44
+   P100 block raw:0.56/-2.59  own:0.90/-0.44  xLT:0.79/-1.08
+   P100 tgt   raw:0.40/-3.04  own:0.96/-0.20  xLT:0.77/-1.06
+   ALL  block raw:0.15/-5.19  own:0.19/-3.83  xLT:0.15/-4.64
+   ALL  tgt   raw:0.06/-5.47  own:0.21/-4.09  xLT:0.15/-4.73
+   ALL@250 block raw:0.06/-5.65  own:0.10/-4.54  xLT:0.06/-4.96
+   ALL@250 tgt   raw:0.00/-5.58  own:0.08/-4.90  xLT:0.06/-5.18
+   ALL@500 block raw:0.04/-5.94  own:0.12/-4.30  xLT:0.08/-4.86
+   ALL@500 tgt   raw:0.00/-5.68  own:0.15/-4.51  xLT:0.08/-5.03
+   P100@250 block raw:0.33/-3.68  own:0.83/-0.93  xLT:0.75/-1.47
+   P100@250 tgt   raw:0.10/-4.87  own:0.79/-0.97  xLT:0.52/-2.20
+   P100@500 block raw:0.42/-3.50  own:0.88/-0.65  xLT:0.79/-1.15
+   P100@500 tgt   raw:0.21/-4.47  own:0.88/-0.63  xLT:0.69/-1.48
+=== ibm-granite/granite-3.3-2b-instruct layers=40
+[cal] near LT=8000 t=141s
+[cal] near LT=30000 t=749s
+[near LT=8000 t=1453s] long acc=1.00 lp=-0.005 n=48
+   S0   block raw:0.40/-1.92  own:0.02/-6.57  xLT:0.15/-4.90
+   S0   tgt   raw:0.12/-4.13  own:0.02/-6.54  xLT:0.10/-4.78
+   P100 block raw:1.00/-0.00  own:1.00/-0.01  xLT:1.00/-0.00
+   P100 tgt   raw:0.98/-0.02  own:0.96/-0.08  xLT:1.00/-0.00
+   ALL  block raw:0.58/-2.13  own:0.54/-1.91  xLT:0.62/-1.35
+   ALL  tgt   raw:0.62/-1.89  own:0.65/-1.82  xLT:0.83/-0.46
+   ALL@250 block raw:0.38/-3.19  own:0.29/-3.72  xLT:0.52/-2.22
+   ALL@250 tgt   raw:0.40/-3.27  own:0.31/-3.68  xLT:0.60/-1.52
+   ALL@500 block raw:0.46/-2.92  own:0.35/-2.82  xLT:0.54/-1.67
+   ALL@500 tgt   raw:0.50/-2.88  own:0.46/-2.91  xLT:0.75/-0.79
+   P100@250 block raw:1.00/-0.01  own:1.00/-0.01  xLT:1.00/-0.00
+   P100@250 tgt   raw:1.00/-0.01  own:1.00/-0.01  xLT:1.00/-0.00
+   P100@500 block raw:1.00/-0.01  own:1.00/-0.00  xLT:1.00/-0.00
+   P100@500 tgt   raw:1.00/-0.00  own:1.00/-0.00  xLT:1.00/-0.00
+[near LT=30000 t=4094s] long acc=0.88 lp=-0.457 n=48
+   S0   block raw:0.21/-5.01  own:0.04/-6.69  xLT:0.02/-8.50
+   S0   tgt   raw:0.10/-5.61  own:0.00/-7.08  xLT:0.00/-8.34
+   P100 block raw:0.88/-0.50  own:0.98/-0.03  xLT:0.92/-0.26
+   P100 tgt   raw:0.73/-0.74  own:0.96/-0.10  xLT:0.79/-0.74
+   ALL  block raw:0.31/-5.93  own:0.38/-3.21  xLT:0.31/-5.45
+   ALL  tgt   raw:0.21/-5.88  own:0.50/-3.08  xLT:0.15/-5.69
+   ALL@250 block raw:0.19/-6.56  own:0.29/-4.16  xLT:0.15/-6.82
+   ALL@250 tgt   raw:0.15/-6.20  own:0.27/-4.45  xLT:0.10/-6.92
+   ALL@500 block raw:0.27/-6.77  own:0.35/-3.76  xLT:0.19/-6.35
+   ALL@500 tgt   raw:0.17/-6.25  own:0.31/-3.73  xLT:0.15/-6.39
+   P100@250 block raw:0.79/-0.61  own:1.00/-0.01  xLT:0.85/-0.65
+   P100@250 tgt   raw:0.83/-0.44  own:1.00/-0.00  xLT:0.83/-0.71
+   P100@500 block raw:0.81/-0.55  own:1.00/-0.00  xLT:0.88/-0.39
+   P100@500 tgt   raw:0.85/-0.38  own:1.00/-0.00  xLT:0.92/-0.39
+DONE
