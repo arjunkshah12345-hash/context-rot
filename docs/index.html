@@ -189,21 +189,22 @@
 
     <section class="tldr">
       <p class="label">TL;DR</p>
-      <p><strong>Isolated KV chunks fail when the long context holds look-alike entities</strong>, because their write-time representations were never shaped against competitors (with a key/value-consistency caveat on key-only transplants). Target-aware contrast prefixes repair that damage in controlled transplants; a fully query-agnostic end-to-end pipeline still leaves a large gap to full prefill.</p>
+      <p><strong>Isolated KV chunks fail when the long context holds look-alike entities</strong>, because their write-time representations were never shaped against competitors. Key/value mixes collapse in both directions (damage is not localized to keys). Target-aware contrast prefixes repair that damage in controlled transplants; end-to-end, contrast prefixes, mean shifts, and 5–15% selective recomputation (even with an oracle CacheBlend selector) leave a large gap to full prefill.</p>
     </section>
 
     <section class="abstract">
       <p class="label">Abstract</p>
-      <p>Serving systems increasingly reuse key–value (KV) caches computed for a chunk of text <em>in isolation</em> and later spliced into a long context. Existing repairs treat the resulting accuracy loss as a generic distribution shift, fixing it by recomputing tokens, patching the cache, or adding a shared prefix. On a synthetic name→city retrieval task with single-token answers, using RoPE-corrected KV transplants in three open 1.5–3B models (Qwen2.5-1.5B/3B, Granite-3.3-2B), we show that the loss is not generic in this setting. (i) Long-context retrieval itself barely degrades (94–100% at 30k tokens), and reading a block’s long-context KV from a short position is harmless: under these transplants the damage is <em>write-time</em>, with isolated key transplants (mixed with native values) failing most sharply in later layers—subject to a key/value consistency caveat. (ii) It appears almost only when the context contains look-alike entities (records sharing the target’s first or last name). (iii) An offline per-layer mean-shift correction repairs chunks encoded after ≥500 tokens of same-genre text but makes isolated chunks <em>worse</em> and does not transfer across genres. (iv) What restores accuracy is not prefix length or genre but whether the prefix contains <em>competitors of the chunk’s own entities</em>: a 2k-token prefix of records with unrelated names recovers 4–35% accuracy, while one whose names collide with the target’s recovers 31–100% (92–100% with a calibrated shift), matching full recomputation. (v) Accuracy rises monotonically with the fraction of competitors, and the competitors must cover <em>both</em> ways the target can be confused; first-name-only or last-name-only look-alikes fail. (vi) 250 tokens (about 25 lines) of competitors suffice when they target one entity, whereas spreading them across all entities in a chunk recovers only 19–77%. Target-aware contrast prefixes repair write-time damage in controlled transplants, but in a fully query-agnostic end-to-end setting a contrast prefix is no better than an unrelated prefix of the same length, a mean-shift correction does not transfer, and a large gap to full prefill remains.</p>
+      <p>Serving systems increasingly reuse key–value (KV) caches computed for a chunk of text <em>in isolation</em> and later spliced into a long context. Existing repairs treat the resulting accuracy loss as a generic distribution shift, fixing it by recomputing tokens, patching the cache, or adding a shared prefix. On a synthetic name→city retrieval task with single-token answers, using RoPE-corrected KV transplants in three open 1.5–3B models (Qwen2.5-1.5B/3B, Granite-3.3-2B), we show that the loss is not generic in this setting. (i) Long-context retrieval itself barely degrades (94–100% at 30k tokens), and reading a block’s long-context KV from a short position is harmless: under these transplants the damage is <em>write-time</em> and late-layer; mixing isolated and full-context keys/values collapses accuracy in either direction, so earlier key-only failures reflect K/V inconsistency rather than key localization. (ii) It appears almost only when the context contains look-alike entities (records sharing the target’s first or last name). (iii) An offline per-layer mean-shift correction repairs chunks encoded after ≥500 tokens of same-genre text but makes isolated chunks <em>worse</em> and does not transfer across genres. (iv) What restores accuracy is not prefix length or genre but whether the prefix contains <em>competitors of the chunk’s own entities</em>: a 2k-token prefix of records with unrelated names recovers 4–35% accuracy, while one whose names collide with the target’s recovers 31–100% (92–100% with a calibrated shift), matching full recomputation. (v) Accuracy rises monotonically with the fraction of competitors, and the competitors must cover <em>both</em> ways the target can be confused; first-name-only or last-name-only look-alikes fail. (vi) 250 tokens (about 25 lines) of competitors suffice when they target one entity, whereas spreading them across all entities in a chunk recovers only 19–77%. Target-aware contrast prefixes repair write-time damage in controlled transplants, but in a fully query-agnostic end-to-end setting a contrast prefix is no better than an unrelated prefix of the same length, a mean-shift correction does not transfer, selective recomputation at 5–15% budgets recovers essentially none of the gap—even with an oracle CacheBlend-style selector—and a large gap to full prefill remains.</p>
     </section>
 
     <section class="findings">
       <p class="label">Key findings</p>
       <ol>
-        <li><strong>Write-time damage (with a K/V caveat).</strong> Full long-context accuracy stays at 0.94–1.00 at 30k tokens; reading long-written KV from short positions is nearly free (0.91–1.00). Writing the block with no prefix drops accuracy to 0.28–0.50; transplanting only keys with native values drops it to 0.03—worse than isolating both, so the key-only failure is not a pure key attribution.</li>
+        <li><strong>Write-time damage; not key localization.</strong> Full long-context accuracy stays at 0.94–1.00 at 30k tokens; reading long-written KV from short positions is nearly free (0.91–1.00). Writing the block with no prefix drops accuracy to 0.28–0.50. Mixing ISO and FULL keys/values collapses further in both directions (KONLY and VONLY at 0.00 near), so earlier key-only transplant failures reflect K/V inconsistency.</li>
         <li><strong>Competitors, not length or genre.</strong> A 2k-token prefix of unrelated-name records recovers 4–35% raw accuracy; colliding names recover 31–100% (92–100% with a calibrated shift). Both name halves and dose matter; spreading competitors dilutes the repair.</li>
-        <li><strong>End-to-end gap remains.</strong> On near contexts, CONTRAST reaches 0.38 vs ISO 0.17 (McNemar <em>p</em>=0.021), but is no better than RAND (McNemar <em>p</em>=0.815); FULL is still 0.69 (vs ISO McNemar <em>p</em>=1.6×10<sup>−6</sup>). Mean-shift corrections do not transfer to fully chunked inference.</li>
-        <li><strong>Positioning.</strong> CacheBlend/EPIC repair via selective recomputation; Peng et al. (arXiv:2611.06397) study distractor structure and repair budgets. We add write/read localization and competitor-structure ablations on synthetic name→city retrieval—not a matched-compute serving baseline.</li>
+        <li><strong>End-to-end gap remains.</strong> On near contexts, CONTRAST reaches 0.38 vs ISO 0.17 (McNemar <em>p</em>=0.021), but is no better than RAND (McNemar <em>p</em>=0.815); FULL is still 0.69. TRUE matches FULL on all 80 samples. Mean-shift corrections do not transfer.</li>
+        <li><strong>Selective recompute (exp9) recovers little.</strong> At 5–15% budgets, SR methods stay near ISO (at best 0.25–0.29 vs FULL 0.69 near); even an <em>oracle</em> CacheBlend-style selector is not significant vs ISO. This is a synthetic adversarial setting—not a claim that CacheBlend fails on natural RAG.</li>
+        <li><strong>Positioning.</strong> CacheBlend/EPIC repair via selective recomputation; Peng et al. (arXiv:2611.06397) study distractor structure and repair budgets. We add write/read localization, competitor-structure ablations, and a negative selective-recompute result on synthetic name→city retrieval—not a matched-compute serving baseline.</li>
       </ol>
     </section>
 
@@ -230,7 +231,7 @@
     </figure>
 
     <h2>End-to-end results</h2>
-    <p class="note">Query-agnostic chunk encoding on Qwen2.5-1.5B-Instruct (~8k tokens, 40 entities/chunk). FULL is ordinary prefill. TRUE† is a pipeline sanity check on <em>n</em>=16 near samples only (12/16 correct); validating TRUE on the full near set is future work. +shift: per-layer mean correction calibrated on 8 near samples. Brackets are 95% Wilson intervals. Paired McNemar tests replace earlier Fisher <em>p</em>-values for these comparisons.</p>
+    <p class="note">Query-agnostic chunk encoding on Qwen2.5-1.5B-Instruct (~8k tokens, 40 entities/chunk). FULL is ordinary prefill. TRUE† here is an earlier partial (<em>n</em>=16 near) check; TRUE on the full near/clean sets matches FULL exactly (see exp9 below). +shift: per-layer mean correction calibrated on 8 near samples. Brackets are 95% Wilson intervals. Paired McNemar tests replace earlier Fisher <em>p</em>-values for these comparisons.</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -257,14 +258,39 @@
       </table>
     </div>
 
+    <h2>Selective recomputation and K/V consistency (exp9)</h2>
+    <p class="note">Same e2e setup, paired methods. SR_CB uses FULL layer-1 KV and is an <em>oracle</em> upper bound on CacheBlend’s selector. Exact McNemar <em>p</em>-values in the paper. Per-sample CPU: FULL 37&nbsp;s; ISO 31&nbsp;s; SR +6–28&nbsp;s; RAND1K 111&nbsp;s; TRUE 416&nbsp;s.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>near (n=48)</th>
+            <th>clean (n=32)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>FULL</td><td>0.69 (33)</td><td>0.97</td></tr>
+          <tr><td>TRUE</td><td>0.69 (33)</td><td>0.97</td></tr>
+          <tr><td>ISO</td><td>0.17 (8)</td><td>0.50</td></tr>
+          <tr><td>RAND1K</td><td>0.29 (14)</td><td>0.62</td></tr>
+          <tr><td>KONLY</td><td>0.00 (0)</td><td>0.09</td></tr>
+          <tr><td>VONLY</td><td>0.00 (0)</td><td>0.06</td></tr>
+          <tr><td>SR_RAND 5% / 15%</td><td>0.19 / 0.19</td><td>0.50 / 0.56</td></tr>
+          <tr><td>SR_BOUND 5% / 15%</td><td>0.21 / 0.29</td><td>0.50 / 0.44</td></tr>
+          <tr><td>SR_NAME 5% / 15%</td><td>0.17 / 0.12</td><td>0.50 / 0.44</td></tr>
+          <tr><td>SR_CB (oracle) 5% / 15%</td><td>0.19 / 0.25</td><td>0.47 / 0.53</td></tr>
+        </tbody>
+      </table>
+    </div>
 
     <section class="findings">
       <p class="label">Related work (positioning)</p>
-      <p>Lost in the Middle (Liu et al., arXiv:2307.03172) and Chroma’s Context Rot report (Hong et al., 2025) study long-context reading. CacheBlend (Yao et al., arXiv:2405.16444) and EPIC (Hu et al., arXiv:2410.15332) repair non-prefix reuse by selective recomputation. Peng et al. (arXiv:2611.06397) study distractor structure and where a KV-repair budget should go. SurroKV (anonymous ICLR 2027; no public arXiv ID) encodes chunks behind a fixed surrogate preceding context. This paper’s contribution is mechanistic localization and competitor-structure ablations on synthetic retrieval—not a new recomputation or surrogate serving method.</p>
+      <p>Lost in the Middle (Liu et al., arXiv:2307.03172) and Chroma’s Context Rot report (Hong et al., 2025) study long-context reading. CacheBlend (Yao et al., arXiv:2405.16444) and EPIC (Hu et al., arXiv:2410.15332) repair non-prefix reuse by selective recomputation; on this synthetic directory, 5–15% budgets (including an oracle selector) recover little. Peng et al. (arXiv:2611.06397) study distractor structure and where a KV-repair budget should go. SurroKV (anonymous ICLR 2027; no public arXiv ID) encodes chunks behind a fixed surrogate preceding context. This paper’s contribution is mechanistic localization and competitor-structure ablations on synthetic retrieval—not a matched-compute claim that CacheBlend fails on natural RAG.</p>
     </section>
     <section class="limits">
       <p class="label">Limitations</p>
-      <p>Synthetic name→city retrieval only, with single-token answers and no natural-language documents; 1.5–3B models for transplants and a single 1.5B model for end-to-end; TRUE sanity check on only 16 near samples; no matched-compute comparison against CacheBlend, EPIC, or SurroKV. Competitor generation uses the task’s known name structure. Accuracy figures include 95% Wilson intervals; end-to-end significance uses paired McNemar / Wilcoxon. Transplant “with shift” numbers are an upper bound on offline correction.</p>
+      <p>Synthetic name→city retrieval only, with single-token answers and no natural-language documents; 1.5–3B models for transplants and a single 1.5B model for end-to-end / selective recompute; SR budgets only at 5% and 15%; SR_CB is an oracle selector; no matched-compute claim that CacheBlend fails on natural RAG. Competitor generation uses the task’s known name structure. Accuracy figures include 95% Wilson intervals; end-to-end significance uses paired McNemar / Wilcoxon. Transplant “with shift” numbers are an upper bound on offline correction.</p>
     </section>
 
     <section class="cite">
