@@ -17,3 +17,5 @@ kaggle.json
 *.egg-info/
 .venv/
 venv/
+submission/arxiv_source.tar.gz
+submission/arxiv_source/
