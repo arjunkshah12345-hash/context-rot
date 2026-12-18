@@ -6,7 +6,7 @@ To answer questions faster, AI systems often pre-read documents in separate chun
 
 ## 2. 30-Second Spoken Pitch
 
-> To run faster, AI systems often read documents in separate chunks and save a KV cache—a reusable set of memory notes from processing each word—to stitch together later. I found these saved notes fail when a document has look-alike names, dropping accuracy from 94–100% to 28–50%, because the notes were written without seeing those look-alikes. Showing look-alikes repaired single chunks in controlled tests, but in realistic end-to-end tests, existing fixes mostly failed—reaching at most 42% versus 69% for reading everything fresh.
+> To run faster, AI systems often read documents in separate chunks and save a KV cache—a reusable set of memory notes from processing each word—to stitch together later. I found these saved notes fail when a document has look-alike names, dropping accuracy from 94–100% to 28–50%, because the notes were written without seeing those look-alikes. Showing look-alikes repaired single chunks in controlled tests, but in realistic end-to-end tests, the fixes I tried mostly failed—reaching at most 42% versus 69% for reading everything fresh.
 
 ## 3. Glossary
 
