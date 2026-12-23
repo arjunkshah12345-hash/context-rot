@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;width:1200px;height:675px;background:#fff;color:#000;font-family:"Inter",-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;padding:56px 72px;display:flex;flex-direction:column;justify-content:space-between}
+.kicker{font-size:15px;color:#5d5d5d;font-weight:500}
+h1{font-size:48px;font-weight:500;line-height:1.06;letter-spacing:-.025em;margin:14px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:32px}
+.panel{border:1px solid #ececec;border-radius:6px;padding:30px 32px;background:#fff;display:flex;flex-direction:column;gap:18px}
+.panel.good{background:#f7f7f7;border-color:transparent}
+.ptag{display:inline-flex;align-self:flex-start;font-size:13px;font-weight:500;padding:4px 12px;border-radius:999px;background:#fdecea;color:#c4352b}
+.panel.good .ptag{background:#000;color:#fff}
+.chunks{display:flex;flex-direction:column;gap:10px}
+.ch{padding:14px 16px;border-radius:4px;border:1px solid #ececec;background:#fff;font-size:17px;font-weight:500;display:flex;justify-content:space-between;align-items:center}
+.ch.dim{opacity:.42;border-style:dashed}
+.ch .diff{color:#c4352b;background:#fdecea;padding:1px 5px;border-radius:3px}
+.ch small{font-size:13px;font-weight:400;color:#8f8f8f}
+.stat{font-size:44px;font-weight:500;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;margin-top:auto}
+.stat.bad{color:#c4352b}
+.pdesc{font-size:15px;color:#5d5d5d;line-height:1.45;margin:0}
+.foot{display:flex;justify-content:space-between;border-top:1px solid #ececec;padding-top:18px;font-size:15px;color:#8f8f8f}
+</style>
+</head>
+<body>
+<div>
+  <div class="kicker">Why isolated KV caches fail · Controlled transplant ablation</div>
+  <h1>Notes written alone never record<br>what sets look-alikes apart.</h1>
+  <div class="grid">
+    <div class="panel">
+      <span class="ptag">Cached alone (S = 0)</span>
+      <div class="chunks">
+        <div class="ch"><span>Jane Sm<span class="diff">i</span>th lives in Boston.</span><small>encoded alone</small></div>
+        <div class="ch dim"><span>Jane Sm<span class="diff">y</span>th lives in Austin.</span><small>unseen</small></div>
+      </div>
+      <div class="stat bad">28–50%</div>
+      <p class="pdesc">Never saw “Jane Smyth” at write time. Unrelated records recover only 4–35% raw.</p>
+    </div>
+    <div class="panel good">
+      <span class="ptag">~250 tokens of look-alikes first</span>
+      <div class="chunks">
+        <div class="ch"><span>Jane Sm<span class="diff">y</span>th · John Smith · …</span><small>prefix seen</small></div>
+        <div class="ch"><span>Jane Sm<span class="diff">i</span>th lives in Boston.</span><small>encoded in context</small></div>
+      </div>
+      <div class="stat">Up to 100%</div>
+      <p class="pdesc">Showing ~250 tokens of colliding names first repairs controlled transplants (0.83–1.00).</p>
+    </div>
+  </div>
+</div>
+<div class="foot">
+  <span>The cause is what the chunk never saw, not long context itself.</span>
+  <span>arjunkshah12345-hash.github.io/context-rot</span>
+</div>
+</body>
+</html>
