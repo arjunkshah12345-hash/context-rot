@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>End-to-End Results Table</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 1200px;
+      height: 675px;
+      overflow: hidden;
+      background: #fafaf8;
+      color: #121417;
+      font-family: "Inter", -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      width: 1200px;
+      height: 675px;
+      padding: 52px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 46px;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-weight: 500;
+      margin: 0 0 10px;
+    }
+    .sub {
+      font-size: 18px;
+      color: #525866;
+      margin: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 19px;
+      font-variant-numeric: tabular-nums;
+      background: #ffffff;
+    }
+    th, td {
+      padding: 13px 18px;
+      text-align: right;
+      border-bottom: 1px solid #d9d7d0;
+    }
+    th {
+      background: #ebe9e3;
+      font-weight: 600;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    tr:last-child td { border-bottom: 0; }
+    .hi td { font-weight: 600; color: #1a4b7c; }
+    .muted { color: #525866; font-weight: 400; font-size: 16px; }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      color: #525866;
+      background: #f1f0ec;
+      padding: 14px 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div>
+      <h1>End-to-End Query-Agnostic Chunk Encoding</h1>
+      <p class="sub">Qwen2.5-1.5B-Instruct (~8k tokens, 40 entities/chunk). CONTRAST vs. RAND: McNemar p = 0.815. Mean shift hurts ISO.</p>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">Method</th>
+          <th colspan="2">near (n = 48)</th>
+          <th colspan="2">clean (n = 32)</th>
+        </tr>
+        <tr>
+          <th>raw [95% Wilson]</th>
+          <th>+shift</th>
+          <th>raw [95% Wilson]</th>
+          <th>+shift</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hi"><td>FULL</td><td>0.69 <span class="muted">[0.55, 0.80]</span></td><td class="muted">—</td><td>0.97 <span class="muted">[0.84, 0.99]</span></td><td class="muted">—</td></tr>
+        <tr><td>TRUE</td><td>0.75† <span class="muted">[0.51, 0.90]</span></td><td class="muted">—</td><td class="muted">—</td><td class="muted">—</td></tr>
+        <tr><td>ISO</td><td>0.17 <span class="muted">[0.09, 0.30]</span></td><td>0.04</td><td>0.50 <span class="muted">[0.34, 0.66]</span></td><td>0.16</td></tr>
+        <tr><td>SHARED</td><td>0.35 <span class="muted">[0.23, 0.50]</span></td><td>0.12</td><td>0.56 <span class="muted">[0.39, 0.72]</span></td><td>0.38</td></tr>
+        <tr><td>CONTRAST</td><td>0.38 <span class="muted">[0.25, 0.52]</span></td><td>0.42</td><td>0.56 <span class="muted">[0.39, 0.72]</span></td><td>0.56</td></tr>
+        <tr><td>RAND</td><td>0.33 <span class="muted">[0.22, 0.47]</span></td><td>0.21</td><td>0.66 <span class="muted">[0.48, 0.80]</span></td><td>0.59</td></tr>
+      </tbody>
+    </table>
+    <div class="foot">
+      <span>†TRUE partial n = 16 check; full-set TRUE matches FULL on all 80 samples (Exp. 9–10).</span>
+      <span>Arjun Shah · 2026</span>
+    </div>
+  </div>
+</body>
+</html>

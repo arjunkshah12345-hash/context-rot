@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>OG Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background: #fafaf8;
+      color: #121417;
+      font-family: "Inter", -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      width: 1200px;
+      height: 630px;
+      padding: 64px 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 20px;
+      color: #525866;
+      font-weight: 500;
+    }
+    .main h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 74px;
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+      font-weight: 500;
+      margin: 0 0 24px;
+      max-width: 16ch;
+    }
+    .main p {
+      font-size: 25px;
+      line-height: 1.45;
+      color: #525866;
+      margin: 0;
+      max-width: 54ch;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      padding-top: 28px;
+      background: #f1f0ec;
+      padding: 26px 32px;
+    }
+    .m-val {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 30px;
+      font-weight: 500;
+      color: #1a4b7c;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+      white-space: nowrap;
+    }
+    .m-label {
+      font-size: 16px;
+      color: #525866;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="top">
+      <span>Context Rot in Reused KV Caches</span>
+      <span>Arjun Shah · 2026</span>
+    </div>
+    <div class="main">
+      <h1>Encoded Alone, Lost in a Crowd</h1>
+      <p>Precomputed KV chunks fail on look-alike entities because their write-time representations never saw their competitors—and end-to-end repairs still leave a large gap to full prefill.</p>
+    </div>
+    <div class="metrics">
+      <div>
+        <div class="m-val">94–100% → 28–50%</div>
+        <div class="m-label">Full-context vs. isolated KV accuracy on look-alikes</div>
+      </div>
+      <div>
+        <div class="m-val">≤ 0.42 vs. 0.69</div>
+        <div class="m-label">Best end-to-end repair vs. full prefill (near)</div>
+      </div>
+      <div>
+        <div class="m-val">50% SR → 2.0–2.2×</div>
+        <div class="m-label">CPU wall time vs. full prefill for ~half the gap</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

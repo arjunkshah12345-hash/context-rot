@@ -3,310 +3,929 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Context Rot in Reused KV Caches</title>
-  <meta name="description" content="Write-time damage in isolated KV chunks when contexts contain look-alike entities." />
+  <title>Encoded Alone, Lost in a Crowd — Context Rot in Reused KV Caches</title>
+  <meta name="description" content="Precomputed KV chunks fail on look-alike entities because their write-time representations never saw their competitors—and end-to-end repairs still leave a large gap to full prefill." />
+  <meta property="og:title" content="Encoded Alone, Lost in a Crowd: Context Rot in Reused KV Caches" />
+  <meta property="og:description" content="Isolated KV chunks drop from 94–100% to 28–50% on look-alike entities. Contrast prefixes repair controlled transplants, but end-to-end repairs and selective recomputation still fall well short of full prefill." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://arjunkshah12345-hash.github.io/context-rot/" />
+  <meta property="og:image" content="https://arjunkshah12345-hash.github.io/context-rot/img/share/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Encoded Alone, Lost in a Crowd: Context Rot in Reused KV Caches" />
+  <meta name="twitter:description" content="Write-time damage in isolated KV caches when contexts contain look-alike entities, and why end-to-end repairs mostly fail." />
+  <meta name="twitter:image" content="https://arjunkshah12345-hash.github.io/context-rot/img/share/og.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f7f5f1;
-      --fg: #1a1a1a;
-      --muted: #5a5a5a;
-      --rule: #d6d2c8;
-      --card: #fffefb;
-      --accent: #1f4b73;
-      --accent-soft: #e8eef4;
-      --code-bg: #efece6;
+      --ground: #fafaf8;
+      --surface: #f1f0ec;
+      --surface-strong: #e7e5df;
+      --ink: #121417;
+      --ink-muted: #525866;
+      --accent: #1a4b7c;
+      --accent-hover: #13395f;
+      --accent-ink: #ffffff;
+      --table-rule: #d9d7d0;
+      --table-head: #ebe9e3;
+      --code-bg: #f1f0ec;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --max-w: 1080px;
+      --measure: 68ch;
     }
+
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #14161a;
-        --fg: #ece8e1;
-        --muted: #a8a49c;
-        --rule: #2e333b;
-        --card: #1b1f26;
-        --accent: #8eb6d8;
-        --accent-soft: #243041;
-        --code-bg: #222831;
+        --ground: #0e1013;
+        --surface: #16191e;
+        --surface-strong: #1e232a;
+        --ink: #eceef2;
+        --ink-muted: #9aa2b1;
+        --accent: #7ab0e6;
+        --accent-hover: #9bc5ee;
+        --accent-ink: #0b1118;
+        --table-rule: #2a303a;
+        --table-head: #1b2028;
+        --code-bg: #16191e;
       }
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
     body {
       margin: 0;
-      font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-      background: var(--bg);
-      color: var(--fg);
-      line-height: 1.55;
-      font-size: 1.05rem;
+      background: var(--ground);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.62;
     }
-    .wrap {
-      max-width: 760px;
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
       margin: 0 auto;
-      padding: 2.5rem 1.25rem 4rem;
+      padding: 0 24px;
     }
-    header { margin-bottom: 2rem; }
-    h1 {
-      font-size: clamp(1.7rem, 4.2vw, 2.15rem);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      margin: 0 0 0.6rem;
-      font-weight: 650;
+
+    /* Navigation */
+    .site-nav {
+      padding: 24px 0;
     }
-    .author {
-      color: var(--muted);
-      font-size: 1.05rem;
-      margin: 0 0 1.25rem;
+
+    .site-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
     }
+
+    .wordmark {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-links a.nav-cta {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 6.2vw, 4.4rem);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      margin: 0 0 24px;
+      max-width: 18ch;
+    }
+
+    .hero-lead {
+      font-size: clamp(1.125rem, 1.8vw, 1.32rem);
+      line-height: 1.5;
+      color: var(--ink);
+      max-width: 58ch;
+      margin: 0 0 20px;
+    }
+
+    .hero-meta {
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+      margin: 0 0 32px;
+    }
+
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin: 1rem 0 0;
+      gap: 12px;
     }
+
     .btn {
-      display: inline-block;
-      padding: 0.55rem 0.95rem;
-      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 2px;
+      font-size: 0.95rem;
+      font-weight: 500;
       text-decoration: none;
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      font-size: 0.92rem;
-      font-weight: 600;
-      border: 1px solid transparent;
+      cursor: pointer;
+      border: 0;
+      transition: background-color 140ms ease, color 140ms ease;
     }
+
     .btn-primary {
       background: var(--accent);
-      color: #fff;
+      color: var(--accent-ink);
     }
-    @media (prefers-color-scheme: dark) {
-      .btn-primary { color: #10141a; }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: var(--accent-ink);
     }
-    .btn-ghost {
-      background: transparent;
-      color: var(--accent);
-      border-color: var(--rule);
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
     }
+
+    .btn-secondary:hover {
+      background: var(--surface-strong);
+      color: var(--ink);
+    }
+
+    /* Sections */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-band {
+      background: var(--surface);
+    }
+
     h2 {
-      font-size: 1.2rem;
-      margin: 2.2rem 0 0.75rem;
-      letter-spacing: -0.01em;
+      font-family: var(--serif);
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
     }
-    p { margin: 0.7rem 0; }
-    .tldr, .abstract, .findings, .limits, .cite {
-      background: var(--card);
-      border: 1px solid var(--rule);
-      border-radius: 10px;
-      padding: 1rem 1.15rem;
-      margin: 1rem 0;
+
+    h3 {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      margin: 40px 0 10px;
     }
-    .tldr strong { color: var(--accent); }
-    .label {
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 0.45rem;
-      font-weight: 700;
+
+    p {
+      margin: 0 0 16px;
+      max-width: var(--measure);
     }
-    .findings ol {
-      margin: 0.4rem 0 0;
-      padding-left: 1.2rem;
+
+    p:last-child {
+      margin-bottom: 0;
     }
-    .findings li { margin: 0.55rem 0; }
-    figure {
-      margin: 1.4rem 0;
-      padding: 0;
+
+    .section-intro {
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+      margin-bottom: 36px;
+      max-width: 64ch;
     }
-    figure img {
+
+    /* Video */
+    .video-shell {
+      background: #0b0d10;
+      overflow: hidden;
+    }
+
+    .video-shell video {
+      display: block;
       width: 100%;
       height: auto;
-      display: block;
-      border-radius: 8px;
-      border: 1px solid var(--rule);
-      background: #fff;
+      aspect-ratio: 16 / 9;
     }
-    figcaption {
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 0.45rem;
+
+    .video-caption {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      max-width: 72ch;
     }
-    .table-wrap { overflow-x: auto; margin: 1rem 0; }
+
+    /* TL;DR Findings Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px 48px;
+      margin-top: 32px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stat-num {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+
+    .stat-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .stat-desc {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 48ch;
+    }
+
+    /* Tables */
+    .table-block {
+      margin-top: 44px;
+    }
+
+    .table-block:first-of-type {
+      margin-top: 24px;
+    }
+
+    .table-note {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin: 0 0 16px;
+      max-width: 74ch;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--ground);
+    }
+
+    .section-band .table-wrap {
+      background: var(--ground);
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      font-size: 0.9rem;
-      background: var(--card);
-      border: 1px solid var(--rule);
-      border-radius: 10px;
-      overflow: hidden;
+      font-size: 0.92rem;
+      font-variant-numeric: tabular-nums;
+      min-width: 560px;
     }
+
     th, td {
-      padding: 0.55rem 0.65rem;
-      text-align: center;
-      border-bottom: 1px solid var(--rule);
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--table-rule);
+      white-space: nowrap;
     }
-    th { background: var(--accent-soft); font-weight: 650; }
-    td:first-child, th:first-child { text-align: left; }
-    tr:last-child td { border-bottom: none; }
-    .note {
-      font-size: 0.88rem;
-      color: var(--muted);
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    th {
+      background: var(--table-head);
+      font-weight: 600;
+      color: var(--ink);
     }
+
+    th:first-child, td:first-child {
+      text-align: left;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tr.row-highlight td {
+      font-weight: 600;
+    }
+
+    .cell-muted {
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    /* Method 2-col layout */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      margin-top: 28px;
+    }
+
+    .method-col h3 {
+      margin-top: 0;
+      font-size: 1.2rem;
+    }
+
+    .method-col p {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    /* Figures */
+    .figures-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+      margin-top: 32px;
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    .figure-frame {
+      background: #ffffff;
+      padding: 16px;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      max-width: 72ch;
+    }
+
+    figcaption strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Limitations + Related */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px;
+    }
+
+    .two-col h2 {
+      font-size: 1.75rem;
+    }
+
+    .two-col p {
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+    }
+
+    /* BibTeX */
+    .cite-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .cite-header h2 {
+      margin: 0;
+    }
+
     pre {
-      margin: 0.6rem 0 0;
-      padding: 0.9rem 1rem;
+      margin: 0;
+      padding: 20px 22px;
       background: var(--code-bg);
-      border-radius: 8px;
       overflow-x: auto;
-      font-size: 0.82rem;
-      line-height: 1.45;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--ink);
     }
+
+    /* Footer */
     footer {
-      margin-top: 2.5rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--rule);
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      padding: 64px 0 72px;
+      background: var(--surface);
     }
-    a { color: var(--accent); }
+
+    .footer-inner {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-title {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+    }
+
+    .footer-meta {
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .stats-grid,
+      .method-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .hero {
+        padding: 40px 0 40px;
+      }
+
+      .section {
+        padding: 52px 0;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .figure-frame {
+        padding: 8px;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>Context Rot in Reused KV Caches</h1>
-      <p class="author">Arjun Shah</p>
-      <p class="note">Write-time damage from look-alike entities when precomputed KV chunks are reused.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="paper.pdf">Paper (PDF)</a>
-        <a class="btn btn-ghost" href="https://github.com/arjunkshah12345-hash/context-rot">Code (GitHub)</a>
+  <header class="site-nav">
+    <div class="container site-nav-inner">
+      <a class="wordmark" href="#">Context Rot</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#findings">Findings</a>
+        <a href="#results">Results</a>
+        <a href="#figures">Figures</a>
+        <a href="#cite">Cite</a>
+        <a class="nav-cta" href="paper.pdf">Paper (PDF)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Encoded Alone, Lost in a Crowd</h1>
+        <p class="hero-lead">Precomputed KV chunks fail on look-alike entities because their write-time representations never saw their competitors—and in an end-to-end query-agnostic pipeline, repairs still leave a large gap to full prefill.</p>
+        <p class="hero-meta">Arjun Shah · 2026 · Qwen2.5-1.5B, Qwen2.5-3B, Granite-3.3-2B</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="paper.pdf">Read Paper (PDF)</a>
+          <a class="btn btn-secondary" href="https://github.com/arjunkshah12345-hash/context-rot">Code on GitHub</a>
+          <a class="btn btn-secondary" href="#video">Watch Video</a>
+        </div>
       </div>
-    </header>
-
-    <section class="tldr">
-      <p class="label">TL;DR</p>
-      <p><strong>Isolated KV chunks fail when the long context holds look-alike entities</strong>, because their write-time representations were never shaped against competitors. Key/value mixes collapse in both directions (damage is not localized to keys). Target-aware contrast prefixes repair that damage in controlled transplants; end-to-end, contrast prefixes, mean shifts, and selective recomputation (even with an oracle CacheBlend selector: essentially none of the gap at 5–15%, only about half at 50%) leave a large gap to full prefill.</p>
     </section>
 
-    <section class="abstract">
-      <p class="label">Abstract</p>
-      <p>Serving systems increasingly reuse key–value (KV) caches computed for a chunk of text <em>in isolation</em> and later spliced into a long context. Existing repairs treat the resulting accuracy loss as a generic distribution shift, fixing it by recomputing tokens, patching the cache, or adding a shared prefix. On a synthetic name→city retrieval task with single-token answers, using RoPE-corrected KV transplants in three open 1.5–3B models (Qwen2.5-1.5B/3B, Granite-3.3-2B), we show that the loss is not generic in this setting. (i) Long-context retrieval itself barely degrades (94–100% at 30k tokens), and reading a block’s long-context KV from a short position is harmless: under these transplants the damage is <em>write-time</em> and late-layer; mixing isolated and full-context keys/values collapses accuracy in either direction, so earlier key-only failures reflect K/V inconsistency rather than key localization. (ii) It appears almost only when the context contains look-alike entities (records sharing the target’s first or last name). (iii) An offline per-layer mean-shift correction repairs chunks encoded after ≥500 tokens of same-genre text but makes isolated chunks <em>worse</em> and does not transfer across genres. (iv) What restores accuracy is not prefix length or genre but whether the prefix contains <em>competitors of the chunk’s own entities</em>: a 2k-token prefix of records with unrelated names recovers 4–35% accuracy, while one whose names collide with the target’s recovers 31–100% (92–100% with a calibrated shift), matching full recomputation. (v) Accuracy rises monotonically with the fraction of competitors, and the competitors must cover <em>both</em> ways the target can be confused; first-name-only or last-name-only look-alikes fail. (vi) 250 tokens (about 25 lines) of competitors suffice when they target one entity, whereas spreading them across all entities in a chunk recovers only 19–77%. Target-aware contrast prefixes repair write-time damage in controlled transplants, but in a fully query-agnostic end-to-end setting a contrast prefix is no better than an unrelated prefix of the same length, a mean-shift correction does not transfer, and selective recomputation—even with an oracle CacheBlend-style selector—recovers essentially none of the gap at 5–15% budgets and only about half at 50% (0.42–0.44 vs. ISO 0.17 vs. FULL 0.69), leaving a large gap to full prefill.</p>
+    <section id="video" class="section section-band">
+      <div class="container">
+        <h2>Video Explainer</h2>
+        <p class="section-intro">A visual walkthrough of why isolated KV caches collapse around look-alike names, how competitor prefixes repair single-chunk transplants, and why end-to-end repairs fall short.</p>
+        <div class="video-shell">
+          <video controls preload="metadata" playsinline poster="video/poster.jpg">
+            <source src="video/explainer.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video. You can <a href="video/explainer.mp4">download the explainer video (MP4)</a>.
+          </video>
+        </div>
+        <p class="video-caption">Explainer video (1:33, 1080p). Covers write/read decomposition, competitor dose–response, end-to-end chunked reuse, and the 5–50% selective recomputation sweep.</p>
+      </div>
     </section>
 
-    <section class="findings">
-      <p class="label">Key findings</p>
-      <ol>
-        <li><strong>Write-time damage; not key localization.</strong> Full long-context accuracy stays at 0.94–1.00 at 30k tokens; reading long-written KV from short positions is nearly free (0.91–1.00). Writing the block with no prefix drops accuracy to 0.28–0.50. Mixing ISO and FULL keys/values collapses further in both directions (KONLY and VONLY at 0.00 near), so earlier key-only transplant failures reflect K/V inconsistency.</li>
-        <li><strong>Competitors, not length or genre.</strong> A 2k-token prefix of unrelated-name records recovers 4–35% raw accuracy; colliding names recover 31–100% (92–100% with a calibrated shift). Both name halves and dose matter; spreading competitors dilutes the repair.</li>
-        <li><strong>End-to-end gap remains.</strong> On near contexts, CONTRAST reaches 0.38 vs ISO 0.17 (McNemar <em>p</em>=0.021), but is no better than RAND (McNemar <em>p</em>=0.815); FULL is still 0.69. TRUE matches FULL on all 80 samples. Mean-shift corrections do not transfer.</li>
-        <li><strong>Selective recompute (exp9–10) is slow and costly.</strong> At 5–15% budgets, SR methods stay near ISO (at best 0.25–0.29 vs FULL 0.69 near). At 50%, boundary (0.44) and oracle CacheBlend-style selection (0.42) significantly beat ISO (0.17) on near contexts yet remain well below FULL (0.69), with CPU wall time already exceeding FULL prefill; random stays near ISO and clean barely moves. This is a synthetic adversarial setting—not a claim that CacheBlend fails on natural RAG.</li>
-        <li><strong>Positioning.</strong> CacheBlend/EPIC repair via selective recomputation; Peng et al. (arXiv:2611.06397) study distractor structure and repair budgets. We add write/read localization, competitor-structure ablations, and a negative selective-recompute result on synthetic name→city retrieval—not a matched-compute serving baseline.</li>
-      </ol>
+    <section id="findings" class="section">
+      <div class="container">
+        <h2>Key Findings</h2>
+        <p class="section-intro">Using RoPE-corrected KV transplants on a synthetic name→city retrieval task up to 30k tokens, we localize non-prefix reuse damage and test whether existing repairs close the gap end-to-end.</p>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-num">94–100% → 28–50%</div>
+            <p class="stat-title">Write-time damage under look-alikes</p>
+            <p class="stat-desc">Full long-context retrieval stays at 94–100% at 30k tokens, and reading long-written KV from short positions is nearly free (91–100%). Encoding a block in isolation drops accuracy to 28–50% when the context contains look-alike names.</p>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">Up to 100%</div>
+            <p class="stat-title">Contrast prefixes repair controlled transplants</p>
+            <p class="stat-desc">A 250-token (~25-line) target-aware prefix of look-alikes restores up to 100% accuracy in controlled transplants (92–100% at 2k tokens with shift), provided competitors cover both first- and last-name collisions. Unrelated records recover only 4–35% raw.</p>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">≤ 0.42 vs. 0.69</div>
+            <p class="stat-title">End-to-end repairs mostly fail</p>
+            <p class="stat-desc">When every chunk is encoded query-agnostically (~8k tokens, 40 entities/chunk, Qwen2.5-1.5B), CONTRAST reaches 0.38 raw (0.42 +shift) vs. 0.17 ISO and 0.69 FULL. CONTRAST is no better than RAND (0.33; McNemar p = 0.815), and mean shifts hurt ISO.</p>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">5–15% ≈ none; 50% ≈ half</div>
+            <p class="stat-title">Selective recompute is slow and costly</p>
+            <p class="stat-desc">Even with an oracle CacheBlend selector (SR_CB), recomputing 5–15% of tokens recovers essentially none of the near gap (0.19–0.25 vs. 0.17 ISO). At 50%, SR_CB (0.42) and SR_BOUND (0.44) close only about half the gap while taking 66.8–73.4 s/sample on CPU (2.0–2.2× FULL prefill).</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <h2>Figures</h2>
-    <figure>
-      <img src="img/fig1_decomposition.png" alt="Write/read decomposition figure" loading="lazy" />
-      <figcaption>Fig. 1 — Where transplant damage lives (near task).</figcaption>
-    </figure>
-    <figure>
-      <img src="img/fig2_source_length.png" alt="Accuracy vs source prefix length" loading="lazy" />
-      <figcaption>Fig. 2 — Accuracy vs. length of the source prefix used to encode the block.</figcaption>
-    </figure>
-    <figure>
-      <img src="img/fig3_prefix_type.png" alt="Prefix content ablation" loading="lazy" />
-      <figcaption>Fig. 3 — Prefix-content ablation (2k-token source prefix).</figcaption>
-    </figure>
-    <figure>
-      <img src="img/fig4_dose.png" alt="Dose-response to competitors" loading="lazy" />
-      <figcaption>Fig. 4 — Dose–response and competitor structure.</figcaption>
-    </figure>
-    <figure>
-      <img src="img/fig5_contrast_prefix.png" alt="Contrast prefix length results" loading="lazy" />
-      <figcaption>Fig. 5 — Whole-block transplant accuracy vs. contrast-prefix length.</figcaption>
-    </figure>
+    <section id="results" class="section section-band">
+      <div class="container">
+        <h2>Experimental Results</h2>
+        <p class="section-intro">All end-to-end and selective-recomputation experiments run on Qwen2.5-1.5B-Instruct (CPU fp32, ~8k tokens, 40 entities/chunk, ~16 chunks) with paired samples across methods (near n = 48 with 4 look-alikes; clean n = 32 with no look-alikes).</p>
 
-    <h2>End-to-end results</h2>
-    <p class="note">Query-agnostic chunk encoding on Qwen2.5-1.5B-Instruct (~8k tokens, 40 entities/chunk). FULL is ordinary prefill. TRUE† here is an earlier partial (<em>n</em>=16 near) check; TRUE on the full near/clean sets matches FULL exactly (see exp9 below). +shift: per-layer mean correction calibrated on 8 near samples. Brackets are 95% Wilson intervals. Paired McNemar tests replace earlier Fisher <em>p</em>-values for these comparisons.</p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th rowspan="2">Method</th>
-            <th colspan="2">near (n=48)</th>
-            <th colspan="2">clean (n=32)</th>
-          </tr>
-          <tr>
-            <th>raw</th>
-            <th>+shift</th>
-            <th>raw</th>
-            <th>+shift</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>FULL</td><td>0.69 [0.55,0.80]</td><td>—</td><td>0.97 [0.84,0.99]</td><td>—</td></tr>
-          <tr><td>TRUE</td><td>0.75† [0.51,0.90]</td><td>—</td><td>—</td><td>—</td></tr>
-          <tr><td>ISO</td><td>0.17 [0.09,0.30]</td><td>0.04</td><td>0.50 [0.34,0.66]</td><td>0.16</td></tr>
-          <tr><td>SHARED</td><td>0.35 [0.23,0.50]</td><td>0.12</td><td>0.56 [0.39,0.72]</td><td>0.38</td></tr>
-          <tr><td>CONTRAST</td><td>0.38 [0.25,0.52]</td><td>0.42</td><td>0.56 [0.39,0.72]</td><td>0.56</td></tr>
-          <tr><td>RAND</td><td>0.33 [0.22,0.47]</td><td>0.21</td><td>0.66 [0.48,0.80]</td><td>0.59</td></tr>
-        </tbody>
-      </table>
-    </div>
+        <div class="table-block">
+          <h3>End-to-End Query-Agnostic Chunk Encoding (Exp. 8)</h3>
+          <p class="table-note">Every chunk is precomputed independently, re-rotated with RoPE, and concatenated. FULL is ordinary prefill. TRUE† is an earlier partial (n = 16 near) sanity check; TRUE on all 80 samples matches FULL exactly (see Exp. 9–10 below). +shift applies a per-layer mean correction calibrated on 8 near samples. Brackets show 95% Wilson intervals.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th rowspan="2">Method</th>
+                  <th colspan="2">near (n = 48)</th>
+                  <th colspan="2">clean (n = 32)</th>
+                </tr>
+                <tr>
+                  <th>raw [95% Wilson]</th>
+                  <th>+shift</th>
+                  <th>raw [95% Wilson]</th>
+                  <th>+shift</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-highlight">
+                  <td>FULL</td>
+                  <td>0.69 <span class="cell-muted">[0.55, 0.80]</span></td>
+                  <td class="cell-muted">—</td>
+                  <td>0.97 <span class="cell-muted">[0.84, 0.99]</span></td>
+                  <td class="cell-muted">—</td>
+                </tr>
+                <tr>
+                  <td>TRUE</td>
+                  <td>0.75† <span class="cell-muted">[0.51, 0.90]</span></td>
+                  <td class="cell-muted">—</td>
+                  <td class="cell-muted">—</td>
+                  <td class="cell-muted">—</td>
+                </tr>
+                <tr>
+                  <td>ISO</td>
+                  <td>0.17 <span class="cell-muted">[0.09, 0.30]</span></td>
+                  <td>0.04</td>
+                  <td>0.50 <span class="cell-muted">[0.34, 0.66]</span></td>
+                  <td>0.16</td>
+                </tr>
+                <tr>
+                  <td>SHARED</td>
+                  <td>0.35 <span class="cell-muted">[0.23, 0.50]</span></td>
+                  <td>0.12</td>
+                  <td>0.56 <span class="cell-muted">[0.39, 0.72]</span></td>
+                  <td>0.38</td>
+                </tr>
+                <tr>
+                  <td>CONTRAST</td>
+                  <td>0.38 <span class="cell-muted">[0.25, 0.52]</span></td>
+                  <td>0.42</td>
+                  <td>0.56 <span class="cell-muted">[0.39, 0.72]</span></td>
+                  <td>0.56</td>
+                </tr>
+                <tr>
+                  <td>RAND</td>
+                  <td>0.33 <span class="cell-muted">[0.22, 0.47]</span></td>
+                  <td>0.21</td>
+                  <td>0.66 <span class="cell-muted">[0.48, 0.80]</span></td>
+                  <td>0.59</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
 
-    <h2>Selective recomputation and K/V consistency (exp9–10)</h2>
-    <p class="note">Same e2e setup, paired methods across a 5–50% budget sweep (5/15% from exp9; 30/50% from exp10). SR_CB uses FULL layer-1 KV and is an <em>oracle</em> upper bound on CacheBlend’s selector. Exact McNemar <em>p</em>-values in the paper. Per-sample CPU: exp9 FULL 37&nbsp;s, ISO 31&nbsp;s, SR@5–15% +6–28&nbsp;s; exp10 FULL 33.1&nbsp;s, ISO encode 28.4&nbsp;s, SR@30% 42.3–46.5&nbsp;s, SR@50% 66.8–73.4&nbsp;s (already 1.3–2.2× FULL prefill).</p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Method</th>
-            <th>near (n=48)</th>
-            <th>clean (n=32)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>FULL</td><td>0.69 (33)</td><td>0.97</td></tr>
-          <tr><td>TRUE</td><td>0.69 (33)</td><td>0.97</td></tr>
-          <tr><td>ISO</td><td>0.17 (8)</td><td>0.50</td></tr>
-          <tr><td>RAND1K</td><td>0.29 (14)</td><td>0.62</td></tr>
-          <tr><td>KONLY</td><td>0.00 (0)</td><td>0.09</td></tr>
-          <tr><td>VONLY</td><td>0.00 (0)</td><td>0.06</td></tr>
-          <tr><td>SR_RAND 5% / 15% / 30% / 50%</td><td>0.19 / 0.19 / 0.17 / 0.23</td><td>0.50 / 0.56 / 0.47 / 0.62</td></tr>
-          <tr><td>SR_BOUND 5% / 15% / 30% / 50%</td><td>0.21 / 0.29 / 0.33 / 0.44</td><td>0.50 / 0.44 / 0.50 / 0.53</td></tr>
-          <tr><td>SR_NAME 5% / 15%</td><td>0.17 / 0.12</td><td>0.50 / 0.44</td></tr>
-          <tr><td>SR_CB (oracle) 5% / 15% / 30% / 50%</td><td>0.19 / 0.25 / 0.29 / 0.42</td><td>0.47 / 0.53 / 0.50 / 0.56</td></tr>
-        </tbody>
-      </table>
-    </div>
+        <div class="table-block">
+          <h3>Selective Recomputation Sweep (5–50%) and K/V Consistency (Exp. 9–10)</h3>
+          <p class="table-note">Paired methods on the same 80 samples (5/15% from Exp. 9; 30/50% from Exp. 10). KONLY (ISO keys + FULL values) and VONLY (FULL keys + ISO values) collapse to 0.00 near, showing key/value inconsistency rather than key localization. SR_CB uses FULL layer-1 KV and is an oracle upper bound on CacheBlend’s selector.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>near (n = 48)</th>
+                  <th>clean (n = 32)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-highlight">
+                  <td>FULL</td>
+                  <td>0.69 <span class="cell-muted">(33)</span></td>
+                  <td>0.97</td>
+                </tr>
+                <tr>
+                  <td>TRUE</td>
+                  <td>0.69 <span class="cell-muted">(33)</span></td>
+                  <td>0.97</td>
+                </tr>
+                <tr>
+                  <td>ISO</td>
+                  <td>0.17 <span class="cell-muted">(8)</span></td>
+                  <td>0.50</td>
+                </tr>
+                <tr>
+                  <td>RAND1K</td>
+                  <td>0.29 <span class="cell-muted">(14)</span></td>
+                  <td>0.62</td>
+                </tr>
+                <tr>
+                  <td>KONLY</td>
+                  <td>0.00 <span class="cell-muted">(0)</span></td>
+                  <td>0.09</td>
+                </tr>
+                <tr>
+                  <td>VONLY</td>
+                  <td>0.00 <span class="cell-muted">(0)</span></td>
+                  <td>0.06</td>
+                </tr>
+                <tr>
+                  <td>SR_RAND 5 / 15 / 30 / 50%</td>
+                  <td>0.19 / 0.19 / 0.17 / 0.23</td>
+                  <td>0.50 / 0.56 / 0.47 / 0.62</td>
+                </tr>
+                <tr>
+                  <td>SR_BOUND 5 / 15 / 30 / 50%</td>
+                  <td>0.21 / 0.29 / 0.33 / 0.44</td>
+                  <td>0.50 / 0.44 / 0.50 / 0.53</td>
+                </tr>
+                <tr>
+                  <td>SR_NAME 5 / 15%</td>
+                  <td>0.17 / 0.12</td>
+                  <td>0.50 / 0.44</td>
+                </tr>
+                <tr>
+                  <td>SR_CB (oracle) 5 / 15 / 30 / 50%</td>
+                  <td>0.19 / 0.25 / 0.29 / 0.42</td>
+                  <td>0.47 / 0.53 / 0.50 / 0.56</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
 
-    <section class="findings">
-      <p class="label">Related work (positioning)</p>
-      <p>Lost in the Middle (Liu et al., arXiv:2307.03172) and Chroma’s Context Rot report (Hong et al., 2025) study long-context reading. CacheBlend (Yao et al., arXiv:2405.16444) and EPIC (Hu et al., arXiv:2410.15332) repair non-prefix reuse by selective recomputation; on this synthetic directory, 5–15% budgets (including an oracle selector) recover essentially none of the gap and 50% recovers only about half. Peng et al. (arXiv:2611.06397) study distractor structure and where a KV-repair budget should go. SurroKV (anonymous ICLR 2027; no public arXiv ID) encodes chunks behind a fixed surrogate preceding context. This paper’s contribution is mechanistic localization and competitor-structure ablations on synthetic retrieval—not a matched-compute claim that CacheBlend fails on natural RAG.</p>
+        <div class="table-block">
+          <h3>Per-Sample CPU Wall-Time Cost (Exp. 10)</h3>
+          <p class="table-note">Mean per-sample wall time over all 80 samples on our unoptimized CPU fp32 reference implementation (Qwen2.5-1.5B-Instruct). At 30–50% budget, selective recomputation already exceeds FULL prefill wall time even before counting ISO chunk encoding.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Stage / Method</th>
+                  <th>CPU Time / Sample</th>
+                  <th>Relative to FULL</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-highlight">
+                  <td>FULL prefill</td>
+                  <td>33.1 s</td>
+                  <td>1.0×</td>
+                  <td class="cell-muted">Ordinary full-context prefill</td>
+                </tr>
+                <tr>
+                  <td>ISO encode</td>
+                  <td>28.4 s</td>
+                  <td>0.9×</td>
+                  <td class="cell-muted">Offline chunk encoding (+0.6 s query)</td>
+                </tr>
+                <tr>
+                  <td>SR@30% (BOUND / RAND / CB)</td>
+                  <td>42.3–46.5 s</td>
+                  <td>1.3–1.4×</td>
+                  <td class="cell-muted">Recompute pass only (42.3 / 43.0 / 46.5 s)</td>
+                </tr>
+                <tr>
+                  <td>SR@50% (BOUND / RAND / CB)</td>
+                  <td>66.8–73.4 s</td>
+                  <td>2.0–2.2×</td>
+                  <td class="cell-muted">Recompute pass only (66.8 / 68.0 / 73.4 s)</td>
+                </tr>
+                <tr>
+                  <td>TRUE</td>
+                  <td>379.4 s</td>
+                  <td>11.5×</td>
+                  <td class="cell-muted">Each chunk encoded after real preceding text</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </section>
-    <section class="limits">
-      <p class="label">Limitations</p>
-      <p>Synthetic name→city retrieval only, with single-token answers and no natural-language documents; 1.5–3B models for transplants and a single 1.5B model for end-to-end / selective recompute; SR budgets tested at 5–50% (SR_NAME at 5–15%); SR_CB is an oracle selector; no matched-compute claim that CacheBlend fails on natural RAG. Competitor generation uses the task’s known name structure. Accuracy figures include 95% Wilson intervals; end-to-end significance uses paired McNemar / Wilcoxon. Transplant “with shift” numbers are an upper bound on offline correction.</p>
+
+    <section class="section">
+      <div class="container">
+        <h2>How the Experiments Work</h2>
+        <p class="section-intro">We isolate what a cached chunk loses when encoded alone by controlling the exact prefix it sees at write time, then splicing its RoPE-corrected KV states into a long context.</p>
+        <div class="method-grid">
+          <div class="method-col">
+            <h3>Synthetic Retrieval Task</h3>
+            <p>Each prompt has a filler context (8k–30k tokens), a block of records “First Last lives in City.”, and a single-token city query. Filler is either <strong>near</strong> (sharing the target’s first or last name), <strong>far</strong> (unrelated names), or <strong>WikiText-103</strong>. Evaluated on Qwen2.5-1.5B, Qwen2.5-3B, and Granite-3.3-2B.</p>
+          </div>
+          <div class="method-col">
+            <h3>RoPE-Corrected Transplants</h3>
+            <p>We encode a records block after a controlled source prefix at offset b<sub>s</sub>, un-rotate its keys to pre-RoPE, re-rotate them to the long-context offset b<sub>l</sub>, and splice K and V into the full-prefill cache. A self-check (source = long context) reproduces full prefill exactly.</p>
+          </div>
+          <div class="method-col">
+            <h3>End-to-End Chunked Pipeline</h3>
+            <p>To test realistic serving, every chunk (~40 entities, ~16 chunks, ~8k tokens) is encoded independently without knowing the query, re-rotated, and concatenated. We compare ISO, SHARED, CONTRAST, RAND, mean-shift corrections, K/V mixes, and selective recomputation at 5–50% budgets.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="cite">
-      <p class="label">Cite</p>
-      <pre>@misc{shah2026contextrot,
-  title        = {Context Rot in Reused KV Caches},
+    <section id="figures" class="section section-band">
+      <div class="container">
+        <h2>Paper Figures</h2>
+        <p class="section-intro">Controlled transplant ablations across Qwen2.5-1.5B-Instruct, Qwen2.5-3B-Instruct, and Granite-3.3-2B-Instruct (error bars: 95% Wilson intervals).</p>
+        <div class="figures-stack">
+          <figure>
+            <div class="figure-frame">
+              <img src="img/fig1_decomposition.png" alt="Write/read decomposition on the near task showing full long-context, read-only, alternate prefix, isolated write, key-only, value-only, target-line, and half-layer transplants" loading="lazy" />
+            </div>
+            <figcaption><strong>Figure 1 — Where transplant damage lives (near task, n = 32).</strong> Full long-context (0.94–1.00) and short-position reads of long-written KV (R: 0.91–1.00) stay intact, while isolated writes (W) drop to 0.28–0.50. Mixing isolated keys with native values (W_K: 0.03) reflects K/V inconsistency rather than key localization.</figcaption>
+          </figure>
+          <figure>
+            <div class="figure-frame">
+              <img src="img/fig2_source_length.png" alt="Accuracy versus source prefix length at 30k context for raw and mean-shifted target-line transplants" loading="lazy" />
+            </div>
+            <figcaption><strong>Figure 2 — Accuracy vs. source-prefix length (near task, 30k context, target-line transplant).</strong> With an offline mean shift, prefixes of ≥500 same-genre tokens are fully repaired, but at S = 0 (isolated) the shift is useless or harmful.</figcaption>
+          </figure>
+          <figure>
+            <div class="figure-frame">
+              <img src="img/fig3_prefix_type.png" alt="Prefix-content ablation comparing WikiText anchor, unrelated records, and colliding-name records at 2k tokens" loading="lazy" />
+            </div>
+            <figcaption><strong>Figure 3 — Prefix-content ablation (2k-token source prefix, target-line transplant, n = 48).</strong> WikiText (ANC) and unrelated-name records (ANCR: 0.04–0.35 raw) barely help, while colliding-name records (SAME) recover 0.31–1.00 raw and 0.92–1.00 with shift.</figcaption>
+          </figure>
+          <figure>
+            <div class="figure-frame">
+              <img src="img/fig4_dose.png" alt="Dose-response to competitor fraction and first-name-only vs last-name-only vs mixed competitor ablations" loading="lazy" />
+            </div>
+            <figcaption><strong>Figure 4 — Dose–response and competitor structure.</strong> Accuracy rises monotonically with the fraction of competing names in a 2k-token prefix. Prefixes with only first-name or only last-name look-alikes fail relative to mixed competitors (p &lt; 10⁻⁴ across all 12 comparisons).</figcaption>
+          </figure>
+          <figure>
+            <div class="figure-frame">
+              <img src="img/fig5_contrast_prefix.png" alt="Whole-block transplant accuracy versus contrast-prefix length comparing target-aware and query-agnostic prefixes" loading="lazy" />
+            </div>
+            <figcaption><strong>Figure 5 — Whole-block transplant accuracy vs. contrast-prefix length (with shift).</strong> 250 tokens (~25 lines) targeting one entity restore 0.83–1.00, whereas spreading competitors across all 8 block entities (query-agnostic ALL) dilutes the repair to 0.19–0.75.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container two-col">
+        <div>
+          <h2>Limitations</h2>
+          <p>Results are restricted to synthetic name→city retrieval with single-token answers and no natural-language documents. Transplants cover three 1.5–3B models, while end-to-end and selective-recomputation tests use a single model (Qwen2.5-1.5B-Instruct, CPU fp32, n = 48/32).</p>
+          <p>Selective recomputation is tested at 5–50% budgets (SR_NAME at 5–15%), and SR_CB is an oracle selector using FULL layer-1 KV. We do not match EPIC or SurroKV at equal compute, and we do not claim CacheBlend fails on natural RAG. Transplant “with shift” numbers are calibrated on held-out samples of the same configuration and represent an upper bound on offline correction.</p>
+        </div>
+        <div>
+          <h2>Positioning</h2>
+          <p>Lost in the Middle (Liu et al., 2023) and Chroma’s Context Rot report (Hong et al., 2025) study long-context reading under full prefill, not write-time mismatch from non-prefix KV reuse.</p>
+          <p>CacheBlend (Yao et al., 2024) and EPIC (Hu et al., 2024) repair non-prefix reuse via selective recomputation; Peng et al. (2026) study distractor structure and repair budgets; SurroKV encodes chunks behind a fixed surrogate context. Our contribution is mechanistic write/read localization, competitor-structure ablations, and an honest end-to-end negative result on synthetic entity collisions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite" class="section section-band">
+      <div class="container">
+        <div class="cite-header">
+          <h2>Citation</h2>
+          <button id="copy-bib" class="btn btn-secondary" type="button">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex">@misc{shah2026contextrot,
+  title        = {Encoded Alone, Lost in a Crowd: Precomputed KV Chunks Fail on Look-alike Entities Because They Never Saw Their Competitors},
   author       = {Arjun Shah},
   year         = {2026},
   howpublished = {\url{https://arjunkshah12345-hash.github.io/context-rot/}},
   note         = {Paper and code}
 }</pre>
+      </div>
     </section>
+  </main>
 
-    <footer>
-      Arjun Shah · <a href="https://github.com/arjunkshah12345-hash/context-rot">github.com/arjunkshah12345-hash/context-rot</a>
-    </footer>
-  </div>
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">Encoded Alone, Lost in a Crowd</p>
+        <p class="footer-meta">Arjun Shah · Context Rot in Reused KV Caches · 2026</p>
+      </div>
+      <div class="footer-links">
+        <a href="paper.pdf">Paper (PDF)</a>
+        <a href="https://github.com/arjunkshah12345-hash/context-rot">GitHub Repository</a>
+        <a href="#video">Explainer Video</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("copy-bib");
+      var pre = document.getElementById("bibtex");
+      if (!btn || !pre) return;
+      btn.addEventListener("click", function () {
+        var text = pre.textContent || "";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = "Copied";
+            setTimeout(function () { btn.textContent = "Copy BibTeX"; }, 1800);
+          });
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
