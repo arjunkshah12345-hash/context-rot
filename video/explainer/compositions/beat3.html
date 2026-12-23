@@ -1,0 +1,141 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Caveat";
+      src: url("assets/fonts/Caveat.ttf") format("truetype");
+      font-weight: 400 700;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #faf8f3;
+      background-image: radial-gradient(#e5e0d5 1.2px, transparent 1.2px);
+      background-size: 36px 36px;
+      font-family: "Caveat", cursive;
+      color: #1a1d24;
+      overflow: hidden;
+    }
+    .b3-wrap {
+      position: absolute;
+      left: 192px;
+      top: 110px;
+      width: 1536px;
+      height: 860px;
+    }
+    .b3-title {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 86px;
+      font-weight: 700;
+      color: #dc2626;
+      margin: 0;
+    }
+    .b3-sub {
+      position: absolute;
+      left: 0;
+      top: 112px;
+      font-size: 46px;
+      font-weight: 600;
+      color: #1a1d24;
+      margin: 0;
+    }
+    .b3-svg {
+      position: absolute;
+      left: 0;
+      top: 195px;
+      width: 1536px;
+      height: 640px;
+    }
+    .b3-label {
+      font-family: "Caveat", cursive;
+      font-size: 46px;
+      font-weight: 700;
+    }
+    .b3-note {
+      font-family: "Caveat", cursive;
+      font-size: 36px;
+      font-weight: 600;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat3" data-width="1920" data-height="1080">
+    <div id="b3-stage" class="clip b3-wrap" data-start="0" data-duration="9.25">
+      <h1 id="b3-title" class="b3-title">The Look-Alike Problem</h1>
+      <p id="b3-sub" class="b3-sub">Notes written alone in a room never saw the cousins.</p>
+
+      <svg class="b3-svg" viewBox="0 0 1536 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Isolated Room Box -->
+        <path id="b3-room" d="M 80 50 L 620 45 L 626 520 L 74 525 Z" stroke="#1a1d24" stroke-width="5" stroke-dasharray="14 10" stroke-linecap="round" fill="#ffffff" />
+        <text id="b3-room-lbl" x="350" y="102" text-anchor="middle" class="b3-note" fill="#64748b">Isolated Room (Write Time)</text>
+
+        <!-- Stick Figure 1: Jane Smith -->
+        <g id="b3-fig1">
+          <circle id="b3-f1-head" cx="350" cy="200" r="42" stroke="#1d4ed8" stroke-width="6" fill="#eff6ff" />
+          <path id="b3-f1-body" d="M 350 242 L 350 365" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round" />
+          <path id="b3-f1-arms" d="M 288 285 Q 350 270 412 285" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round" />
+          <path id="b3-f1-legs" d="M 350 365 L 302 445 M 350 365 L 398 445" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round" />
+          <text id="b3-f1-name" x="350" y="498" text-anchor="middle" class="b3-label" fill="#1d4ed8">Jane Smith</text>
+        </g>
+
+        <!-- Wall / Divider -->
+        <path id="b3-wall" d="M 768 40 L 768 560" stroke="#dc2626" stroke-width="7" stroke-linecap="round" />
+        <text id="b3-vs" x="768" y="310" text-anchor="middle" class="b3-label" fill="#dc2626" style="background:#faf8f3">?</text>
+
+        <!-- Stick Figure 2: Jane Smyth (Hidden Cousin) -->
+        <g id="b3-fig2">
+          <path id="b3-room2" d="M 910 50 L 1450 45 L 1456 520 L 904 525 Z" stroke="#dc2626" stroke-width="5" stroke-linecap="round" fill="#fef2f2" />
+          <text id="b3-room2-lbl" x="1180" y="102" text-anchor="middle" class="b3-note" fill="#dc2626">Appears Later (Competitor!)</text>
+          <circle id="b3-f2-head" cx="1180" cy="200" r="42" stroke="#dc2626" stroke-width="6" fill="#fee2e2" />
+          <path id="b3-f2-body" d="M 1180 242 L 1180 365" stroke="#dc2626" stroke-width="6" stroke-linecap="round" />
+          <path id="b3-f2-arms" d="M 1118 285 Q 1180 270 1242 285" stroke="#dc2626" stroke-width="6" stroke-linecap="round" />
+          <path id="b3-f2-legs" d="M 1180 365 L 1132 445 M 1180 365 L 1228 445" stroke="#dc2626" stroke-width="6" stroke-linecap="round" />
+          <text id="b3-f2-name" x="1180" y="498" text-anchor="middle" class="b3-label" fill="#dc2626">Jane Smyth</text>
+        </g>
+
+        <!-- Bottom Punchline -->
+        <text id="b3-punch" x="768" y="612" text-anchor="middle" class="b3-label" fill="#1a1d24">Never wrote down what sets them apart!</text>
+      </svg>
+    </div>
+  </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    function prep(sel) {
+      const el = document.querySelector(sel);
+      if (!el || !el.getTotalLength) return 0;
+      const len = el.getTotalLength();
+      gsap.set(el, { strokeDasharray: len, strokeDashoffset: len });
+      return len;
+    }
+
+    tl.fromTo("#b3-title", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6 }, 0.2);
+    tl.fromTo("#b3-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6 }, 0.8);
+
+    tl.fromTo("#b3-room", { strokeDashoffset: prep("#b3-room") }, { strokeDashoffset: 0, duration: 0.9 }, 1.4);
+    tl.fromTo("#b3-room-lbl", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.1);
+
+    ["#b3-f1-head", "#b3-f1-body", "#b3-f1-arms", "#b3-f1-legs"].forEach((s, i) => {
+      const len = prep(s);
+      tl.fromTo(s, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.45 }, 2.5 + i * 0.3);
+    });
+    tl.fromTo("#b3-f1-name", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.8);
+
+    tl.fromTo("#b3-wall", { strokeDashoffset: prep("#b3-wall") }, { strokeDashoffset: 0, duration: 0.6 }, 4.6);
+    tl.fromTo("#b3-vs", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4 }, 5.1);
+
+    tl.fromTo("#b3-room2", { strokeDashoffset: prep("#b3-room2") }, { strokeDashoffset: 0, duration: 0.9 }, 5.5);
+    tl.fromTo("#b3-room2-lbl", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 6.2);
+    ["#b3-f2-head", "#b3-f2-body", "#b3-f2-arms", "#b3-f2-legs"].forEach((s, i) => {
+      const len = prep(s);
+      tl.fromTo(s, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.45 }, 6.6 + i * 0.3);
+    });
+    tl.fromTo("#b3-f2-name", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 7.9);
+
+    tl.fromTo("#b3-punch", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6 }, 8.6);
+
+    window.__timelines["beat3"] = tl;
+  </script>
+</template>

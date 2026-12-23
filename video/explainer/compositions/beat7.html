@@ -1,0 +1,120 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Caveat";
+      src: url("assets/fonts/Caveat.ttf") format("truetype");
+      font-weight: 400 700;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #faf8f3;
+      background-image: radial-gradient(#e5e0d5 1.2px, transparent 1.2px);
+      background-size: 36px 36px;
+      font-family: "Caveat", cursive;
+      color: #1a1d24;
+      overflow: hidden;
+    }
+    .b7-wrap {
+      position: absolute;
+      left: 192px;
+      top: 110px;
+      width: 1536px;
+      height: 860px;
+    }
+    .b7-title {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 86px;
+      font-weight: 700;
+      color: #1d4ed8;
+      margin: 0;
+    }
+    .b7-sub {
+      position: absolute;
+      left: 0;
+      top: 112px;
+      font-size: 46px;
+      font-weight: 600;
+      color: #1a1d24;
+      margin: 0;
+    }
+    .b7-svg {
+      position: absolute;
+      left: 0;
+      top: 205px;
+      width: 1536px;
+      height: 620px;
+    }
+    .b7-label {
+      font-family: "Caveat", cursive;
+      font-size: 44px;
+      font-weight: 700;
+    }
+    .b7-mono {
+      font-family: "Space Mono", monospace;
+      font-size: 24px;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat7" data-width="1920" data-height="1080">
+    <div id="b7-stage" class="clip b7-wrap" data-start="0" data-duration="11.81">
+      <h1 id="b7-title" class="b7-title">Why This Matters for AI Serving</h1>
+      <p id="b7-sub" class="b7-sub">RAG systems reuse cached chunks every day.</p>
+
+      <svg class="b7-svg" viewBox="0 0 1536 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Old Way -->
+        <path id="b7-old" d="M 60 80 L 660 76 L 665 340 L 55 344 Z" stroke="#dc2626" stroke-width="5" stroke-dasharray="12 10" fill="#fef2f2" />
+        <text id="b7-old-h" x="360" y="145" text-anchor="middle" class="b7-label" fill="#dc2626">Today: Isolated Caching</text>
+        <text id="b7-old-s" x="360" y="215" text-anchor="middle" class="b7-mono" fill="#475569">Chunks encoded blind</text>
+        <text id="b7-old-s2" x="360" y="280" text-anchor="middle" class="b7-label" fill="#dc2626">✗ Fails on look-alikes</text>
+
+        <!-- Arrow -->
+        <path id="b7-arr" d="M 700 210 L 820 210" stroke="#1a1d24" stroke-width="6" stroke-linecap="round" />
+        <path id="b7-arr-h" d="M 792 186 L 826 210 L 792 234" stroke="#1a1d24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+
+        <!-- New Way -->
+        <path id="b7-new" d="M 860 80 L 1475 76 L 1480 340 L 855 344 Z" stroke="#15803d" stroke-width="6" fill="#f0fdf4" />
+        <text id="b7-new-h" x="1168" y="145" text-anchor="middle" class="b7-label" fill="#15803d">Next: Competitor-Aware Caching</text>
+        <text id="b7-new-s" x="1168" y="215" text-anchor="middle" class="b7-mono" fill="#15803d">Know look-alikes at write time</text>
+        <text id="b7-new-s2" x="1168" y="280" text-anchor="middle" class="b7-label" fill="#15803d">✓ Distinctive study notes</text>
+
+        <!-- Bottom takeaway -->
+        <path id="b7-line" d="M 220 435 L 1316 435" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" />
+        <text id="b7-take" x="768" y="515" text-anchor="middle" class="b7-label" fill="#1a1d24">Damage happens at write time — so caching must be competitor-aware.</text>
+      </svg>
+    </div>
+  </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    function prep(sel) {
+      const el = document.querySelector(sel);
+      if (!el || !el.getTotalLength) return 0;
+      const len = el.getTotalLength();
+      gsap.set(el, { strokeDasharray: len, strokeDashoffset: len });
+      return len;
+    }
+
+    tl.fromTo("#b7-title", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6 }, 0.2);
+    tl.fromTo("#b7-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6 }, 0.8);
+
+    tl.fromTo("#b7-old", { strokeDashoffset: prep("#b7-old") }, { strokeDashoffset: 0, duration: 0.9 }, 1.5);
+    tl.fromTo(["#b7-old-h", "#b7-old-s", "#b7-old-s2"], { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.3 }, 2.2);
+
+    tl.fromTo("#b7-arr", { strokeDashoffset: prep("#b7-arr") }, { strokeDashoffset: 0, duration: 0.5 }, 3.8);
+    tl.fromTo("#b7-arr-h", { strokeDashoffset: prep("#b7-arr-h") }, { strokeDashoffset: 0, duration: 0.3 }, 4.2);
+
+    tl.fromTo("#b7-new", { strokeDashoffset: prep("#b7-new") }, { strokeDashoffset: 0, duration: 0.9 }, 4.6);
+    tl.fromTo(["#b7-new-h", "#b7-new-s", "#b7-new-s2"], { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.3 }, 5.3);
+
+    tl.fromTo("#b7-line", { strokeDashoffset: prep("#b7-line") }, { strokeDashoffset: 0, duration: 0.7 }, 7.0);
+    tl.fromTo("#b7-take", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, 7.5);
+
+    window.__timelines["beat7"] = tl;
+  </script>
+</template>

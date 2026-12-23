@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Encoded Alone, Lost in a Crowd — Context Rot Explainer</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #faf8f3;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="93.63"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="beat1"
+        class="clip"
+        data-composition-id="beat1"
+        data-composition-src="compositions/beat1.html"
+        data-start="0.0"
+        data-duration="10.05"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="beat2"
+        class="clip"
+        data-composition-id="beat2"
+        data-composition-src="compositions/beat2.html"
+        data-start="10.05"
+        data-duration="9.81"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="beat3"
+        class="clip"
+        data-composition-id="beat3"
+        data-composition-src="compositions/beat3.html"
+        data-start="19.86"
+        data-duration="9.25"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="beat4"
+        class="clip"
+        data-composition-id="beat4"
+        data-composition-src="compositions/beat4.html"
+        data-start="29.11"
+        data-duration="13.01"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="beat5"
+        class="clip"
+        data-composition-id="beat5"
+        data-composition-src="compositions/beat5.html"
+        data-start="42.12"
+        data-duration="11.73"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="beat6"
+        class="clip"
+        data-composition-id="beat6"
+        data-composition-src="compositions/beat6.html"
+        data-start="53.85"
+        data-duration="21.57"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="beat7"
+        class="clip"
+        data-composition-id="beat7"
+        data-composition-src="compositions/beat7.html"
+        data-start="75.42"
+        data-duration="11.81"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="beat8"
+        class="clip"
+        data-composition-id="beat8"
+        data-composition-src="compositions/beat8.html"
+        data-start="87.23"
+        data-duration="6.4"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <audio
+        id="narration-track"
+        class="clip"
+        src="assets/audio/narration.wav"
+        data-start="0"
+        data-duration="93.63"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

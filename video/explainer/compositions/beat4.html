@@ -1,0 +1,140 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Caveat";
+      src: url("assets/fonts/Caveat.ttf") format("truetype");
+      font-weight: 400 700;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #faf8f3;
+      background-image: radial-gradient(#e5e0d5 1.2px, transparent 1.2px);
+      background-size: 36px 36px;
+      font-family: "Caveat", cursive;
+      color: #1a1d24;
+      overflow: hidden;
+    }
+    .b4-wrap {
+      position: absolute;
+      left: 192px;
+      top: 110px;
+      width: 1536px;
+      height: 860px;
+    }
+    .b4-title {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 86px;
+      font-weight: 700;
+      color: #1a1d24;
+      margin: 0;
+    }
+    .b4-sub {
+      position: absolute;
+      left: 0;
+      top: 112px;
+      font-size: 44px;
+      font-weight: 600;
+      color: #475569;
+      margin: 0;
+    }
+    .b4-svg {
+      position: absolute;
+      left: 0;
+      top: 190px;
+      width: 1536px;
+      height: 640px;
+    }
+    .b4-label {
+      font-family: "Caveat", cursive;
+      font-size: 44px;
+      font-weight: 700;
+    }
+    .b4-big-num {
+      font-family: "Caveat", cursive;
+      font-size: 68px;
+      font-weight: 700;
+    }
+    .b4-axis-txt {
+      font-family: "Space Mono", monospace;
+      font-size: 24px;
+      font-weight: 700;
+      fill: #475569;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat4" data-width="1920" data-height="1080">
+    <div id="b4-stage" class="clip b4-wrap" data-start="0" data-duration="13.01">
+      <h1 id="b4-title" class="b4-title">Long Context Works. Isolated Notes Don't.</h1>
+      <p id="b4-sub" class="b4-sub">3 open language models · name-to-city lookups up to 30,000 tokens</p>
+
+      <svg class="b4-svg" viewBox="0 0 1536 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Axes -->
+        <path id="b4-yaxis" d="M 180 60 L 180 510" stroke="#1a1d24" stroke-width="6" stroke-linecap="round" />
+        <path id="b4-xaxis" d="M 180 510 L 1380 510" stroke="#1a1d24" stroke-width="6" stroke-linecap="round" />
+
+        <!-- Y ticks -->
+        <text x="155" y="75" text-anchor="end" class="b4-axis-txt">100%</text>
+        <text x="155" y="295" text-anchor="end" class="b4-axis-txt">50%</text>
+        <text x="155" y="518" text-anchor="end" class="b4-axis-txt">0%</text>
+        <path d="M 180 285 L 1360 285" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="8 8" />
+
+        <!-- Bar 1: Reading Fresh (94-100%) -->
+        <g id="b4-bar1-g">
+          <rect id="b4-bar1-fill" x="340" y="75" width="300" height="435" rx="8" fill="#bbf7d0" />
+          <path id="b4-bar1-stroke" d="M 340 510 L 340 75 L 640 75 L 640 510" stroke="#15803d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          <text id="b4-bar1-num" x="490" y="52" text-anchor="middle" class="b4-big-num" fill="#15803d">94–100%</text>
+          <text id="b4-bar1-lbl" x="490" y="575" text-anchor="middle" class="b4-label" fill="#1a1d24">Reading Fresh (30k tokens)</text>
+        </g>
+
+        <!-- Bar 2: Isolated Notes (28-50%) -->
+        <g id="b4-bar2-g">
+          <rect id="b4-bar2-fill" x="880" y="295" width="300" height="215" rx="8" fill="#fecaca" />
+          <path id="b4-bar2-stroke" d="M 880 510 L 880 295 L 1180 295 L 1180 510" stroke="#dc2626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          <text id="b4-bar2-num" x="1030" y="268" text-anchor="middle" class="b4-big-num" fill="#dc2626">28–50%</text>
+          <text id="b4-bar2-lbl" x="1030" y="575" text-anchor="middle" class="b4-label" fill="#dc2626">Isolated Cached Notes</text>
+        </g>
+
+        <!-- Drop arrow -->
+        <path id="b4-drop" d="M 675 110 Q 790 150 855 280" stroke="#dc2626" stroke-width="6" stroke-linecap="round" />
+        <path id="b4-drop-h" d="M 822 272 L 858 286 L 864 248" stroke="#dc2626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    function prep(sel) {
+      const el = document.querySelector(sel);
+      if (!el || !el.getTotalLength) return 0;
+      const len = el.getTotalLength();
+      gsap.set(el, { strokeDasharray: len, strokeDashoffset: len });
+      return len;
+    }
+
+    tl.fromTo("#b4-title", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6 }, 0.2);
+    tl.fromTo("#b4-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6 }, 0.9);
+
+    tl.fromTo("#b4-yaxis", { strokeDashoffset: prep("#b4-yaxis") }, { strokeDashoffset: 0, duration: 0.6 }, 1.6);
+    tl.fromTo("#b4-xaxis", { strokeDashoffset: prep("#b4-xaxis") }, { strokeDashoffset: 0, duration: 0.7 }, 2.1);
+
+    tl.fromTo("#b4-bar1-fill", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 3.4);
+    tl.fromTo("#b4-bar1-stroke", { strokeDashoffset: prep("#b4-bar1-stroke") }, { strokeDashoffset: 0, duration: 0.9 }, 3.2);
+    tl.fromTo("#b4-bar1-num", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, 4.0);
+    tl.fromTo("#b4-bar1-lbl", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.2);
+
+    tl.fromTo("#b4-drop", { strokeDashoffset: prep("#b4-drop") }, { strokeDashoffset: 0, duration: 0.6 }, 6.0);
+    tl.fromTo("#b4-drop-h", { strokeDashoffset: prep("#b4-drop-h") }, { strokeDashoffset: 0, duration: 0.3 }, 6.5);
+
+    tl.fromTo("#b4-bar2-fill", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 6.8);
+    tl.fromTo("#b4-bar2-stroke", { strokeDashoffset: prep("#b4-bar2-stroke") }, { strokeDashoffset: 0, duration: 0.9 }, 6.6);
+    tl.fromTo("#b4-bar2-num", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, 7.5);
+    tl.fromTo("#b4-bar2-lbl", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 7.7);
+
+    window.__timelines["beat4"] = tl;
+  </script>
+</template>

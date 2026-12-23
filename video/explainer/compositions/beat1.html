@@ -1,0 +1,164 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Caveat";
+      src: url("assets/fonts/Caveat.ttf") format("truetype");
+      font-weight: 400 700;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #faf8f3;
+      background-image: radial-gradient(#e5e0d5 1.2px, transparent 1.2px);
+      background-size: 36px 36px;
+      font-family: "Caveat", cursive;
+      color: #1a1d24;
+      overflow: hidden;
+    }
+    .b1-wrap {
+      position: absolute;
+      left: 192px;
+      top: 110px;
+      width: 1536px;
+      height: 860px;
+    }
+    .b1-title {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 86px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #1a1d24;
+      margin: 0;
+    }
+    .b1-sub {
+      position: absolute;
+      left: 0;
+      top: 112px;
+      font-size: 46px;
+      font-weight: 600;
+      color: #1d4ed8;
+      margin: 0;
+    }
+    .b1-svg {
+      position: absolute;
+      left: 0;
+      top: 190px;
+      width: 1536px;
+      height: 640px;
+    }
+    .b1-label {
+      font-family: "Caveat", cursive;
+      font-size: 42px;
+      font-weight: 700;
+    }
+    .b1-small {
+      font-family: "Inter", sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat1" data-width="1920" data-height="1080">
+    <div id="b1-stage" class="clip b1-wrap" data-start="0" data-duration="10.05">
+      <h1 id="b1-title" class="b1-title">Why AI Saves Study Notes</h1>
+      <p id="b1-sub" class="b1-sub">Reading a long document from scratch is slow...</p>
+
+      <svg class="b1-svg" viewBox="0 0 1536 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left: Long Document -->
+        <g id="b1-doc">
+          <path id="b1-doc-box" d="M 80 70 L 390 65 L 396 475 L 74 480 Z" stroke="#1a1d24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff" />
+          <path id="b1-doc-l1" d="M 118 130 Q 230 126 350 132" stroke="#64748b" stroke-width="4" stroke-linecap="round" />
+          <path id="b1-doc-l2" d="M 118 180 Q 240 176 340 182" stroke="#64748b" stroke-width="4" stroke-linecap="round" />
+          <path id="b1-doc-l3" d="M 118 230 Q 220 227 355 232" stroke="#64748b" stroke-width="4" stroke-linecap="round" />
+          <path id="b1-doc-l4" d="M 118 280 Q 235 276 330 282" stroke="#64748b" stroke-width="4" stroke-linecap="round" />
+          <path id="b1-doc-l5" d="M 118 330 Q 225 327 345 332" stroke="#64748b" stroke-width="4" stroke-linecap="round" />
+          <path id="b1-doc-l6" d="M 118 380 Q 200 377 290 382" stroke="#64748b" stroke-width="4" stroke-linecap="round" />
+          <text id="b1-doc-lbl" x="235" y="540" text-anchor="middle" class="b1-label" fill="#1a1d24">Long Document</text>
+          <text id="b1-doc-slow" x="235" y="582" text-anchor="middle" class="b1-small" fill="#dc2626">Re-reading every word = SLOW</text>
+        </g>
+
+        <!-- Middle Arrow -->
+        <g id="b1-arrow">
+          <path id="b1-arr-line" d="M 450 270 Q 590 240 725 270" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round" />
+          <path id="b1-arr-head" d="M 695 246 L 732 271 L 693 295" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          <text id="b1-arr-lbl" x="590" y="220" text-anchor="middle" class="b1-label" fill="#1d4ed8">pre-read once</text>
+        </g>
+
+        <!-- Right: Stack of Index Cards = Cached Notes -->
+        <g id="b1-cards">
+          <!-- Card 3 (back) -->
+          <path id="b1-card3" d="M 830 130 L 1360 124 L 1366 410 L 826 416 Z" stroke="#1a1d24" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="#fffdf7" />
+          <!-- Card 2 (mid) -->
+          <path id="b1-card2" d="M 800 165 L 1330 160 L 1336 445 L 796 450 Z" stroke="#1a1d24" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="#fffdf7" />
+          <!-- Card 1 (front) -->
+          <path id="b1-card1" d="M 770 200 L 1300 195 L 1306 480 L 766 485 Z" stroke="#1d4ed8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="#ffffff" />
+          <!-- Index card red top rule + blue lines -->
+          <path id="b1-card-rule" d="M 772 252 L 1300 248" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round" />
+          <path id="b1-card-n1" d="M 810 305 Q 1000 300 1210 306" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" />
+          <path id="b1-card-n2" d="M 810 355 Q 980 351 1160 356" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" />
+          <path id="b1-card-n3" d="M 810 405 Q 940 402 1080 407" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" />
+          <text id="b1-card-head" x="1035" y="238" text-anchor="middle" class="b1-label" fill="#1d4ed8">Reusable Study Notes</text>
+          <!-- Fast badge -->
+          <path id="b1-fast-circle" d="M 1210 85 Q 1340 45 1440 90 Q 1485 135 1410 175 Q 1290 200 1205 155 Q 1160 115 1210 85 Z" stroke="#15803d" stroke-width="5" stroke-linecap="round" fill="#dcfce7" />
+          <text id="b1-fast-txt" x="1325" y="142" text-anchor="middle" class="b1-label" fill="#15803d">FASTER!</text>
+          <text id="b1-cards-lbl" x="1035" y="545" text-anchor="middle" class="b1-label" fill="#1a1d24">Stack of Index Cards = "Cached Notes"</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    function prepDraw(selector) {
+      const el = document.querySelector(selector);
+      if (!el || !el.getTotalLength) return 0;
+      const len = el.getTotalLength();
+      gsap.set(el, { strokeDasharray: len, strokeDashoffset: len });
+      return len;
+    }
+
+    const drawPaths = [
+      "#b1-doc-box", "#b1-doc-l1", "#b1-doc-l2", "#b1-doc-l3", "#b1-doc-l4", "#b1-doc-l5", "#b1-doc-l6",
+      "#b1-arr-line", "#b1-arr-head",
+      "#b1-card3", "#b1-card2", "#b1-card1", "#b1-card-rule",
+      "#b1-card-n1", "#b1-card-n2", "#b1-card-n3", "#b1-fast-circle"
+    ];
+    drawPaths.forEach(prepDraw);
+
+    tl.fromTo("#b1-title", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.2);
+    tl.fromTo("#b1-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.8);
+
+    tl.fromTo("#b1-doc-box", { strokeDashoffset: prepDraw("#b1-doc-box") }, { strokeDashoffset: 0, duration: 0.9, ease: "power1.inOut" }, 1.2);
+    ["#b1-doc-l1", "#b1-doc-l2", "#b1-doc-l3", "#b1-doc-l4", "#b1-doc-l5", "#b1-doc-l6"].forEach((s, i) => {
+      const len = prepDraw(s);
+      tl.fromTo(s, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.35, ease: "none" }, 2.0 + i * 0.16);
+    });
+    tl.fromTo("#b1-doc-lbl", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.8);
+    tl.fromTo("#b1-doc-slow", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.4);
+
+    tl.fromTo("#b1-arr-line", { strokeDashoffset: prepDraw("#b1-arr-line") }, { strokeDashoffset: 0, duration: 0.7, ease: "power1.inOut" }, 4.5);
+    tl.fromTo("#b1-arr-head", { strokeDashoffset: prepDraw("#b1-arr-head") }, { strokeDashoffset: 0, duration: 0.3, ease: "power1.out" }, 5.1);
+    tl.fromTo("#b1-arr-lbl", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.2);
+
+    ["#b1-card3", "#b1-card2", "#b1-card1"].forEach((s, i) => {
+      const len = prepDraw(s);
+      tl.fromTo(s, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.65, ease: "power1.inOut" }, 5.6 + i * 0.45);
+    });
+    tl.fromTo("#b1-card-rule", { strokeDashoffset: prepDraw("#b1-card-rule") }, { strokeDashoffset: 0, duration: 0.4 }, 7.0);
+    tl.fromTo("#b1-card-head", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 7.2);
+    ["#b1-card-n1", "#b1-card-n2", "#b1-card-n3"].forEach((s, i) => {
+      const len = prepDraw(s);
+      tl.fromTo(s, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.4 }, 7.5 + i * 0.28);
+    });
+    tl.fromTo("#b1-cards-lbl", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 8.4);
+    tl.fromTo("#b1-fast-circle", { strokeDashoffset: prepDraw("#b1-fast-circle") }, { strokeDashoffset: 0, duration: 0.7, ease: "power1.inOut" }, 8.9);
+    tl.fromTo("#b1-fast-txt", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 9.4);
+
+    window.__timelines["beat1"] = tl;
+  </script>
+</template>

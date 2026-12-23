@@ -1,0 +1,158 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Caveat";
+      src: url("assets/fonts/Caveat.ttf") format("truetype");
+      font-weight: 400 700;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #faf8f3;
+      background-image: radial-gradient(#e5e0d5 1.2px, transparent 1.2px);
+      background-size: 36px 36px;
+      font-family: "Caveat", cursive;
+      color: #1a1d24;
+      overflow: hidden;
+    }
+    .b6-wrap {
+      position: absolute;
+      left: 192px;
+      top: 108px;
+      width: 1536px;
+      height: 864px;
+    }
+    .b6-title {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 82px;
+      font-weight: 700;
+      color: #dc2626;
+      margin: 0;
+    }
+    .b6-sub {
+      position: absolute;
+      left: 0;
+      top: 108px;
+      font-size: 42px;
+      font-weight: 600;
+      color: #1a1d24;
+      margin: 0;
+    }
+    .b6-svg {
+      position: absolute;
+      left: 0;
+      top: 185px;
+      width: 1536px;
+      height: 650px;
+    }
+    .b6-label {
+      font-family: "Caveat", cursive;
+      font-size: 38px;
+      font-weight: 700;
+    }
+    .b6-num {
+      font-family: "Caveat", cursive;
+      font-size: 54px;
+      font-weight: 700;
+    }
+    .b6-axis {
+      font-family: "Space Mono", monospace;
+      font-size: 22px;
+      font-weight: 700;
+      fill: #475569;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat6" data-width="1920" data-height="1080">
+    <div id="b6-stage" class="clip b6-wrap" data-start="0" data-duration="21.57">
+      <h1 id="b6-title" class="b6-title">End-to-End Reality: Repairs Mostly Failed</h1>
+      <p id="b6-sub" class="b6-sub">Realistic caching (every chunk saved without knowing the question)</p>
+
+      <svg class="b6-svg" viewBox="0 0 1536 650" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Axes -->
+        <path id="b6-yaxis" d="M 140 50 L 140 480" stroke="#1a1d24" stroke-width="5.5" stroke-linecap="round" />
+        <path id="b6-xaxis" d="M 140 480 L 1440 480" stroke="#1a1d24" stroke-width="5.5" stroke-linecap="round" />
+        <text x="120" y="65" text-anchor="end" class="b6-axis">0.80</text>
+        <text x="120" y="270" text-anchor="end" class="b6-axis">0.40</text>
+        <text x="120" y="488" text-anchor="end" class="b6-axis">0.00</text>
+
+        <!-- Bar 1: Isolated (0.17) -->
+        <rect id="b6-b1-f" x="210" y="389" width="210" height="91" rx="6" fill="#fecaca" />
+        <path id="b6-b1-s" d="M 210 480 L 210 389 L 420 389 L 420 480" stroke="#dc2626" stroke-width="5" stroke-linecap="round" />
+        <text id="b6-b1-n" x="315" y="368" text-anchor="middle" class="b6-num" fill="#dc2626">0.17</text>
+        <text id="b6-b1-l" x="315" y="535" text-anchor="middle" class="b6-label" fill="#1a1d24">Isolated</text>
+
+        <!-- Bar 2: Recompute 5-15% (<=0.29) -->
+        <rect id="b6-b2-f" x="510" y="330" width="210" height="150" rx="6" fill="#fed7aa" />
+        <path id="b6-b2-s" d="M 510 480 L 510 330 L 720 330 L 720 480" stroke="#c2410c" stroke-width="5" stroke-linecap="round" />
+        <text id="b6-b2-n" x="615" y="308" text-anchor="middle" class="b6-num" fill="#c2410c">≤ 0.29</text>
+        <text id="b6-b2-l" x="615" y="535" text-anchor="middle" class="b6-label" fill="#1a1d24">Recompute 5–15%</text>
+        <text id="b6-b2-s2" x="615" y="575" text-anchor="middle" class="b6-axis" fill="#c2410c">~none of the gap</text>
+
+        <!-- Bar 3: Recompute 50% (0.42-0.44) -->
+        <rect id="b6-b3-f" x="810" y="248" width="210" height="232" rx="6" fill="#bfdbfe" />
+        <path id="b6-b3-s" d="M 810 480 L 810 248 L 1020 248 L 1020 480" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" />
+        <text id="b6-b3-n" x="915" y="226" text-anchor="middle" class="b6-num" fill="#1d4ed8">0.42–0.44</text>
+        <text id="b6-b3-l" x="915" y="535" text-anchor="middle" class="b6-label" fill="#1d4ed8">Recompute 50%</text>
+        <text id="b6-b3-s2" x="915" y="575" text-anchor="middle" class="b6-axis" fill="#dc2626">slower than fresh!</text>
+
+        <!-- Bar 4: Full Reading (0.69) -->
+        <rect id="b6-b4-f" x="1140" y="109" width="210" height="371" rx="6" fill="#bbf7d0" />
+        <path id="b6-b4-s" d="M 1140 480 L 1140 109 L 1350 109 L 1350 480" stroke="#15803d" stroke-width="5.5" stroke-linecap="round" />
+        <text id="b6-b4-n" x="1245" y="88" text-anchor="middle" class="b6-num" fill="#15803d">0.69</text>
+        <text id="b6-b4-l" x="1245" y="535" text-anchor="middle" class="b6-label" fill="#15803d">Full Reading</text>
+
+        <!-- Callout box on 50% -->
+        <path id="b6-warn" d="M 755 95 L 1085 95 L 1085 180 L 755 180 Z" stroke="#dc2626" stroke-width="4" stroke-dasharray="10 8" fill="#fef2f2" />
+        <text id="b6-warn-t" x="920" y="150" text-anchor="middle" class="b6-label" fill="#dc2626">Half the gap, slower</text>
+      </svg>
+    </div>
+  </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    function prep(sel) {
+      const el = document.querySelector(sel);
+      if (!el || !el.getTotalLength) return 0;
+      const len = el.getTotalLength();
+      gsap.set(el, { strokeDasharray: len, strokeDashoffset: len });
+      return len;
+    }
+
+    tl.fromTo("#b6-title", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6 }, 0.2);
+    tl.fromTo("#b6-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6 }, 0.9);
+
+    tl.fromTo("#b6-yaxis", { strokeDashoffset: prep("#b6-yaxis") }, { strokeDashoffset: 0, duration: 0.6 }, 1.6);
+    tl.fromTo("#b6-xaxis", { strokeDashoffset: prep("#b6-xaxis") }, { strokeDashoffset: 0, duration: 0.7 }, 2.1);
+
+    // Bar 1
+    tl.fromTo("#b6-b1-f", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.0);
+    tl.fromTo("#b6-b1-s", { strokeDashoffset: prep("#b6-b1-s") }, { strokeDashoffset: 0, duration: 0.7 }, 2.9);
+    tl.fromTo(["#b6-b1-n", "#b6-b1-l"], { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.5);
+
+    // Bar 2
+    tl.fromTo("#b6-b2-f", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.0);
+    tl.fromTo("#b6-b2-s", { strokeDashoffset: prep("#b6-b2-s") }, { strokeDashoffset: 0, duration: 0.7 }, 4.9);
+    tl.fromTo(["#b6-b2-n", "#b6-b2-l", "#b6-b2-s2"], { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.5);
+
+    // Bar 3
+    tl.fromTo("#b6-b3-f", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 8.0);
+    tl.fromTo("#b6-b3-s", { strokeDashoffset: prep("#b6-b3-s") }, { strokeDashoffset: 0, duration: 0.8 }, 7.9);
+    tl.fromTo(["#b6-b3-n", "#b6-b3-l", "#b6-b3-s2"], { opacity: 0 }, { opacity: 1, duration: 0.4 }, 8.6);
+
+    // Bar 4
+    tl.fromTo("#b6-b4-f", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 10.5);
+    tl.fromTo("#b6-b4-s", { strokeDashoffset: prep("#b6-b4-s") }, { strokeDashoffset: 0, duration: 0.9 }, 10.4);
+    tl.fromTo(["#b6-b4-n", "#b6-b4-l"], { opacity: 0 }, { opacity: 1, duration: 0.4 }, 11.2);
+
+    // Callout
+    tl.fromTo("#b6-warn", { strokeDashoffset: prep("#b6-warn") }, { strokeDashoffset: 0, duration: 0.8 }, 12.2);
+    tl.fromTo("#b6-warn-t", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 12.9);
+
+    window.__timelines["beat6"] = tl;
+  </script>
+</template>

@@ -19,3 +19,9 @@ kaggle.json
 venv/
 submission/arxiv_source.tar.gz
 submission/arxiv_source/
+
+# explainer video build outputs
+video/explainer/out/
+video/explainer/.hyperframes/
+video/tts_out/
+video/render_out*/
