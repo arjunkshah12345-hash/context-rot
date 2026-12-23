@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px;
+    height: 675px;
+    overflow: hidden;
+    background: #FAF9F6;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+    color: #161922;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    width: 1200px;
+    height: 675px;
+    padding: 36px 52px 28px 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .canvas::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(#D8D5CC 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .header, .panels, .footer { position: relative; z-index: 1; }
+
+  .kicker {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #0072B2;
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: #12151C;
+  }
+  .subtitle {
+    margin-top: 7px;
+    font-size: 20px;
+    color: #4A5160;
+  }
+
+  .panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin: 14px 0 8px 0;
+    flex: 1;
+  }
+
+  .panel {
+    background: #FFFFFF;
+    border: 1.5px solid #E4E1D9;
+    border-radius: 16px;
+    padding: 22px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 14px rgba(18, 21, 28, 0.045);
+  }
+  .panel.left { border-top: 6px solid #D55E00; }
+  .panel.right { border-top: 6px solid #009E73; }
+
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .panel-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #12151C;
+  }
+  .pill {
+    font-size: 14px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .left .pill { background: #FDF0E6; color: #B34D00; }
+  .right .pill { background: #E6F7F2; color: #007555; }
+
+  .cards-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .doc-box {
+    border-radius: 11px;
+    padding: 13px 16px;
+    font-size: 18px;
+    line-height: 1.35;
+  }
+  .doc-box.blind {
+    background: #F6F5F1;
+    border: 1.5px dashed #C7C3B8;
+    color: #7A808D;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .doc-box.prefix {
+    background: #EEF8F5;
+    border: 1.5px solid #009E73;
+    color: #123B2F;
+  }
+  .doc-box.target-bad {
+    background: #FDF5F0;
+    border: 2px solid #D55E00;
+    color: #161922;
+  }
+  .doc-box.target-good {
+    background: #F0F7FC;
+    border: 2px solid #0072B2;
+    color: #161922;
+  }
+
+  .box-label {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 4px;
+  }
+  .blind .box-label { color: #7A808D; }
+  .prefix .box-label { color: #007555; }
+  .target-bad .box-label { color: #B34D00; }
+  .target-good .box-label { color: #005A8D; }
+
+  .name-hi {
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+  .hi-bad { background: #FBE0CC; color: #8C3B00; }
+  .hi-good { background: #CFE8F7; color: #004770; }
+  .hi-diff { background: #BFECE0; color: #005C42; text-decoration: underline; text-decoration-thickness: 2px; }
+
+  .arrow-down {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #6B7280;
+    margin: -2px 0;
+  }
+
+  .outcome {
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1.5px solid #ECEAE3;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .outcome-text {
+    font-size: 17px;
+    color: #4A5160;
+    max-width: 280px;
+    line-height: 1.3;
+  }
+  .outcome-stat {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 30px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .left .outcome-stat { color: #D55E00; }
+  .right .outcome-stat { color: #009E73; }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1.5px solid #E2DFD7;
+    font-size: 17px;
+    color: #4A5160;
+  }
+  .footer-left { font-weight: 600; color: #161922; }
+  .footer-url {
+    font-family: "SF Mono", "Menlo", "Consolas", monospace;
+    font-size: 16px;
+    font-weight: 600;
+    color: #0072B2;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="header">
+    <div class="kicker">Mechanism · Why Isolated Chunks Rot</div>
+    <h1>The Look-Alike Problem: “Jane Smith” vs. “Jane Smyth”</h1>
+    <div class="subtitle">Notes written alone never record what separates an entity from its neighbors.</div>
+  </div>
+
+  <div class="panels">
+    <!-- LEFT: CACHED ALONE -->
+    <div class="panel left">
+      <div>
+        <div class="panel-head">
+          <div class="panel-title">1. Cached Alone</div>
+          <div class="pill">No Look-Alikes Seen</div>
+        </div>
+        <div class="cards-stack">
+          <div class="doc-box blind">
+            <div>
+              <div class="box-label">Rest of Document (Unseen at Write Time)</div>
+              “Jane Smyth lives in Boston · Jon Smith lives in Lima …”
+            </div>
+            <div style="font-size:22px;font-weight:700;color:#B34D00;">✕</div>
+          </div>
+
+          <div class="arrow-down">↓ chunk encoded in isolation</div>
+
+          <div class="doc-box target-bad">
+            <div class="box-label">Saved KV Chunk</div>
+            “<span class="name-hi hi-bad">Jane Smith</span> lives in Austin.”<br>
+            <span style="font-size:16px;color:#525866;">KV keys store generic “Jane / Smith” — no disambiguation.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="outcome">
+        <div class="outcome-text">When stitched next to <strong>Jane Smyth</strong>, attention collides.</div>
+        <div class="outcome-stat">Collides</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: WITH LOOK-ALIKE PREFIX -->
+    <div class="panel right">
+      <div>
+        <div class="panel-head">
+          <div class="panel-title">2. Look-Alikes Shown First</div>
+          <div class="pill">~250-Token Prefix</div>
+        </div>
+        <div class="cards-stack">
+          <div class="doc-box prefix">
+            <div class="box-label">Competitor Prefix (~250 Tokens, ~25 Lines)</div>
+            “<span class="name-hi hi-diff">Jane Smyth</span> · <span class="name-hi hi-diff">Jon Smith</span> · <span class="name-hi hi-diff">Jane Smoth</span> …”
+          </div>
+
+          <div class="arrow-down" style="color:#007555;">↓ chunk encoded with competitors in view</div>
+
+          <div class="doc-box target-good">
+            <div class="box-label">Saved KV Chunk</div>
+            “<span class="name-hi hi-good">Jane Sm<strong>i</strong>th</span> lives in Austin.”<br>
+            <span style="font-size:16px;color:#525866;">KV representation records the distinguishing detail.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="outcome">
+        <div class="outcome-text">Controlled single-chunk transplants recover accuracy.</div>
+        <div class="outcome-stat">Up to 100%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">Arjun Shah · “Encoded Alone, Lost in a Crowd”</div>
+    <div class="footer-url">arjunkshah12345-hash.github.io/context-rot</div>
+  </div>
+</div>
+</body>
+</html>

@@ -260,10 +260,8 @@ h1{
 }
 
 /* asset box */
-.asset-box{
-  position:sticky;
-  top:28px;
-}
+.asset-stack{position:sticky;top:28px;align-self:start}
+.asset-box{}
 .asset-frame{
   border:1px solid var(--rule-strong);
   background:#fff;
@@ -321,7 +319,7 @@ footer{
   .sec{grid-template-columns:1fr;row-gap:18px;padding:42px 0}
   .rail,.main-col{grid-column:1 / -1}
   .post-grid{grid-template-columns:1fr;gap:22px}
-  .asset-box{position:static}
+  .asset-stack{position:static}
 }
 @media (max-width:680px){
   .wrap{padding:0 18px}
@@ -329,6 +327,7 @@ footer{
   .brand-meta{display:none}
   nav.top-links{gap:14px;flex-wrap:wrap;font-size:13px}
 }
+.asset-alt{margin-top:20px}
 </style>
 </head>
 <body>
@@ -425,6 +424,7 @@ The model reads long contexts fine. The damage happens when the chunks are first
           </div>
         </div>
 
+        <div class="asset-stack">
         <div class="asset-box">
           <div class="asset-frame"><img src="assets/p1_headline.png" alt="Headline card: 94–100% fresh vs 28–50% isolated"></div>
           <div class="asset-actions">
@@ -434,6 +434,17 @@ The model reads long contexts fine. The damage happens when the chunks are first
               <a class="btn solid" href="../video/explainer.mp4" download="explainer.mp4">Download video (MP4)</a>
             </div>
           </div>
+        </div>
+        <div class="asset-box asset-alt">
+          <div class="asset-frame"><img src="assets/alt/alt_p1_visual.png" alt="Alternative · illustration: chunks encoded together vs alone" loading="lazy"></div>
+          <div class="asset-actions">
+            <span class="asset-name">Alternative · alt_p1_visual.png · 1200×675</span>
+            <div class="asset-btns">
+              <a class="btn" href="assets/alt/alt_p1_visual.png" download="alt_p1_visual.png">Download PNG</a>
+              <a class="btn" href="assets/alt/alt_p1_visual@2x.png" download="alt_p1_visual@2x.png">2× PNG</a>
+            </div>
+          </div>
+        </div>
         </div>
       </div>
     </div>
@@ -466,6 +477,7 @@ The cause is what the chunk never saw, not long context itself.</pre>
           </div>
         </div>
 
+        <div class="asset-stack">
         <div class="asset-box">
           <div class="asset-frame"><img src="assets/p2_lookalike.png" alt="Look-alike card: Jane Smith vs Jane Smyth, up to 100% with ~250 tokens of look-alikes"></div>
           <div class="asset-actions">
@@ -474,6 +486,17 @@ The cause is what the chunk never saw, not long context itself.</pre>
               <a class="btn" href="assets/p2_lookalike.png" download="p2_lookalike.png">Download PNG</a>
             </div>
           </div>
+        </div>
+        <div class="asset-box asset-alt">
+          <div class="asset-frame"><img src="assets/alt/alt_p2_visual.png" alt="Alternative · illustration: Jane Smith vs Jane Smyth" loading="lazy"></div>
+          <div class="asset-actions">
+            <span class="asset-name">Alternative · alt_p2_visual.png · 1200×675</span>
+            <div class="asset-btns">
+              <a class="btn" href="assets/alt/alt_p2_visual.png" download="alt_p2_visual.png">Download PNG</a>
+              <a class="btn" href="assets/alt/alt_p2_visual@2x.png" download="alt_p2_visual@2x.png">2× PNG</a>
+            </div>
+          </div>
+        </div>
         </div>
       </div>
     </div>
@@ -508,6 +531,7 @@ Synthetic setting, one model, so not a general verdict. But "recompute a few tok
           </div>
         </div>
 
+        <div class="asset-stack">
         <div class="asset-box">
           <div class="asset-frame"><img src="assets/p3_recompute.png" alt="Selective recompute sweep 5–50% card"></div>
           <div class="asset-actions">
@@ -516,6 +540,17 @@ Synthetic setting, one model, so not a general verdict. But "recompute a few tok
               <a class="btn" href="assets/p3_recompute.png" download="p3_recompute.png">Download PNG</a>
             </div>
           </div>
+        </div>
+        <div class="asset-box asset-alt">
+          <div class="asset-frame"><img src="assets/alt/alt_p3_chart.png" alt="Alternative · chart: recompute sweep with 95% CIs and CPU cost" loading="lazy"></div>
+          <div class="asset-actions">
+            <span class="asset-name">Alternative · alt_p3_chart.png · 1200×675</span>
+            <div class="asset-btns">
+              <a class="btn" href="assets/alt/alt_p3_chart.png" download="alt_p3_chart.png">Download PNG</a>
+              <a class="btn" href="assets/alt/alt_p3_chart@2x.png" download="alt_p3_chart@2x.png">2× PNG</a>
+            </div>
+          </div>
+        </div>
         </div>
       </div>
     </div>
@@ -550,6 +585,7 @@ Always test the swap in both directions.</pre>
           </div>
         </div>
 
+        <div class="asset-stack">
         <div class="asset-box">
           <div class="asset-frame"><img src="assets/p4_kv.png" alt="K/V mismatch card: FULL 0.69, ISO 0.17, KONLY 0.00, VONLY 0.00"></div>
           <div class="asset-actions">
@@ -558,6 +594,17 @@ Always test the swap in both directions.</pre>
               <a class="btn" href="assets/p4_kv.png" download="p4_kv.png">Download PNG</a>
             </div>
           </div>
+        </div>
+        <div class="asset-box asset-alt">
+          <div class="asset-frame"><img src="assets/alt/alt_p4_chart.png" alt="Alternative · chart: key/value mismatch with 95% CIs" loading="lazy"></div>
+          <div class="asset-actions">
+            <span class="asset-name">Alternative · alt_p4_chart.png · 1200×675</span>
+            <div class="asset-btns">
+              <a class="btn" href="assets/alt/alt_p4_chart.png" download="alt_p4_chart.png">Download PNG</a>
+              <a class="btn" href="assets/alt/alt_p4_chart@2x.png" download="alt_p4_chart@2x.png">2× PNG</a>
+            </div>
+          </div>
+        </div>
         </div>
       </div>
     </div>
@@ -593,6 +640,7 @@ Paper, code, video → arjunkshah12345-hash.github.io/context-rot</pre>
           </div>
         </div>
 
+        <div class="asset-stack">
         <div class="asset-box">
           <div class="asset-frame"><img src="assets/p5_table.png" alt="End-to-end Exp 8 results table card"></div>
           <div class="asset-actions">
@@ -601,6 +649,17 @@ Paper, code, video → arjunkshah12345-hash.github.io/context-rot</pre>
               <a class="btn" href="assets/p5_table.png" download="p5_table.png">Download PNG</a>
             </div>
           </div>
+        </div>
+        <div class="asset-box asset-alt">
+          <div class="asset-frame"><img src="assets/alt/alt_p5_chart.png" alt="Alternative · chart: end-to-end forest plot with 95% CIs" loading="lazy"></div>
+          <div class="asset-actions">
+            <span class="asset-name">Alternative · alt_p5_chart.png · 1200×675</span>
+            <div class="asset-btns">
+              <a class="btn" href="assets/alt/alt_p5_chart.png" download="alt_p5_chart.png">Download PNG</a>
+              <a class="btn" href="assets/alt/alt_p5_chart@2x.png" download="alt_p5_chart@2x.png">2× PNG</a>
+            </div>
+          </div>
+        </div>
         </div>
       </div>
     </div>
