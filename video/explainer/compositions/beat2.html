@@ -1,0 +1,159 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Caveat";
+      src: url("assets/fonts/Caveat.ttf") format("truetype");
+      font-weight: 400 700;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #faf8f3;
+      background-image: radial-gradient(#e5e0d5 1.2px, transparent 1.2px);
+      background-size: 36px 36px;
+      font-family: "Caveat", cursive;
+      color: #1a1d24;
+      overflow: hidden;
+    }
+    .b2-wrap {
+      position: absolute;
+      left: 192px;
+      top: 110px;
+      width: 1536px;
+      height: 860px;
+    }
+    .b2-title {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 86px;
+      font-weight: 700;
+      color: #1a1d24;
+      margin: 0;
+    }
+    .b2-def {
+      position: absolute;
+      left: 0;
+      top: 115px;
+      font-size: 46px;
+      font-weight: 600;
+      color: #1d4ed8;
+      margin: 0;
+    }
+    .b2-svg {
+      position: absolute;
+      left: 0;
+      top: 205px;
+      width: 1536px;
+      height: 620px;
+    }
+    .b2-label {
+      font-family: "Caveat", cursive;
+      font-size: 42px;
+      font-weight: 700;
+    }
+    .b2-mono {
+      font-family: "Space Mono", monospace;
+      font-size: 24px;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat2" data-width="1920" data-height="1080">
+    <div id="b2-stage" class="clip b2-wrap" data-start="0" data-duration="9.81">
+      <h1 id="b2-title" class="b2-title">What Is a KV Cache?</h1>
+      <p id="b2-def" class="b2-def">Saved internal "memory notes" stitched together later.</p>
+
+      <svg class="b2-svg" viewBox="0 0 1536 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Chunk A, B, C -->
+        <g id="b2-chunks">
+          <path id="b2-c1" d="M 60 60 L 340 56 L 344 185 L 56 189 Z" stroke="#1a1d24" stroke-width="5" stroke-linecap="round" fill="#ffffff" />
+          <text id="b2-c1-t" x="200" y="135" text-anchor="middle" class="b2-label" fill="#1a1d24">Chunk 1</text>
+
+          <path id="b2-c2" d="M 60 230 L 340 226 L 344 355 L 56 359 Z" stroke="#1a1d24" stroke-width="5" stroke-linecap="round" fill="#ffffff" />
+          <text id="b2-c2-t" x="200" y="305" text-anchor="middle" class="b2-label" fill="#1a1d24">Chunk 2</text>
+
+          <path id="b2-c3" d="M 60 400 L 340 396 L 344 525 L 56 529 Z" stroke="#1a1d24" stroke-width="5" stroke-linecap="round" fill="#ffffff" />
+          <text id="b2-c3-t" x="200" y="475" text-anchor="middle" class="b2-label" fill="#1a1d24">Chunk 3</text>
+        </g>
+
+        <!-- Arrows to KV cards -->
+        <path id="b2-a1" d="M 365 122 L 505 122" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" />
+        <path id="b2-a2" d="M 365 292 L 505 292" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" />
+        <path id="b2-a3" d="M 365 462 L 505 462" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" />
+
+        <!-- KV Notes -->
+        <g id="b2-kvs">
+          <path id="b2-k1" d="M 525 60 L 805 56 L 809 185 L 521 189 Z" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" fill="#eff6ff" />
+          <text id="b2-k1-t" x="665" y="135" text-anchor="middle" class="b2-mono" fill="#1d4ed8">KV Notes 1</text>
+
+          <path id="b2-k2" d="M 525 230 L 805 226 L 809 355 L 521 359 Z" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" fill="#eff6ff" />
+          <text id="b2-k2-t" x="665" y="305" text-anchor="middle" class="b2-mono" fill="#1d4ed8">KV Notes 2</text>
+
+          <path id="b2-k3" d="M 525 400 L 805 396 L 809 525 L 521 529 Z" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" fill="#eff6ff" />
+          <text id="b2-k3-t" x="665" y="475" text-anchor="middle" class="b2-mono" fill="#1d4ed8">KV Notes 3</text>
+        </g>
+
+        <!-- Stitch arrow -->
+        <path id="b2-stitch-a" d="M 835 292 Q 920 265 1005 292" stroke="#15803d" stroke-width="6" stroke-linecap="round" />
+        <path id="b2-stitch-h" d="M 978 268 L 1012 293 L 976 316" stroke="#15803d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+        <text id="b2-stitch-l" x="920" y="245" text-anchor="middle" class="b2-label" fill="#15803d">stitch!</text>
+
+        <!-- Stitched Cache -->
+        <g id="b2-final">
+          <path id="b2-big" d="M 1035 120 L 1470 115 L 1476 470 L 1030 475 Z" stroke="#15803d" stroke-width="6" stroke-linecap="round" fill="#f0fdf4" />
+          <path id="b2-div1" d="M 1045 235 L 1465 232" stroke="#15803d" stroke-width="3" stroke-dasharray="10 10" />
+          <path id="b2-div2" d="M 1045 355 L 1465 352" stroke="#15803d" stroke-width="3" stroke-dasharray="10 10" />
+          <text id="b2-f1" x="1252" y="190" text-anchor="middle" class="b2-mono" fill="#15803d">KV 1</text>
+          <text id="b2-f2" x="1252" y="308" text-anchor="middle" class="b2-mono" fill="#15803d">KV 2</text>
+          <text id="b2-f3" x="1252" y="425" text-anchor="middle" class="b2-mono" fill="#15803d">KV 3</text>
+          <text id="b2-flbl" x="1252" y="540" text-anchor="middle" class="b2-label" fill="#1a1d24">Answer questions without re-reading!</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    function prep(sel) {
+      const el = document.querySelector(sel);
+      if (!el || !el.getTotalLength) return 0;
+      const len = el.getTotalLength();
+      gsap.set(el, { strokeDasharray: len, strokeDashoffset: len });
+      return len;
+    }
+
+    tl.fromTo("#b2-title", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6 }, 0.2);
+    tl.fromTo("#b2-def", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6 }, 0.8);
+
+    ["#b2-c1", "#b2-c2", "#b2-c3"].forEach((s, i) => {
+      const len = prep(s);
+      tl.fromTo(s, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.55 }, 1.4 + i * 0.35);
+      tl.fromTo(s + "-t", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.7 + i * 0.35);
+    });
+
+    ["#b2-a1", "#b2-a2", "#b2-a3"].forEach((s, i) => {
+      const len = prep(s);
+      tl.fromTo(s, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.35 }, 2.9 + i * 0.2);
+    });
+
+    ["#b2-k1", "#b2-k2", "#b2-k3"].forEach((s, i) => {
+      const len = prep(s);
+      tl.fromTo(s, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.55 }, 3.6 + i * 0.35);
+      tl.fromTo(s + "-t", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.9 + i * 0.35);
+    });
+
+    tl.fromTo("#b2-stitch-a", { strokeDashoffset: prep("#b2-stitch-a") }, { strokeDashoffset: 0, duration: 0.6 }, 5.2);
+    tl.fromTo("#b2-stitch-h", { strokeDashoffset: prep("#b2-stitch-h") }, { strokeDashoffset: 0, duration: 0.3 }, 5.7);
+    tl.fromTo("#b2-stitch-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.8);
+
+    tl.fromTo("#b2-big", { strokeDashoffset: prep("#b2-big") }, { strokeDashoffset: 0, duration: 0.9 }, 6.2);
+    tl.fromTo(["#b2-div1", "#b2-div2"], { opacity: 0 }, { opacity: 1, duration: 0.4 }, 7.0);
+    tl.fromTo(["#b2-f1", "#b2-f2", "#b2-f3"], { opacity: 0 }, { opacity: 1, duration: 0.45, stagger: 0.2 }, 7.2);
+    tl.fromTo("#b2-flbl", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, 8.2);
+
+    window.__timelines["beat2"] = tl;
+  </script>
+</template>

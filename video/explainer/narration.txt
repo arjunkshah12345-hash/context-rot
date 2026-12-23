@@ -1,0 +1,15 @@
+When you ask an AI a question about a long document, reading every word from scratch is slow. So modern AI systems cheat a little: they save reusable study notes to go faster.
+
+Those study notes are called a KV cache—a saved set of internal memory notes the model creates while reading text, so it can stitch chunks together later without re-reading from scratch.
+
+Here is the catch. Imagine taking notes about Jane Smith alone in a room, without knowing a look-alike cousin named Jane Smyth will show up later. You would never write down what sets her apart.
+
+I tested three open language models on name-to-city lookups up to thirty thousand tokens. Reading the whole document fresh stayed ninety-four to one hundred percent accurate. But stitching isolated notes dropped accuracy all the way down to twenty-eight to fifty percent.
+
+In controlled single-chunk tests, the fix was surprisingly simple. Showing a chunk a short list of look-alike names, about two hundred fifty tokens,—a contrast prefix—before taking notes restored accuracy up to one hundred percent.
+
+But in realistic end-to-end tests, where every chunk is cached without knowing the question, the repairs mostly failed. Recomputing five to fifteen percent of tokens recovered essentially none of the gap. Even recomputing fifty percent only recovered about half—zero point four two to zero point four four versus zero point one seven isolated and zero point six nine full—and cost more time than reading fresh.
+
+Why does this matter? Real-world retrieval systems rely on cached chunks every day. Fixing this means building competitor-aware caching, so saved notes know who their look-alikes are before they are written.
+
+Encoded Alone, Lost in a Crowd, by Arjun Shah. Explore the code and full paper on GitHub.
