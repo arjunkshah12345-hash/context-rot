@@ -2,26 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;width:1200px;height:675px;background:#fff;color:#000;font-family:"Inter",-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;padding:52px 72px;display:flex;flex-direction:column;justify-content:space-between}
-.kicker{font-size:15px;color:#5d5d5d;font-weight:500}
-h1{font-size:44px;font-weight:500;line-height:1.08;letter-spacing:-.025em;margin:12px 0 0}
-table{width:100%;border-collapse:collapse;margin-top:28px;font-size:18px;font-variant-numeric:tabular-nums}
-th{font-weight:500;color:#5d5d5d;text-align:right;padding:0 12px 14px;font-size:15px;border-bottom:1.5px solid #000}
-td{text-align:right;padding:15px 12px;border-bottom:1px solid #ececec}
+body{margin:0;width:1200px;height:675px;background:#f6f4ef;color:#171512;font-family:"IBM Plex Sans",-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;padding:50px 68px;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;justify-content:space-between;border-bottom:1.5px solid #171512;padding-bottom:12px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:#524d45;text-transform:uppercase;letter-spacing:.04em}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:56px;line-height:1.04;letter-spacing:-.015em;margin:18px 0 0}
+table{width:100%;border-collapse:collapse;margin-top:26px;font-family:"IBM Plex Mono",monospace;font-size:16.5px;font-variant-numeric:tabular-nums;border-top:1.5px solid #171512;border-bottom:1.5px solid #171512}
+th{font-weight:500;color:#524d45;text-align:right;padding:12px;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid #171512}
+td{text-align:right;padding:14px 12px;border-bottom:1px solid #dbd5ca}
+tbody tr:last-child td{border-bottom:0}
 th:first-child,td:first-child{text-align:left;padding-left:0}
 th:last-child,td:last-child{padding-right:0}
-tr.best td{font-weight:600}
-.muted{color:#8f8f8f;font-weight:400;font-size:15px}
-.err{color:#c4352b;background:#fdecea;padding:2px 8px;border-radius:4px;font-weight:500}
-.foot{display:flex;justify-content:space-between;border-top:1px solid #ececec;padding-top:16px;font-size:14px;color:#8f8f8f}
+tr.best td{font-weight:500;color:#171512}
+.muted{color:#847d72;font-weight:400;font-size:14px}
+.err{color:#b53823;background:#f4e3df;padding:2px 8px;font-weight:500}
+.foot{display:flex;justify-content:space-between;border-top:1px solid #dbd5ca;padding-top:14px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:#847d72}
 </style>
 </head>
 <body>
 <div>
-  <div class="kicker">End-to-end query-agnostic chunk encoding (Exp. 8) · Qwen2.5-1.5B, ~8k tokens</div>
+  <div class="top">
+    <span>Table 1 · End-to-end query-agnostic chunk encoding (Exp. 8)</span>
+    <span>Qwen2.5-1.5B · ~8k tokens</span>
+  </div>
   <h1>Every repair leaves a large gap to full prefill.</h1>
   <table>
     <thead>

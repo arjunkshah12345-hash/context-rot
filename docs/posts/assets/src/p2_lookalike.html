@@ -2,35 +2,41 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;width:1200px;height:675px;background:#fff;color:#000;font-family:"Inter",-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;padding:56px 72px;display:flex;flex-direction:column;justify-content:space-between}
-.kicker{font-size:15px;color:#5d5d5d;font-weight:500}
-h1{font-size:48px;font-weight:500;line-height:1.06;letter-spacing:-.025em;margin:14px 0 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:32px}
-.panel{border:1px solid #ececec;border-radius:6px;padding:30px 32px;background:#fff;display:flex;flex-direction:column;gap:18px}
-.panel.good{background:#f7f7f7;border-color:transparent}
-.ptag{display:inline-flex;align-self:flex-start;font-size:13px;font-weight:500;padding:4px 12px;border-radius:999px;background:#fdecea;color:#c4352b}
-.panel.good .ptag{background:#000;color:#fff}
+body{margin:0;width:1200px;height:675px;background:#f6f4ef;color:#171512;font-family:"IBM Plex Sans",-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;padding:50px 68px;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;justify-content:space-between;border-bottom:1.5px solid #171512;padding-bottom:12px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:#524d45;text-transform:uppercase;letter-spacing:.04em}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:58px;line-height:1.02;letter-spacing:-.015em;margin:20px 0 0}
+h1 em{font-style:italic;color:#b53823}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:26px}
+.panel{border:1px solid #dbd5ca;background:#fbfaf7;padding:24px 26px;display:flex;flex-direction:column;gap:16px}
+.panel.good{border-color:#214b70}
+.ptag{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:#b53823;border-bottom:1px solid #dbd5ca;padding-bottom:10px}
+.panel.good .ptag{color:#214b70}
 .chunks{display:flex;flex-direction:column;gap:10px}
-.ch{padding:14px 16px;border-radius:4px;border:1px solid #ececec;background:#fff;font-size:17px;font-weight:500;display:flex;justify-content:space-between;align-items:center}
-.ch.dim{opacity:.42;border-style:dashed}
-.ch .diff{color:#c4352b;background:#fdecea;padding:1px 5px;border-radius:3px}
-.ch small{font-size:13px;font-weight:400;color:#8f8f8f}
-.stat{font-size:44px;font-weight:500;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;margin-top:auto}
-.stat.bad{color:#c4352b}
-.pdesc{font-size:15px;color:#5d5d5d;line-height:1.45;margin:0}
-.foot{display:flex;justify-content:space-between;border-top:1px solid #ececec;padding-top:18px;font-size:15px;color:#8f8f8f}
+.ch{padding:13px 15px;border:1px solid #dbd5ca;background:#f6f4ef;font-size:16.5px;font-weight:500;display:flex;justify-content:space-between;align-items:center}
+.ch.dim{opacity:.48;border-style:dashed}
+.ch .diff{color:#b53823;background:#f4e3df;padding:1px 5px}
+.ch .hi{background:rgba(232,200,74,.45);padding:1px 4px}
+.ch small{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:400;color:#847d72}
+.stat{font-family:"IBM Plex Mono",monospace;font-size:44px;font-weight:500;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;margin-top:auto}
+.stat.bad{color:#b53823}
+.stat.good{color:#214b70}
+.pdesc{font-size:14.5px;color:#524d45;line-height:1.45;margin:0}
+.foot{display:flex;justify-content:space-between;border-top:1px solid #dbd5ca;padding-top:14px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:#847d72}
 </style>
 </head>
 <body>
 <div>
-  <div class="kicker">Why isolated KV caches fail · Controlled transplant ablation</div>
-  <h1>Notes written alone never record<br>what sets look-alikes apart.</h1>
+  <div class="top">
+    <span>§2 · Why isolated KV caches fail · Controlled transplant ablation</span>
+    <span>INDEX CARD MODEL</span>
+  </div>
+  <h1>Notes written alone never record<br>what sets <em>look-alikes</em> apart.</h1>
   <div class="grid">
     <div class="panel">
-      <span class="ptag">Cached alone (S = 0)</span>
+      <div class="ptag">A. Cached alone (S = 0)</div>
       <div class="chunks">
         <div class="ch"><span>Jane Sm<span class="diff">i</span>th lives in Boston.</span><small>encoded alone</small></div>
         <div class="ch dim"><span>Jane Sm<span class="diff">y</span>th lives in Austin.</span><small>unseen</small></div>
@@ -39,12 +45,12 @@ h1{font-size:48px;font-weight:500;line-height:1.06;letter-spacing:-.025em;margin
       <p class="pdesc">Never saw “Jane Smyth” at write time. Unrelated records recover only 4–35% raw.</p>
     </div>
     <div class="panel good">
-      <span class="ptag">~250 tokens of look-alikes first</span>
+      <div class="ptag">B. ~250 tokens of look-alikes first</div>
       <div class="chunks">
-        <div class="ch"><span>Jane Sm<span class="diff">y</span>th · John Smith · …</span><small>prefix seen</small></div>
-        <div class="ch"><span>Jane Sm<span class="diff">i</span>th lives in Boston.</span><small>encoded in context</small></div>
+        <div class="ch"><span><span class="hi">Jane Smyth</span> · John Smith · …</span><small>prefix seen</small></div>
+        <div class="ch"><span><span class="hi">Jane Smith</span> lives in Boston.</span><small>encoded in context</small></div>
       </div>
-      <div class="stat">Up to 100%</div>
+      <div class="stat good">Up to 100%</div>
       <p class="pdesc">Showing ~250 tokens of colliding names first repairs controlled transplants (0.83–1.00).</p>
     </div>
   </div>

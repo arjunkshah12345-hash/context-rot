@@ -2,30 +2,35 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;width:1200px;height:675px;background:#fff;color:#000;font-family:"Inter",-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;padding:56px 72px;display:flex;flex-direction:column;justify-content:space-between}
-.kicker{font-size:15px;color:#5d5d5d;font-weight:500}
-h1{font-size:48px;font-weight:500;line-height:1.06;letter-spacing:-.025em;margin:14px 0 0;max-width:960px}
-.bars{margin-top:40px;display:flex;flex-direction:column;gap:22px}
-.row{display:grid;grid-template-columns:280px 1fr 90px;gap:24px;align-items:center}
-.name{font-size:18px;font-weight:500}
-.name span{display:block;font-size:14px;color:#8f8f8f;font-weight:400;margin-top:2px}
-.track{height:38px;background:#f7f7f7;border-radius:4px;position:relative;overflow:hidden}
-.fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#000}
-.fill.iso{background:#8f8f8f}
-.fill.zero{width:6px;background:#c4352b}
-.val{font-size:24px;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
-.val.bad{color:#c4352b;background:#fdecea;padding:4px 10px;border-radius:4px;text-align:center}
-.note{margin-top:28px;font-size:17px;color:#5d5d5d;line-height:1.5;max-width:920px}
-.foot{display:flex;justify-content:space-between;border-top:1px solid #ececec;padding-top:18px;font-size:15px;color:#8f8f8f}
+body{margin:0;width:1200px;height:675px;background:#f6f4ef;color:#171512;font-family:"IBM Plex Sans",-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;padding:52px 68px;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;justify-content:space-between;border-bottom:1.5px solid #171512;padding-bottom:12px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:#524d45;text-transform:uppercase;letter-spacing:.04em}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:58px;line-height:1.02;letter-spacing:-.015em;margin:20px 0 0;max-width:980px}
+h1 em{font-style:italic;color:#b53823}
+.bars{margin-top:34px;display:flex;flex-direction:column;gap:0;border-top:1.5px solid #171512;border-bottom:1.5px solid #171512}
+.row{display:grid;grid-template-columns:280px 1fr 96px;gap:24px;align-items:center;padding:15px 0;border-bottom:1px solid #dbd5ca}
+.row:last-child{border-bottom:0}
+.name{font-family:"IBM Plex Mono",monospace;font-size:16px;font-weight:500}
+.name span{display:block;font-family:"IBM Plex Sans",sans-serif;font-size:13.5px;color:#847d72;font-weight:400;margin-top:2px}
+.track{height:30px;background:#ebe7de;position:relative;overflow:hidden}
+.fill{position:absolute;left:0;top:0;bottom:0;background:#171512}
+.fill.iso{background:#847d72}
+.fill.zero{width:6px;background:#b53823}
+.val{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.val.bad{color:#b53823;background:#f4e3df;padding:4px 10px;text-align:center}
+.note{margin-top:22px;font-size:16px;color:#524d45;line-height:1.5;max-width:920px}
+.foot{display:flex;justify-content:space-between;border-top:1px solid #dbd5ca;padding-top:14px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:#847d72}
 </style>
 </head>
 <body>
 <div>
-  <div class="kicker">Key / value swap control (Exp. 9) · Qwen2.5-1.5B, near n = 48</div>
-  <h1>Mixing keys and values from two<br>encodings collapses to 0.00 both ways.</h1>
+  <div class="top">
+    <span>§4 · Key / value swap control (Exp. 9) · Qwen2.5-1.5B, near n = 48</span>
+    <span>SYMMETRIC CONTROL</span>
+  </div>
+  <h1>Mixing keys and values from two<br>encodings collapses to <em>0.00</em> both ways.</h1>
   <div class="bars">
     <div class="row">
       <div class="name">FULL<span>ordinary full-context prefill</span></div>

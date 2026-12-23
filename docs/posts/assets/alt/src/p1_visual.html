@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px;
+    height: 675px;
+    overflow: hidden;
+    background: #FAF9F6;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+    color: #161922;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    width: 1200px;
+    height: 675px;
+    padding: 38px 52px 30px 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  /* Subtle architectural dot grid */
+  .canvas::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(#D8D5CC 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .header, .diagram, .footer { position: relative; z-index: 1; }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .kicker {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #0072B2;
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: #12151C;
+  }
+  .subtitle {
+    margin-top: 8px;
+    font-size: 21px;
+    color: #4A5160;
+    font-weight: 400;
+  }
+  .badge {
+    background: #FFFFFF;
+    border: 1.5px solid #E2DFD7;
+    border-radius: 10px;
+    padding: 10px 16px;
+    text-align: right;
+    box-shadow: 0 2px 6px rgba(18, 21, 28, 0.04);
+  }
+  .badge-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #6B7280;
+    font-weight: 600;
+  }
+  .badge-val {
+    font-size: 20px;
+    font-weight: 700;
+    color: #12151C;
+    margin-top: 2px;
+  }
+
+  .diagram {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin: 14px 0 6px 0;
+  }
+
+  .row-card {
+    background: #FFFFFF;
+    border: 1.5px solid #E4E1D9;
+    border-radius: 16px;
+    padding: 20px 26px;
+    display: grid;
+    grid-template-columns: 225px 1fr 205px;
+    align-items: center;
+    gap: 22px;
+    box-shadow: 0 4px 14px rgba(18, 21, 28, 0.045);
+  }
+  .row-card.good {
+    border-left: 6px solid #0072B2;
+  }
+  .row-card.bad {
+    border-left: 6px solid #D55E00;
+  }
+
+  .row-meta h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #12151C;
+    margin-bottom: 5px;
+  }
+  .row-meta p {
+    font-size: 17px;
+    line-height: 1.35;
+    color: #525866;
+  }
+
+  .chunks-wrap {
+    position: relative;
+    height: 126px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+  }
+
+  .chunk {
+    width: 122px;
+    height: 92px;
+    border-radius: 10px;
+    padding: 10px 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+  }
+  .good .chunk {
+    background: #F0F7FC;
+    border: 2px solid #0072B2;
+  }
+  .bad .chunk {
+    background: #FDF5F0;
+    border: 2px dashed #D55E00;
+  }
+  .chunk-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .good .chunk-title { color: #005A8D; }
+  .bad .chunk-title { color: #B34D00; }
+
+  .chunk-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .line {
+    height: 5px;
+    border-radius: 3px;
+  }
+  .good .line { background: #89C2E3; }
+  .bad .line { background: #E9B08A; }
+  .line.w80 { width: 82%; }
+  .line.w60 { width: 62%; }
+  .line.w95 { width: 95%; }
+
+  .chunk-tag {
+    font-size: 13px;
+    font-weight: 600;
+    color: #4A5160;
+  }
+
+  .connectors {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .metric {
+    text-align: right;
+    padding-left: 16px;
+    border-left: 1.5px solid #ECEAE3;
+  }
+  .metric-num {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  .good .metric-num { color: #0072B2; }
+  .bad .metric-num { color: #D55E00; }
+  .metric-sub {
+    margin-top: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #525866;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1.5px solid #E2DFD7;
+    font-size: 17px;
+    color: #4A5160;
+  }
+  .footer-left {
+    font-weight: 600;
+    color: #161922;
+  }
+  .footer-url {
+    font-family: "SF Mono", "Menlo", "Consolas", monospace;
+    font-size: 16px;
+    font-weight: 600;
+    color: #0072B2;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="header">
+    <div>
+      <div class="kicker">KV-Cache Reuse · Context Rot</div>
+      <h1>Encoded Alone, Lost in a Crowd</h1>
+      <div class="subtitle">The model reads 30k tokens fine. The damage happens when chunks are cached alone.</div>
+    </div>
+    <div class="badge">
+      <div class="badge-label">Benchmark</div>
+      <div class="badge-val">30k-Token Lookup</div>
+    </div>
+  </div>
+
+  <div class="diagram">
+    <!-- TOP ROW: ENCODED TOGETHER -->
+    <div class="row-card good">
+      <div class="row-meta">
+        <h2>Encoded Together</h2>
+        <p>Full prefill. Every chunk attends to its neighbors.</p>
+      </div>
+
+      <div class="chunks-wrap">
+        <svg class="connectors" viewBox="0 0 600 126" preserveAspectRatio="none">
+          <!-- Neighbor attention arcs -->
+          <path d="M 70 18 Q 160 -2, 240 18" fill="none" stroke="#0072B2" stroke-width="2.5" stroke-opacity="0.65"/>
+          <path d="M 240 18 Q 330 -2, 410 18" fill="none" stroke="#0072B2" stroke-width="2.5" stroke-opacity="0.65"/>
+          <path d="M 410 18 Q 490 -2, 530 18" fill="none" stroke="#0072B2" stroke-width="2.5" stroke-opacity="0.65"/>
+          <path d="M 70 110 Q 240 128, 410 110" fill="none" stroke="#0072B2" stroke-width="2" stroke-opacity="0.45"/>
+          <!-- Direct links -->
+          <line x1="128" y1="63" x2="162" y2="63" stroke="#0072B2" stroke-width="3.5"/>
+          <polygon points="164,63 156,58 156,68" fill="#0072B2"/>
+          <line x1="286" y1="63" x2="320" y2="63" stroke="#0072B2" stroke-width="3.5"/>
+          <polygon points="322,63 314,58 314,68" fill="#0072B2"/>
+          <line x1="444" y1="63" x2="478" y2="63" stroke="#0072B2" stroke-width="3.5"/>
+          <polygon points="480,63 472,58 472,68" fill="#0072B2"/>
+        </svg>
+
+        <div class="chunk">
+          <div class="chunk-title">Chunk 1</div>
+          <div class="chunk-lines">
+            <div class="line w95"></div>
+            <div class="line w80"></div>
+            <div class="line w60"></div>
+          </div>
+          <div class="chunk-tag">sees context</div>
+        </div>
+        <div class="chunk">
+          <div class="chunk-title">Chunk 2</div>
+          <div class="chunk-lines">
+            <div class="line w80"></div>
+            <div class="line w95"></div>
+            <div class="line w60"></div>
+          </div>
+          <div class="chunk-tag">sees Chunk 1</div>
+        </div>
+        <div class="chunk">
+          <div class="chunk-title">Chunk 3</div>
+          <div class="chunk-lines">
+            <div class="line w95"></div>
+            <div class="line w60"></div>
+            <div class="line w80"></div>
+          </div>
+          <div class="chunk-tag">sees 1–2</div>
+        </div>
+        <div class="chunk">
+          <div class="chunk-title">Chunk 4</div>
+          <div class="chunk-lines">
+            <div class="line w80"></div>
+            <div class="line w95"></div>
+            <div class="line w80"></div>
+          </div>
+          <div class="chunk-tag">sees 1–3</div>
+        </div>
+      </div>
+
+      <div class="metric">
+        <div class="metric-num">94–100%</div>
+        <div class="metric-sub">lookup accuracy</div>
+      </div>
+    </div>
+
+    <!-- BOTTOM ROW: ENCODED ALONE -->
+    <div class="row-card bad">
+      <div class="row-meta">
+        <h2>Encoded Alone</h2>
+        <p>Cached separately, then stitched together at query time.</p>
+      </div>
+
+      <div class="chunks-wrap">
+        <svg class="connectors" viewBox="0 0 600 126" preserveAspectRatio="none">
+          <!-- Broken walls between chunks -->
+          <line x1="145" y1="22" x2="145" y2="104" stroke="#D55E00" stroke-width="2" stroke-dasharray="5,5" stroke-opacity="0.55"/>
+          <line x1="303" y1="22" x2="303" y2="104" stroke="#D55E00" stroke-width="2" stroke-dasharray="5,5" stroke-opacity="0.55"/>
+          <line x1="461" y1="22" x2="461" y2="104" stroke="#D55E00" stroke-width="2" stroke-dasharray="5,5" stroke-opacity="0.55"/>
+          <!-- Small X marks -->
+          <g stroke="#D55E00" stroke-width="2.5" stroke-linecap="round">
+            <line x1="139" y1="57" x2="151" y2="69"/><line x1="151" y1="57" x2="139" y2="69"/>
+            <line x1="297" y1="57" x2="309" y2="69"/><line x1="309" y1="57" x2="297" y2="69"/>
+            <line x1="455" y1="57" x2="467" y2="69"/><line x1="467" y1="57" x2="455" y2="69"/>
+          </g>
+        </svg>
+
+        <div class="chunk">
+          <div class="chunk-title">Chunk 1</div>
+          <div class="chunk-lines">
+            <div class="line w95"></div>
+            <div class="line w80"></div>
+            <div class="line w60"></div>
+          </div>
+          <div class="chunk-tag">isolated KV</div>
+        </div>
+        <div class="chunk">
+          <div class="chunk-title">Chunk 2</div>
+          <div class="chunk-lines">
+            <div class="line w80"></div>
+            <div class="line w95"></div>
+            <div class="line w60"></div>
+          </div>
+          <div class="chunk-tag">isolated KV</div>
+        </div>
+        <div class="chunk">
+          <div class="chunk-title">Chunk 3</div>
+          <div class="chunk-lines">
+            <div class="line w95"></div>
+            <div class="line w60"></div>
+            <div class="line w80"></div>
+          </div>
+          <div class="chunk-tag">isolated KV</div>
+        </div>
+        <div class="chunk">
+          <div class="chunk-title">Chunk 4</div>
+          <div class="chunk-lines">
+            <div class="line w80"></div>
+            <div class="line w95"></div>
+            <div class="line w80"></div>
+          </div>
+          <div class="chunk-tag">isolated KV</div>
+        </div>
+      </div>
+
+      <div class="metric">
+        <div class="metric-num">28–50%</div>
+        <div class="metric-sub">lookup accuracy</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">Arjun Shah · Qwen2.5 &amp; Granite 3.3</div>
+    <div class="footer-url">arjunkshah12345-hash.github.io/context-rot</div>
+  </div>
+</div>
+</body>
+</html>
