@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Selective Recomputation Budget Sweep</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 1200px;
+      height: 675px;
+      overflow: hidden;
+      background: #fafaf8;
+      color: #121417;
+      font-family: "Inter", -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      width: 1200px;
+      height: 675px;
+      padding: 52px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 46px;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-weight: 500;
+      margin: 0 0 10px;
+    }
+    .sub {
+      font-size: 18px;
+      color: #525866;
+      margin: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 19px;
+      font-variant-numeric: tabular-nums;
+      background: #ffffff;
+    }
+    th, td {
+      padding: 14px 18px;
+      text-align: right;
+      border-bottom: 1px solid #d9d7d0;
+    }
+    th { background: #ebe9e3; font-weight: 600; }
+    th:first-child, td:first-child { text-align: left; }
+    tr:last-child td { border-bottom: 0; }
+    .hi td { font-weight: 600; color: #1a4b7c; }
+    .muted { color: #525866; }
+    .callouts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .callout {
+      background: #f1f0ec;
+      padding: 18px 22px;
+    }
+    .callout strong {
+      display: block;
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 30px;
+      font-weight: 500;
+      color: #1a4b7c;
+      margin-bottom: 4px;
+    }
+    .callout span {
+      font-size: 15px;
+      color: #525866;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div>
+      <h1>Selective Recomputation Sweep (5–50% Budget)</h1>
+      <p class="sub">Near-context accuracy (n = 48, Qwen2.5-1.5B-Instruct). Baselines: ISO = 0.17, FULL = TRUE = 0.69.</p>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Selector</th>
+          <th>5%</th>
+          <th>15%</th>
+          <th>30%</th>
+          <th>50%</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>SR_RAND (random tokens)</td><td>0.19</td><td>0.19</td><td>0.17</td><td>0.23</td></tr>
+        <tr><td>SR_NAME (person-name tokens)</td><td>0.17</td><td>0.12</td><td class="muted">—</td><td class="muted">—</td></tr>
+        <tr><td>SR_BOUND (chunk boundaries)</td><td>0.21</td><td>0.29</td><td>0.33</td><td><strong>0.44</strong></td></tr>
+        <tr class="hi"><td>SR_CB (oracle CacheBlend)</td><td>0.19</td><td>0.25</td><td>0.29</td><td>0.42</td></tr>
+      </tbody>
+    </table>
+    <div class="callouts">
+      <div class="callout">
+        <strong>0.19–0.25</strong>
+        <span>Oracle SR_CB at 5–15%: essentially none of the gap over ISO (0.17)</span>
+      </div>
+      <div class="callout">
+        <strong>0.42–0.44</strong>
+        <span>At 50% budget: only ~half the gap to FULL (0.69), still p &lt; 0.005 below FULL</span>
+      </div>
+      <div class="callout">
+        <strong>2.0–2.2× FULL</strong>
+        <span>CPU wall time at 50% budget (66.8–73.4 s vs. 33.1 s FULL)</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

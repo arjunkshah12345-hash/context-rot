@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Core Gap: Full vs Isolated</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 1200px;
+      height: 675px;
+      overflow: hidden;
+      background: #fafaf8;
+      color: #121417;
+      font-family: "Inter", -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      width: 1200px;
+      height: 675px;
+      padding: 56px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 52px;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-weight: 500;
+      margin: 0 0 12px;
+    }
+    .sub {
+      font-size: 20px;
+      color: #525866;
+      margin: 0;
+      max-width: 68ch;
+    }
+    .rows {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin: 24px 0;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      align-items: center;
+      gap: 28px;
+    }
+    .model {
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .model span {
+      display: block;
+      font-size: 15px;
+      font-weight: 400;
+      color: #525866;
+      margin-top: 2px;
+    }
+    .bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bar-line {
+      display: grid;
+      grid-template-columns: 110px 1fr 68px;
+      align-items: center;
+      gap: 14px;
+      font-size: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-label { color: #525866; font-weight: 500; }
+    .track {
+      height: 24px;
+      background: #eceae4;
+      width: 100%;
+    }
+    .fill-full { height: 100%; background: #1a4b7c; }
+    .fill-iso { height: 100%; background: #8b95a5; }
+    .val { font-weight: 600; text-align: right; }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      color: #525866;
+      padding-top: 16px;
+      background: #f1f0ec;
+      padding: 16px 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div>
+      <h1>Full-Context vs. Isolated KV Accuracy</h1>
+      <p class="sub">Near-name filler (n = 32 per model). Reading long-written KV from short positions stays 91–100%; writing in isolation drops to 28–50%.</p>
+    </div>
+    <div class="rows">
+      <div class="row">
+        <div class="model">Qwen2.5-1.5B<span>30k context</span></div>
+        <div class="bars">
+          <div class="bar-line"><span class="bar-label">Full prefill</span><div class="track"><div class="fill-full" style="width:94%"></div></div><span class="val">94%</span></div>
+          <div class="bar-line"><span class="bar-label">Isolated (W)</span><div class="track"><div class="fill-iso" style="width:50%"></div></div><span class="val">50%</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="model">Qwen2.5-3B<span>30k context</span></div>
+        <div class="bars">
+          <div class="bar-line"><span class="bar-label">Full prefill</span><div class="track"><div class="fill-full" style="width:97%"></div></div><span class="val">97%</span></div>
+          <div class="bar-line"><span class="bar-label">Isolated (W)</span><div class="track"><div class="fill-iso" style="width:34%"></div></div><span class="val">34%</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="model">Granite-3.3-2B<span>16k context</span></div>
+        <div class="bars">
+          <div class="bar-line"><span class="bar-label">Full prefill</span><div class="track"><div class="fill-full" style="width:100%"></div></div><span class="val">100%</span></div>
+          <div class="bar-line"><span class="bar-label">Isolated (W)</span><div class="track"><div class="fill-iso" style="width:28%"></div></div><span class="val">28%</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">
+      <span>Encoded Alone, Lost in a Crowd · Table 1 (Write/Read Decomposition)</span>
+      <span>Arjun Shah · 2026</span>
+    </div>
+  </div>
+</body>
+</html>

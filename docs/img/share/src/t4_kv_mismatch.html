@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>K/V Mismatch Collapse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 1200px;
+      height: 675px;
+      overflow: hidden;
+      background: #fafaf8;
+      color: #121417;
+      font-family: "Inter", -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas {
+      width: 1200px;
+      height: 675px;
+      padding: 56px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    h1 {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 50px;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-weight: 500;
+      margin: 0 0 12px;
+    }
+    .sub {
+      font-size: 20px;
+      color: #525866;
+      margin: 0;
+      max-width: 68ch;
+    }
+    .bars {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 310px 1fr 120px;
+      align-items: center;
+      gap: 24px;
+    }
+    .lbl { font-size: 20px; font-weight: 600; }
+    .lbl span { display: block; font-size: 15px; font-weight: 400; color: #525866; margin-top: 2px; }
+    .track { height: 34px; background: #eceae4; width: 100%; }
+    .fill-full { height: 100%; background: #1a4b7c; }
+    .fill-iso { height: 100%; background: #7b8696; }
+    .fill-zero { height: 100%; background: #b43c3c; width: 4px; }
+    .val { font-size: 24px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+    .val-zero { color: #b43c3c; }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      color: #525866;
+      background: #f1f0ec;
+      padding: 16px 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div>
+      <h1>Mixing Keys and Values Is Catastrophic</h1>
+      <p class="sub">End-to-end near contexts (n = 48). Swapping isolated and full-context K or V collapses accuracy in both directions—worse than consistent ISO.</p>
+    </div>
+    <div class="bars">
+      <div class="bar-row">
+        <div class="lbl">FULL / TRUE<span>Consistent full-context K + V</span></div>
+        <div class="track"><div class="fill-full" style="width:69%"></div></div>
+        <div class="val">0.69 <span style="font-size:15px;color:#525866;font-weight:400">(33/48)</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="lbl">ISO<span>Consistent isolated K + V</span></div>
+        <div class="track"><div class="fill-iso" style="width:17%"></div></div>
+        <div class="val">0.17 <span style="font-size:15px;color:#525866;font-weight:400">(8/48)</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="lbl">KONLY<span>Isolated K + Full-context V</span></div>
+        <div class="track"><div class="fill-zero"></div></div>
+        <div class="val val-zero">0.00 <span style="font-size:15px;color:#525866;font-weight:400">(0/48)</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="lbl">VONLY<span>Full-context K + Isolated V</span></div>
+        <div class="track"><div class="fill-zero"></div></div>
+        <div class="val val-zero">0.00 <span style="font-size:15px;color:#525866;font-weight:400">(0/48)</span></div>
+      </div>
+    </div>
+    <div class="foot">
+      <span>Clean contexts (n = 32): FULL 0.97 · ISO 0.50 · KONLY 0.09 · VONLY 0.06 (each vs. ISO p &lt; 10⁻³)</span>
+      <span>Arjun Shah · 2026</span>
+    </div>
+  </div>
+</body>
+</html>
