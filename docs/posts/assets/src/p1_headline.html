@@ -2,39 +2,40 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;width:1200px;height:675px;background:#fff;color:#000;font-family:"Inter",-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;padding:60px 72px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
-.top{display:flex;align-items:center;justify-content:space-between}
-.kicker{font-size:15px;color:#5d5d5d;font-weight:500}
-.pill{font-size:14px;color:#5d5d5d;background:rgba(0,0,0,.04);padding:7px 16px;border-radius:999px;font-weight:500}
-h1{font-size:54px;font-weight:500;line-height:1.04;letter-spacing:-.025em;margin:18px 0 0;max-width:900px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px}
-.box{border-radius:6px;padding:38px 40px;background:#f7f7f7;display:flex;flex-direction:column;justify-content:space-between;min-height:248px}
-.box.err{background:#fdecea}
-.box .lbl{font-size:15px;color:#5d5d5d;font-weight:500}
-.box.err .lbl{color:#c4352b}
-.box .big{font-size:88px;font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;margin:14px 0}
-.box.err .big{color:#c4352b}
-.box .desc{font-size:17px;color:#5d5d5d;line-height:1.45;margin:0}
-.foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ececec;padding-top:20px;font-size:15px;color:#8f8f8f}
+body{margin:0;width:1200px;height:675px;background:#f6f4ef;color:#171512;font-family:"IBM Plex Sans",-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;padding:54px 68px;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1.5px solid #171512;padding-bottom:14px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:13px;color:#524d45;letter-spacing:.04em;text-transform:uppercase}
+.models{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#847d72}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:66px;line-height:1.0;letter-spacing:-.015em;margin:26px 0 0;max-width:980px}
+h1 em{font-style:italic;color:#b53823}
+.ledger{display:grid;grid-template-columns:1fr 1fr;margin-top:34px;border-top:1.5px solid #171512;border-bottom:1.5px solid #171512}
+.cell{padding:30px 34px 28px 0;border-right:1px solid #dbd5ca;display:flex;flex-direction:column;justify-content:space-between;min-height:230px}
+.cell:last-child{border-right:0;padding-right:0;padding-left:34px}
+.lbl{font-family:"IBM Plex Mono",monospace;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#524d45}
+.cell.err .lbl{color:#b53823}
+.big{font-family:"IBM Plex Mono",monospace;font-size:86px;font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;margin:14px 0}
+.cell.err .big{color:#b53823}
+.desc{font-size:16.5px;color:#524d45;line-height:1.45;margin:0}
+.foot{display:flex;justify-content:space-between;align-items:center;font-family:"IBM Plex Mono",monospace;font-size:13px;color:#847d72}
 </style>
 </head>
 <body>
 <div>
   <div class="top">
-    <span class="kicker">Encoded Alone, Lost in a Crowd · 30k-token name→city lookup</span>
-    <span class="pill">Qwen2.5-1.5B · 3B · Granite-3.3-2B</span>
+    <span class="kicker">§1 · Encoded Alone, Lost in a Crowd · 30k-token name→city lookup</span>
+    <span class="models">Qwen2.5-1.5B · 3B · Granite-3.3-2B</span>
   </div>
-  <h1>The model reads long contexts fine.<br>Caching chunks alone breaks it.</h1>
-  <div class="cards">
-    <div class="box">
+  <h1>The model reads long contexts fine.<br>Caching chunks alone <em>breaks it</em>.</h1>
+  <div class="ledger">
+    <div class="cell">
       <div class="lbl">Full document read fresh</div>
       <div class="big">94–100%</div>
       <p class="desc">Reading long-written KV from short positions is also nearly free (91–100%).</p>
     </div>
-    <div class="box err">
+    <div class="cell err">
       <div class="lbl">Reused chunks encoded alone</div>
       <div class="big">28–50%</div>
       <p class="desc">Write-time damage when the surrounding document contains look-alike names.</p>

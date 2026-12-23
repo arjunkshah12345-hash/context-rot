@@ -2,94 +2,87 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;width:1200px;height:675px;background:#fff;color:#000;font-family:"Inter",-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;padding:52px 72px;display:flex;flex-direction:column;justify-content:space-between}
-.top{display:flex;justify-content:space-between;align-items:baseline}
-.kicker{font-size:15px;color:#5d5d5d;font-weight:500}
-.cost-pill{font-size:14px;font-weight:500;color:#c4352b;background:#fdecea;padding:6px 14px;border-radius:999px}
-h1{font-size:44px;font-weight:500;line-height:1.08;letter-spacing:-.025em;margin:12px 0 0}
-.main{display:grid;grid-template-columns:1.35fr .65fr;gap:36px;margin-top:26px;align-items:center}
-.chart-wrap{border:1px solid #ececec;border-radius:6px;padding:24px 26px;background:#fff}
-.legend{display:flex;gap:20px;font-size:13px;color:#5d5d5d;margin-bottom:14px;flex-wrap:wrap}
+body{margin:0;width:1200px;height:675px;background:#f6f4ef;color:#171512;font-family:"IBM Plex Sans",-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;padding:48px 68px;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid #171512;padding-bottom:12px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:13px;color:#524d45;text-transform:uppercase;letter-spacing:.04em}
+.cost{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:500;color:#b53823}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:52px;line-height:1.03;letter-spacing:-.015em;margin:18px 0 0}
+.main{display:grid;grid-template-columns:1.35fr .65fr;gap:32px;margin-top:24px;align-items:center}
+.chart-wrap{border:1px solid #dbd5ca;padding:22px 24px;background:#fbfaf7}
+.legend{display:flex;gap:18px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:#524d45;margin-bottom:12px;flex-wrap:wrap}
 .leg{display:flex;align-items:center;gap:7px}
-.sw{width:12px;height:3px;border-radius:2px}
-.side{display:flex;flex-direction:column;gap:16px}
-.scard{background:#f7f7f7;border-radius:6px;padding:22px 24px}
-.scard.err{background:#fdecea}
-.scard b{display:block;font-size:38px;font-weight:500;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
-.scard.err b{color:#c4352b}
-.scard span{display:block;font-size:14px;color:#5d5d5d;margin-top:8px;line-height:1.4}
-.foot{display:flex;justify-content:space-between;border-top:1px solid #ececec;padding-top:16px;font-size:14px;color:#8f8f8f}
+.sw{width:14px;height:3px}
+.side{display:flex;flex-direction:column;gap:0;border-top:1.5px solid #171512;border-bottom:1.5px solid #171512}
+.scard{padding:18px 0;border-bottom:1px solid #dbd5ca}
+.scard:last-child{border-bottom:0}
+.scard b{display:block;font-family:"IBM Plex Mono",monospace;font-size:36px;font-weight:500;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.scard.err b{color:#b53823}
+.scard span{display:block;font-size:14px;color:#524d45;margin-top:7px;line-height:1.4}
+.foot{display:flex;justify-content:space-between;border-top:1px solid #dbd5ca;padding-top:14px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#847d72}
 </style>
 </head>
 <body>
 <div>
   <div class="top">
-    <span class="kicker">Selective recomputation sweep (Exp. 9–10) · Qwen2.5-1.5B, near n = 48</span>
-    <span class="cost-pill">At 50%: 2.0–2.2× FULL prefill wall time</span>
+    <span class="kicker">§3 · Selective recomputation sweep (Exp. 9–10) · Qwen2.5-1.5B, near n = 48</span>
+    <span class="cost">At 50%: 2.0–2.2× FULL prefill wall time</span>
   </div>
   <h1>Recomputing 5–15% recovers almost nothing.<br>Even 50% closes only half the gap.</h1>
   <div class="main">
     <div class="chart-wrap">
       <div class="legend">
-        <span class="leg"><span class="sw" style="background:#000"></span>SR_BOUND</span>
-        <span class="leg"><span class="sw" style="background:#3d5bd9"></span>SR_CB (oracle)</span>
-        <span class="leg"><span class="sw" style="background:#8f8f8f"></span>SR_RAND</span>
-        <span class="leg"><span class="sw" style="background:#000;opacity:.35;border-top:2px dashed #000;height:0"></span>FULL (0.69) / ISO (0.17)</span>
+        <span class="leg"><span class="sw" style="background:#171512"></span>SR_BOUND</span>
+        <span class="leg"><span class="sw" style="background:#214b70"></span>SR_CB (oracle)</span>
+        <span class="leg"><span class="sw" style="background:#847d72"></span>SR_RAND</span>
+        <span class="leg"><span class="sw" style="border-top:2px dashed #171512;height:0"></span>FULL (0.69) / ISO (0.17)</span>
       </div>
-      <svg viewBox="0 0 640 270" width="100%" height="265" style="display:block">
-        <!-- gridlines: y from 230 (0.0) to 20 (0.8) => scale 262.5 per unit -->
-        <g stroke="#ececec" stroke-width="1">
+      <svg viewBox="0 0 640 270" width="100%" height="260" style="display:block">
+        <g stroke="#e6e1d7" stroke-width="1">
           <line x1="48" y1="230" x2="610" y2="230"/>
           <line x1="48" y1="177.5" x2="610" y2="177.5"/>
           <line x1="48" y1="125" x2="610" y2="125"/>
           <line x1="48" y1="72.5" x2="610" y2="72.5"/>
           <line x1="48" y1="20" x2="610" y2="20"/>
         </g>
-        <g fill="#8f8f8f" font-size="12" font-family="Inter,sans-serif" text-anchor="end">
+        <g fill="#847d72" font-size="12" font-family="IBM Plex Mono,monospace" text-anchor="end">
           <text x="40" y="234">0.0</text>
           <text x="40" y="181">0.2</text>
           <text x="40" y="129">0.4</text>
           <text x="40" y="76">0.6</text>
           <text x="40" y="24">0.8</text>
         </g>
-        <!-- FULL 0.69 -> y = 230 - 0.69*262.5 = 48.9 -->
-        <line x1="48" y1="48.9" x2="610" y2="48.9" stroke="#000" stroke-width="1.4" stroke-dasharray="5,5" opacity=".45"/>
-        <text x="610" y="42" fill="#000" font-size="12" font-weight="600" text-anchor="end">FULL 0.69</text>
-        <!-- ISO 0.17 -> y = 230 - 0.17*262.5 = 185.4 -->
-        <line x1="48" y1="185.4" x2="610" y2="185.4" stroke="#c4352b" stroke-width="1.4" stroke-dasharray="5,5" opacity=".6"/>
-        <text x="610" y="179" fill="#c4352b" font-size="12" font-weight="500" text-anchor="end">ISO 0.17</text>
+        <line x1="48" y1="48.9" x2="610" y2="48.9" stroke="#171512" stroke-width="1.4" stroke-dasharray="5,5" opacity=".5"/>
+        <text x="610" y="42" fill="#171512" font-size="12" font-family="IBM Plex Mono,monospace" font-weight="500" text-anchor="end">FULL 0.69</text>
+        <line x1="48" y1="185.4" x2="610" y2="185.4" stroke="#b53823" stroke-width="1.4" stroke-dasharray="5,5" opacity=".65"/>
+        <text x="610" y="179" fill="#b53823" font-size="12" font-family="IBM Plex Mono,monospace" font-weight="500" text-anchor="end">ISO 0.17</text>
 
-        <!-- x positions: 5%->110, 15%->260, 30%->410, 50%->560 -->
-        <g fill="#5d5d5d" font-size="13" font-family="Inter,sans-serif" text-anchor="middle">
+        <g fill="#524d45" font-size="13" font-family="IBM Plex Mono,monospace" text-anchor="middle">
           <text x="110" y="255">5%</text>
           <text x="260" y="255">15%</text>
           <text x="410" y="255">30%</text>
           <text x="560" y="255">50%</text>
         </g>
 
-        <!-- SR_RAND: 0.19 (180.1), 0.19 (180.1), 0.17 (185.4), 0.23 (169.6) -->
-        <polyline fill="none" stroke="#8f8f8f" stroke-width="2.5" points="110,180.1 260,180.1 410,185.4 560,169.6"/>
-        <g fill="#8f8f8f">
+        <polyline fill="none" stroke="#847d72" stroke-width="2.4" points="110,180.1 260,180.1 410,185.4 560,169.6"/>
+        <g fill="#847d72">
           <circle cx="110" cy="180.1" r="4.5"/><circle cx="260" cy="180.1" r="4.5"/><circle cx="410" cy="185.4" r="4.5"/><circle cx="560" cy="169.6" r="4.5"/>
         </g>
-        <text x="560" y="160" fill="#8f8f8f" font-size="12" font-weight="500" text-anchor="middle">0.23</text>
+        <text x="560" y="160" fill="#847d72" font-size="12" font-family="IBM Plex Mono,monospace" font-weight="500" text-anchor="middle">0.23</text>
 
-        <!-- SR_CB: 0.19 (180.1), 0.25 (164.4), 0.29 (153.9), 0.42 (119.8) -->
-        <polyline fill="none" stroke="#3d5bd9" stroke-width="2.8" points="110,180.1 260,164.4 410,153.9 560,119.8"/>
-        <g fill="#3d5bd9">
+        <polyline fill="none" stroke="#214b70" stroke-width="2.8" points="110,180.1 260,164.4 410,153.9 560,119.8"/>
+        <g fill="#214b70">
           <circle cx="110" cy="180.1" r="5"/><circle cx="260" cy="164.4" r="5"/><circle cx="410" cy="153.9" r="5"/><circle cx="560" cy="119.8" r="5"/>
         </g>
-        <text x="560" y="138" fill="#3d5bd9" font-size="12" font-weight="600" text-anchor="middle">0.42</text>
+        <text x="560" y="138" fill="#214b70" font-size="12" font-family="IBM Plex Mono,monospace" font-weight="500" text-anchor="middle">0.42</text>
 
-        <!-- SR_BOUND: 0.21 (174.9), 0.29 (153.9), 0.33 (143.4), 0.44 (114.5) -->
-        <polyline fill="none" stroke="#000" stroke-width="2.8" points="110,174.9 260,153.9 410,143.4 560,114.5"/>
-        <g fill="#000">
+        <polyline fill="none" stroke="#171512" stroke-width="2.8" points="110,174.9 260,153.9 410,143.4 560,114.5"/>
+        <g fill="#171512">
           <circle cx="110" cy="174.9" r="5"/><circle cx="260" cy="153.9" r="5"/><circle cx="410" cy="143.4" r="5"/><circle cx="560" cy="114.5" r="5"/>
         </g>
-        <text x="560" y="104" fill="#000" font-size="12" font-weight="600" text-anchor="middle">0.44</text>
+        <text x="560" y="104" fill="#171512" font-size="12" font-family="IBM Plex Mono,monospace" font-weight="500" text-anchor="middle">0.44</text>
       </svg>
     </div>
     <div class="side">

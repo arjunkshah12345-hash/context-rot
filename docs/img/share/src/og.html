@@ -2,36 +2,32 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;width:1200px;height:630px;background:#fff;color:#000;font-family:"Inter",-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;position:relative;padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between}
-.band{position:absolute;top:0;right:0;width:360px;height:630px;background:linear-gradient(160deg,#e9f8fb 0%,#cfe0f4 48%,#c9b8f0 100%);opacity:.55;pointer-events:none}
-.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:-.02em}
-.tag{font-size:15px;color:#5d5d5d;background:rgba(0,0,0,.04);padding:7px 16px;border-radius:999px;font-weight:500}
-.mid{position:relative;z-index:2;max-width:780px}
-h1{font-size:62px;font-weight:500;line-height:1.03;letter-spacing:-.025em;margin:0}
-.lead{font-size:22px;color:#5d5d5d;line-height:1.42;margin:22px 0 0;max-width:680px}
-.bot{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid #ececec;padding-top:26px}
+body{margin:0;width:1200px;height:630px;background:#f6f4ef;color:#171512;font-family:"IBM Plex Sans",-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;padding:54px 68px;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1.5px solid #171512;padding-bottom:14px}
+.brand{font-family:"Instrument Serif",Georgia,serif;font-size:30px;line-height:1}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:13px;color:#524d45;text-transform:uppercase;letter-spacing:.05em}
+.mid{max-width:960px}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:74px;line-height:1.02;letter-spacing:-.015em;margin:0}
+h1 em{font-style:italic;color:#b53823;white-space:nowrap}
+.lead{font-size:21px;color:#524d45;line-height:1.45;margin:20px 0 0;max-width:740px}
+.bot{display:flex;align-items:flex-end;justify-content:space-between;border-top:1.5px solid #171512;padding-top:22px}
 .stats{display:flex;gap:48px}
-.st b{display:block;font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-.st b.bad{color:#c4352b}
-.st span{display:block;font-size:14px;color:#5d5d5d;margin-top:8px}
-.meta{font-size:15px;color:#8f8f8f;text-align:right}
+.st b{display:block;font-family:"IBM Plex Mono",monospace;font-size:38px;font-weight:500;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.st b.bad{color:#b53823}
+.st span{display:block;font-size:13.5px;color:#524d45;margin-top:8px}
+.meta{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:#847d72;text-align:right;line-height:1.5}
 </style>
 </head>
 <body>
-<div class="band"></div>
 <div class="top">
-  <div class="brand">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8"><rect x="3" y="4" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="4" width="7.5" height="7.5" rx="1.6" stroke-opacity=".35"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6" stroke-opacity=".35"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>
-    Context Rot
-  </div>
-  <div class="tag">Research · December 2026</div>
+  <div class="brand">Context Rot</div>
+  <div class="tag">Research Note · December 2026</div>
 </div>
 <div class="mid">
-  <h1>AI’s saved memory forgets look-alikes</h1>
+  <h1>AI’s saved memory forgets <em>look-alikes</em>.</h1>
   <p class="lead">Encoded Alone, Lost in a Crowd: why precomputed KV-cache chunks fail on look-alike entities—and why end-to-end repairs fall short.</p>
 </div>
 <div class="bot">
