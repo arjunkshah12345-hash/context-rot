@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;width:1200px;height:675px;background:#fff;color:#000;font-family:"Inter",-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;padding:56px 72px;display:flex;flex-direction:column;justify-content:space-between}
+.kicker{font-size:15px;color:#5d5d5d;font-weight:500}
+h1{font-size:48px;font-weight:500;line-height:1.06;letter-spacing:-.025em;margin:14px 0 0;max-width:960px}
+.bars{margin-top:40px;display:flex;flex-direction:column;gap:22px}
+.row{display:grid;grid-template-columns:280px 1fr 90px;gap:24px;align-items:center}
+.name{font-size:18px;font-weight:500}
+.name span{display:block;font-size:14px;color:#8f8f8f;font-weight:400;margin-top:2px}
+.track{height:38px;background:#f7f7f7;border-radius:4px;position:relative;overflow:hidden}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#000}
+.fill.iso{background:#8f8f8f}
+.fill.zero{width:6px;background:#c4352b}
+.val{font-size:24px;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.val.bad{color:#c4352b;background:#fdecea;padding:4px 10px;border-radius:4px;text-align:center}
+.note{margin-top:28px;font-size:17px;color:#5d5d5d;line-height:1.5;max-width:920px}
+.foot{display:flex;justify-content:space-between;border-top:1px solid #ececec;padding-top:18px;font-size:15px;color:#8f8f8f}
+</style>
+</head>
+<body>
+<div>
+  <div class="kicker">Key / value swap control (Exp. 9) · Qwen2.5-1.5B, near n = 48</div>
+  <h1>Mixing keys and values from two<br>encodings collapses to 0.00 both ways.</h1>
+  <div class="bars">
+    <div class="row">
+      <div class="name">FULL<span>ordinary full-context prefill</span></div>
+      <div class="track"><div class="fill" style="width:69%"></div></div>
+      <div class="val">0.69</div>
+    </div>
+    <div class="row">
+      <div class="name">ISO<span>isolated K + isolated V (unmixed)</span></div>
+      <div class="track"><div class="fill iso" style="width:17%"></div></div>
+      <div class="val">0.17</div>
+    </div>
+    <div class="row">
+      <div class="name">KONLY<span>isolated K + FULL V</span></div>
+      <div class="track"><div class="fill zero"></div></div>
+      <div class="val bad">0.00</div>
+    </div>
+    <div class="row">
+      <div class="name">VONLY<span>FULL K + isolated V</span></div>
+      <div class="track"><div class="fill zero"></div></div>
+      <div class="val bad">0.00</div>
+    </div>
+  </div>
+  <p class="note">Always test the swap in both directions: KONLY = 0.00 looked like damage lived in the keys, until VONLY also hit 0.00.</p>
+</div>
+<div class="foot">
+  <span>Encoded Alone, Lost in a Crowd · Arjun Shah</span>
+  <span>arjunkshah12345-hash.github.io/context-rot</span>
+</div>
+</body>
+</html>

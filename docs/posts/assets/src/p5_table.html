@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;width:1200px;height:675px;background:#fff;color:#000;font-family:"Inter",-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;padding:52px 72px;display:flex;flex-direction:column;justify-content:space-between}
+.kicker{font-size:15px;color:#5d5d5d;font-weight:500}
+h1{font-size:44px;font-weight:500;line-height:1.08;letter-spacing:-.025em;margin:12px 0 0}
+table{width:100%;border-collapse:collapse;margin-top:28px;font-size:18px;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:#5d5d5d;text-align:right;padding:0 12px 14px;font-size:15px;border-bottom:1.5px solid #000}
+td{text-align:right;padding:15px 12px;border-bottom:1px solid #ececec}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+tr.best td{font-weight:600}
+.muted{color:#8f8f8f;font-weight:400;font-size:15px}
+.err{color:#c4352b;background:#fdecea;padding:2px 8px;border-radius:4px;font-weight:500}
+.foot{display:flex;justify-content:space-between;border-top:1px solid #ececec;padding-top:16px;font-size:14px;color:#8f8f8f}
+</style>
+</head>
+<body>
+<div>
+  <div class="kicker">End-to-end query-agnostic chunk encoding (Exp. 8) · Qwen2.5-1.5B, ~8k tokens</div>
+  <h1>Every repair leaves a large gap to full prefill.</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Method</th>
+        <th>near raw [95% Wilson]</th>
+        <th>near +shift</th>
+        <th>clean raw [95% Wilson]</th>
+        <th>clean +shift</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="best"><td>FULL</td><td>0.69 <span class="muted">[0.55, 0.80]</span></td><td class="muted">—</td><td>0.97 <span class="muted">[0.84, 0.99]</span></td><td class="muted">—</td></tr>
+      <tr><td>TRUE</td><td>0.75† <span class="muted">[0.51, 0.90]</span></td><td class="muted">—</td><td class="muted">—</td><td class="muted">—</td></tr>
+      <tr><td>ISO</td><td>0.17 <span class="muted">[0.09, 0.30]</span></td><td><span class="err">0.04</span></td><td>0.50 <span class="muted">[0.34, 0.66]</span></td><td>0.16</td></tr>
+      <tr><td>SHARED</td><td>0.35 <span class="muted">[0.23, 0.50]</span></td><td>0.12</td><td>0.56 <span class="muted">[0.39, 0.72]</span></td><td>0.38</td></tr>
+      <tr><td>CONTRAST</td><td>0.38 <span class="muted">[0.25, 0.52]</span></td><td>0.42</td><td>0.56 <span class="muted">[0.39, 0.72]</span></td><td>0.56</td></tr>
+      <tr><td>RAND</td><td>0.33 <span class="muted">[0.22, 0.47]</span></td><td>0.21</td><td>0.66 <span class="muted">[0.48, 0.80]</span></td><td>0.59</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="foot">
+  <span>CONTRAST vs. RAND on near raw: McNemar p = 0.815. near n = 48, clean n = 32.</span>
+  <span>arjunkshah12345-hash.github.io/context-rot</span>
+</div>
+</body>
+</html>
