@@ -1,0 +1,9 @@
+If isolated KV chunks fail on look-alikes, how do you fix them? Don't give the chunk more context. Show it the competitors.
+
+Prepend two thousand tokens of unrelated names before encoding a chunk, and accuracy only reaches four to thirty-five percent. Still broken.
+
+Now prepend a contrast prefix—names that collide with the target. With a calibrated shift, accuracy jumps to ninety-two to one hundred percent, matching full prefill.
+
+Even better: you don't need two thousand tokens. Just two hundred fifty tokens—about twenty-five competitor lines—is enough for one entity.
+
+One catch: you need both first-name and last-name look-alikes. Cover only one way the target can be confused, and the fix fails.

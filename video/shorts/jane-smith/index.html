@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>The Jane Smith Problem — Context Rot Short 1</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #f6f4ef;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="40.67"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div
+        id="beat1"
+        class="clip"
+        data-composition-id="beat1"
+        data-composition-src="compositions/beat1.html"
+        data-start="0.0"
+        data-duration="6.45"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="beat2"
+        class="clip"
+        data-composition-id="beat2"
+        data-composition-src="compositions/beat2.html"
+        data-start="6.45"
+        data-duration="8.25"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="beat3"
+        class="clip"
+        data-composition-id="beat3"
+        data-composition-src="compositions/beat3.html"
+        data-start="14.7"
+        data-duration="7.49"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="beat4"
+        class="clip"
+        data-composition-id="beat4"
+        data-composition-src="compositions/beat4.html"
+        data-start="22.19"
+        data-duration="9.41"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <div
+        id="beat5"
+        class="clip"
+        data-composition-id="beat5"
+        data-composition-src="compositions/beat5.html"
+        data-start="31.6"
+        data-duration="8.77"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <audio
+        id="narration-track"
+        class="clip"
+        src="assets/audio/narration.wav"
+        data-start="0"
+        data-duration="40.67"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

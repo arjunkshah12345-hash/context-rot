@@ -1,0 +1,9 @@
+Can't we just patch a broken KV cache at query time? We tested the obvious end-to-end fixes—and they mostly fail.
+
+First, selective recomputation. Even with an oracle CacheBlend selector, recomputing five to fifteen percent of tokens recovers essentially none of the gap.
+
+Push the budget all the way to fifty percent, and accuracy only reaches zero point four two to zero point four four—halfway between zero point one seven isolated and zero point six nine full—while costing two point zero to two point two times the CPU time of a full prefill.
+
+What about swapping only the keys or only the values? Mixing isolated and full encodings collapses accuracy to zero point zero zero in both directions.
+
+When every chunk is cached without knowing the question, the end-to-end gap to full prefill remains wide open.
