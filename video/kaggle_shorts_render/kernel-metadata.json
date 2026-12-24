@@ -1,0 +1,15 @@
+{
+  "id": "aks1321/context-rot-shorts-render",
+  "title": "Context Rot Shorts Render",
+  "code_file": "render.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": ["aks1321/context-rot-shorts-src"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

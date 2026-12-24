@@ -1,0 +1,210 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Instrument Serif";
+      src: url("assets/fonts/InstrumentSerif-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Instrument Serif";
+      src: url("assets/fonts/InstrumentSerif-Italic.ttf") format("truetype");
+      font-weight: 400;
+      font-style: italic;
+    }
+    @font-face {
+      font-family: "IBM Plex Sans";
+      src: url("assets/fonts/IBMPlexSans-Regular.ttf") format("truetype");
+      font-weight: 400 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "IBM Plex Mono";
+      src: url("assets/fonts/IBMPlexMono-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "IBM Plex Mono";
+      src: url("assets/fonts/IBMPlexMono-Medium.ttf") format("truetype");
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Caveat";
+      src: url("assets/fonts/Caveat.ttf") format("truetype");
+      font-weight: 400 700;
+      font-style: normal;
+    }
+    * { box-sizing: border-box; }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background-color: #f6f4ef;
+      background-image: radial-gradient(#dcd6ca 1.4px, transparent 1.4px);
+      background-size: 32px 32px;
+      color: #171512;
+      font-family: "IBM Plex Sans", sans-serif;
+      overflow: hidden;
+    }
+    .stage {
+      position: absolute;
+      left: 72px;
+      top: 108px;
+      width: 936px;
+      height: 1620px;
+    }
+    .mast {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #171512;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #524d45;
+    }
+    .mast .tag {
+      color: #b53823;
+      font-weight: 500;
+    }
+    .kicker {
+      margin: 28px 0 10px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #b53823;
+    }
+    .headline {
+      margin: 0;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 86px;
+      line-height: 1.02;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      color: #171512;
+    }
+    .headline em {
+      font-style: italic;
+      color: #b53823;
+    }
+    .visual-box {
+      position: absolute;
+      left: 0;
+      top: 340px;
+      width: 936px;
+      height: 860px;
+      background: #fbfaf7;
+      border: 2px solid #dbd5ca;
+      border-radius: 18px;
+      padding: 36px;
+      box-shadow: 0 14px 36px rgba(23, 21, 18, 0.06);
+      overflow: hidden;
+    }
+    .caption-zone {
+      position: absolute;
+      left: 0;
+      top: 1245px;
+      width: 936px;
+      height: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cap-card {
+      position: absolute;
+      left: 0;
+      right: 0;
+      background: #171512;
+      color: #f6f4ef;
+      border-radius: 20px;
+      padding: 30px 38px;
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 46px;
+      font-weight: 600;
+      line-height: 1.26;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(23, 21, 18, 0.22);
+      border-left: 10px solid #b53823;
+      opacity: 0;
+    }
+    .cap-card .hl {
+      color: #f5c84c;
+    }
+    .cap-card .red {
+      color: #ff7b66;
+    }
+    .hand {
+      font-family: "Caveat", cursive;
+    }
+    .mono {
+      font-family: "IBM Plex Mono", monospace;
+    }
+    .serif {
+      font-family: "Instrument Serif", Georgia, serif;
+    }
+  </style>
+
+  <div id="root" data-composition-id="beat2" data-width="1080" data-height="1920">
+    <div id="beat2-stage" class="clip stage" data-start="0" data-duration="7.73">
+      <div class="mast">
+        <span>CONTEXT ROT · SHORT 02</span>
+        <span class="tag">02 / 05</span>
+      </div>
+      <div id="kicker" class="kicker">CONTROLLED TEST · 2K UNRELATED PREFIX</div>
+      <h1 id="headline" class="headline">Random names <em>don’t help</em></h1>
+
+      <div id="vbox" class="visual-box">
+        <svg viewBox="0 0 864 788" width="864" height="788" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g id="rand-pre">
+            <rect x="44" y="52" width="776" height="220" rx="16" fill="#fbfaf7" stroke="#847d72" stroke-width="3.5" stroke-dasharray="10 8"/>
+            <text x="84" y="106" fill="#524d45" font-family="IBM Plex Mono" font-size="22">2,000 TOKENS · UNRELATED NAMES</text>
+            <text x="84" y="164" fill="#847d72" font-family="IBM Plex Mono" font-size="28">Carlos Rivera → Austin</text>
+            <text x="84" y="210" fill="#847d72" font-family="IBM Plex Mono" font-size="28">Priya Patel → Miami</text>
+            <text x="84" y="250" fill="#847d72" font-family="IBM Plex Mono" font-size="24">... (no overlap with Jane Smith)</text>
+          </g>
+          <g id="rand-bar">
+            <rect x="192" y="450" width="480" height="190" rx="18" fill="#f4e3df" stroke="#b53823" stroke-width="4"/>
+            <text x="432" y="538" text-anchor="middle" fill="#b53823" font-family="Instrument Serif" font-size="96">4–35%</text>
+            <text x="432" y="604" text-anchor="middle" fill="#b53823" font-family="IBM Plex Mono" font-size="26" font-weight="500">ACCURACY · STILL BROKEN</text>
+          </g>
+          <text id="rand-note" x="432" y="720" text-anchor="middle" fill="#524d45" font-family="Caveat" font-size="46" font-weight="700">Prefix length alone is NOT what matters</text>
+        </svg>
+      </div>
+
+      <div class="caption-zone">
+        <div id="cap-0" class="cap-card">Prepend <span class="hl">2,000 tokens</span> of unrelated names before encoding,</div>
+        <div id="cap-1" class="cap-card">and accuracy only reaches <span class="red">4–35%</span>. Still broken.</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    function prep(sel) {
+      const el = document.querySelector(sel);
+      if (!el || !el.getTotalLength) return 0;
+      const len = el.getTotalLength();
+      gsap.set(el, { strokeDasharray: len, strokeDashoffset: len });
+      return len;
+    }
+    tl.fromTo("#kicker", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35 }, 0.05);
+    tl.fromTo("#headline", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45 }, 0.12);
+    tl.fromTo("#vbox", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45 }, 0.22);
+    tl.fromTo("#rand-pre", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55 }, 0.35);
+    tl.fromTo("#rand-bar", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.55 }, 2.1);
+    tl.fromTo("#rand-note", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 3.4);
+    tl.fromTo("#cap-0", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0.0);
+    tl.to("#cap-0", { opacity: 0, y: -10, duration: 0.16, ease: "power1.in" }, 3.48);
+    tl.fromTo("#cap-1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 3.64);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["beat2"] = tl;
+  </script>
+</template>

@@ -1,0 +1,9 @@
+Your AI saved a memory chunk for Jane Smith. Later, Jane Smyth shows up—and the model gets them completely mixed up.
+
+Modern AI systems precompute KV caches—reusable memory notes—for each text chunk in isolation, then stitch them together to save time.
+
+Here is the catch. When Jane Smith's chunk was encoded alone, it never saw Jane Smyth. So it never wrote down what sets them apart.
+
+Across three open models up to thirty thousand tokens, full prefill stays ninety-four to one hundred percent accurate. Isolated chunks crash to twenty-eight to fifty percent.
+
+Reading a full-context chunk from a short position is harmless. This is write-time damage, not read-time damage. Encoded alone, lost in a crowd.

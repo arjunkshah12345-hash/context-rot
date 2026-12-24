@@ -25,3 +25,9 @@ video/explainer/out/
 video/explainer/.hyperframes/
 video/tts_out/
 video/render_out*/
+
+# shorts build & render outputs
+video/shorts_tts_out/
+video/shorts_render_out*/
+video/shorts/*/.hyperframes/
+video/shorts/*/out/
