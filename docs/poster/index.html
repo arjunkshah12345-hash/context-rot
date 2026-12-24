@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Encoded Alone, Lost in a Crowd — ISEF 48×36 Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+@page {
+  size: 48in 36in;
+  margin: 0;
+}
+:root {
+  --paper: #f6f4ef;
+  --sheet: #fbfaf7;
+  --ink: #171512;
+  --ink2: #4a453e;
+  --ink3: #766f65;
+  --rule: #d5cfc3;
+  --rule-strong: #171512;
+  --accent: #b53823;
+  --accent-bg: #f4e3df;
+  --blue: #214b70;
+  --blue-bg: #e5eef6;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 48in;
+  height: 36in;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 28pt;
+  line-height: 1.32;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  overflow: hidden;
+}
+
+.poster {
+  width: 48in;
+  height: 36in;
+  padding: 0.7in 0.85in 0.65in;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42in;
+  background: var(--paper);
+}
+
+/* Masthead */
+.mast {
+  border-bottom: 4pt solid var(--rule-strong);
+  padding-bottom: 0.34in;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28in;
+}
+.mast-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.6in;
+}
+.title-block {
+  flex: 1;
+}
+.kicker {
+  font-family: var(--mono);
+  font-size: 28pt;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.08in;
+}
+h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 108pt;
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+.subtitle {
+  font-family: var(--sans);
+  font-size: 32pt;
+  font-weight: 400;
+  color: var(--ink2);
+  margin: 0.14in 0 0;
+  line-height: 1.2;
+}
+.author-block {
+  text-align: right;
+  flex-shrink: 0;
+  border-left: 2pt solid var(--rule);
+  padding-left: 0.42in;
+}
+.author-name {
+  font-family: var(--serif);
+  font-size: 56pt;
+  line-height: 1;
+  margin: 0;
+}
+.author-meta {
+  font-family: var(--mono);
+  font-size: 28pt;
+  color: var(--ink2);
+  margin: 0.1in 0 0;
+  line-height: 1.3;
+}
+
+/* Headline strip */
+.headlines {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 2.5pt solid var(--rule-strong);
+  border-bottom: 2.5pt solid var(--rule-strong);
+  background: var(--sheet);
+}
+.hl-cell {
+  padding: 0.22in 0.34in;
+  border-right: 2pt solid var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 0.28in;
+}
+.hl-cell:last-child { border-right: 0; }
+.hl-num {
+  font-family: var(--mono);
+  font-size: 58pt;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.hl-num.accent { color: var(--accent); }
+.hl-num.blue { color: var(--blue); }
+.hl-text {
+  font-size: 28pt;
+  line-height: 1.24;
+  color: var(--ink2);
+}
+.hl-text strong { color: var(--ink); font-weight: 600; }
+
+/* 3-column trifold body */
+.cols {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1.06fr 1fr;
+  gap: 0.55in;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.32in;
+  min-height: 0;
+}
+.col-mid {
+  border-left: 2pt dashed var(--rule);
+  border-right: 2pt dashed var(--rule);
+  padding: 0 0.5in;
+  margin: 0 -0.25in;
+}
+
+/* Section headers */
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.22in;
+  border-bottom: 3pt solid var(--rule-strong);
+  padding-bottom: 0.08in;
+  margin-bottom: 0.04in;
+}
+.sec-num {
+  font-family: var(--mono);
+  font-size: 28pt;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 72pt;
+  line-height: 0.98;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 42pt;
+  line-height: 1.08;
+  margin: 0 0 0.1in;
+  color: var(--ink);
+}
+
+p {
+  margin: 0;
+  font-size: 28pt;
+  line-height: 1.3;
+  color: var(--ink2);
+}
+p strong { color: var(--ink); font-weight: 600; }
+
+/* Cards / boxes */
+.box {
+  background: var(--sheet);
+  border: 2pt solid var(--rule);
+  padding: 0.26in 0.32in;
+}
+.box.accent-box {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+}
+.box.blue-box {
+  background: var(--blue-bg);
+  border-color: var(--blue);
+}
+
+ul.pts {
+  margin: 0;
+  padding-left: 0.4in;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12in;
+}
+ul.pts li {
+  font-size: 28pt;
+  line-height: 1.28;
+  color: var(--ink2);
+}
+ul.pts li strong { color: var(--ink); font-weight: 600; }
+
+/* Figures */
+.fig {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1in;
+}
+.fig-frame {
+  background: #ffffff;
+  border: 2pt solid var(--rule);
+  padding: 0.14in;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fig-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 6.2in;
+  object-fit: contain;
+}
+.fig-frame.tall img {
+  max-height: 6.9in;
+}
+.fig-frame.med img {
+  max-height: 8in;
+}
+.fig-cap {
+  font-size: 28pt;
+  line-height: 1.24;
+  color: var(--ink2);
+}
+.fig-cap .fnum {
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 0.1in;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 28pt;
+  border-top: 3pt solid var(--rule-strong);
+  border-bottom: 3pt solid var(--rule-strong);
+  background: var(--sheet);
+}
+th {
+  font-weight: 600;
+  text-align: right;
+  padding: 0.1in 0.12in;
+  border-bottom: 2pt solid var(--rule-strong);
+  color: var(--ink);
+  white-space: nowrap;
+}
+td {
+  text-align: right;
+  padding: 0.08in 0.12in;
+  border-bottom: 1.5pt solid var(--rule);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+tbody tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { text-align: left; }
+tr.hl td { font-weight: 600; color: var(--ink); background: #efeae0; }
+.bad {
+  color: var(--accent);
+  font-weight: 600;
+}
+.good {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:0.16in;counter-reset:s}
+.step{border:2.5pt solid var(--ink);background:#fff;padding:0.12in 0.18in;font-size:28pt;line-height:1.22;color:var(--ink2)}
+.step.s-blue{border-color:var(--blue);background:var(--blue-bg)}
+.step.s-red{border-color:var(--accent);background:var(--accent-bg)}
+.step-k{display:block;font-family:var(--mono);font-weight:600;font-size:28pt;color:var(--ink);margin-bottom:0.04in}
+.steps-note{margin-top:0.14in;font-family:var(--mono);font-size:28pt}
+/* Schematic */
+.schematic {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.mono { font-family: var(--mono); }
+.findings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.24in;
+}
+</style>
+</head>
+<body>
+<div class="poster">
+  <!-- MASTHEAD -->
+  <header class="mast">
+    <div class="mast-top">
+      <div class="title-block">
+        <p class="kicker">KV-Cache Reuse · Mechanistic Analysis · 3 Open 1.5–3B Models</p>
+        <h1>Encoded Alone, <em>Lost in a Crowd</em></h1>
+        <p class="subtitle">Precomputed KV Chunks Fail on Look-alike Entities Because They Never Saw Their Competitors</p>
+      </div>
+      <div class="author-block">
+        <p class="author-name">Arjun Shah</p>
+        <p class="author-meta">ISEF 2027 · Paper &amp; Code<br>arjunkshah12345-hash.github.io/context-rot</p>
+      </div>
+    </div>
+
+    <div class="headlines">
+      <div class="hl-cell">
+        <span class="hl-num blue">94–100%</span>
+        <span class="hl-text"><strong>Full prefill at 30k tokens.</strong> Reading long contexts is fine; isolated KV damage is <strong>write-time</strong> (drops to 28–50%).</span>
+      </div>
+      <div class="hl-cell">
+        <span class="hl-num blue">92–100%</span>
+        <span class="hl-text"><strong>With competitor prefix</strong> (SAME +shift) vs. <strong>4–35%</strong> raw for unrelated-name prefixes of the same 2k length.</span>
+      </div>
+      <div class="hl-cell">
+        <span class="hl-num accent">0.42–0.44</span>
+        <span class="hl-text"><strong>Even at 50% selective recompute</strong> (vs. FULL 0.69, ISO 0.17); 5–15% recovers ≤0.29 (CPU time 2.0–2.2× FULL).</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- THREE-COLUMN TRIFOLD -->
+  <main class="cols">
+    <!-- LEFT COLUMN: PROBLEM & METHOD -->
+    <section class="col">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>Problem &amp; Method</h2>
+      </div>
+
+      <div class="box">
+        <h3>Motivation &amp; Research Questions</h3>
+        <p>LLM serving systems reuse KV caches encoded <strong>in isolation</strong>. Prior repairs treat accuracy loss as generic distribution shift. We ask: <strong>(1)</strong> Is damage write-time or read-time? <strong>(2)</strong> When does it strike? <strong>(3)</strong> What must a prefix contain? <strong>(4)</strong> Do end-to-end repairs or 5–50% selective recompute close the gap?</p>
+      </div>
+
+      <div class="box">
+        <h3>RoPE-Corrected KV Transplant Setup</h3>
+        <div class="steps">
+          <div class="step s-blue"><span class="step-k">1 · Source prefix P</span>Encode the block after an empty, unrelated or look-alike prefix</div>
+          <div class="step"><span class="step-k">2 · Un-/re-RoPE</span>Rotate keys from source offset to target offset</div>
+          <div class="step s-red"><span class="step-k">3 · Splice</span>Insert the block's KV into an 8k–30k long-context cache</div>
+          <div class="step s-blue"><span class="step-k">4 · Score</span>Top-1 accuracy on the first city token</div>
+        </div>
+        <p class="steps-note">Task: “First Last lives in City.” · Qwen2.5-1.5B, Qwen2.5-3B, Granite-3.3-2B</p>
+      </div>
+
+      <figure class="fig">
+        <div class="fig-frame med">
+          <img src="../img/fig1_decomposition.png" alt="Figure 1: Write/read decomposition on the near task">
+        </div>
+        <figcaption class="fig-cap"><span class="fnum">Fig. 1</span><strong>Write/read decomposition (near, n=32).</strong> Reading long-written KV from short positions (R: 0.91–1.00) is harmless; isolated writes (W) drop to 0.28–0.50. W_K (0.03) is a K/V inconsistency artifact, not key localization.</figcaption>
+      </figure>
+
+      <table>
+        <thead>
+          <tr><th>Model (L)</th><th>long</th><th>R</th><th>W</th><th>W_K</th><th>W_V</th><th>W_lt½</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Qwen2.5-1.5B (30k)</td><td class="good">.94</td><td>.91</td><td class="bad">.50</td><td class="bad">.03</td><td>.53</td><td>1.00</td></tr>
+          <tr><td>Qwen2.5-3B (30k)</td><td class="good">.97</td><td>.97</td><td class="bad">.34</td><td class="bad">.03</td><td>.31</td><td>.97</td></tr>
+          <tr><td>Granite-3.3-2B (16k)</td><td class="good">1.00</td><td>1.00</td><td class="bad">.28</td><td class="bad">.03</td><td>.16</td><td>.53</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- CENTER COLUMN: CORE POSITIVE FINDINGS -->
+    <section class="col col-mid">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>Core Positive Findings (Transplants)</h2>
+      </div>
+
+      <div class="findings-grid">
+        <div class="box">
+          <h3>1. Prefixes Need Competitors</h3>
+          <p>At 2k tokens, unrelated records (ANCR) recover only <strong>0.04–0.35</strong> raw. Colliding-name competitors (SAME) recover <strong>0.31–1.00</strong> raw and <strong>0.92–1.00</strong> +shift (Fisher <em>p</em> ≤ 3×10⁻³ in all 12 cells).</p>
+        </div>
+        <div class="box">
+          <h3>2. Dose &amp; Both Name Halves</h3>
+          <p>Accuracy rises monotonically with competitor fraction (~⅓ gets most of the way). Mixed competitors hit <strong>0.96–1.00</strong> +shift vs. FIRST-only (<strong>0.15–0.73</strong>) and LAST-only (<strong>0.06–0.60</strong>), <em>p</em> &lt; 10⁻⁴.</p>
+        </div>
+      </div>
+
+      <figure class="fig">
+        <div class="fig-frame med">
+          <img src="../img/fig3_prefix_type.png" alt="Figure 3: Prefix-content ablation at 2k tokens">
+        </div>
+        <figcaption class="fig-cap"><span class="fnum">Fig. 3</span><strong>Prefix content (2k tokens, n=48).</strong> WikiText (ANC) and unrelated names (ANCR) barely help; colliding names (SAME) restore near-native accuracy even with a different random draw.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <div class="fig-frame med">
+          <img src="../img/fig4_dose.png" alt="Figure 4: Dose-response and FIRST/LAST competitor ablations">
+        </div>
+        <figcaption class="fig-cap"><span class="fnum">Fig. 4</span><strong>Dose–response &amp; structure.</strong> Left: accuracy vs. competitor fraction <em>p</em>. Right: both first-name and last-name look-alikes are required at write time to match read-time competition.</figcaption>
+      </figure>
+
+      <div class="box blue-box">
+        <h3>3. Target-Aware vs. Diluted Prefixes</h3>
+        <p>Only <strong>~250 tokens</strong> (~25 lines) targeting one entity restore <strong>1.00</strong> on Qwen2.5-3B and Granite (0.83–0.88 on Qwen2.5-1.5B). Spreading competitors across all 8 block entities (query-agnostic ALL) dilutes recovery to <strong>19–77%</strong>.</p>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: NEGATIVE RESULTS, HONESTY & TAKEAWAYS -->
+    <section class="col">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>Negative Results &amp; Takeaways</h2>
+      </div>
+
+      <figure class="fig">
+        <div class="fig-frame med">
+          <img src="../img/fig5_contrast_prefix.png" alt="Figure 5: Whole-block transplant accuracy vs contrast-prefix length">
+        </div>
+        <figcaption class="fig-cap"><span class="fnum">Fig. 5</span><strong>Target-aware vs. query-agnostic ALL (+shift).</strong> Dense competitors for one entity (solid) beat diluted competitors across 8 entities (dashed).</figcaption>
+      </figure>
+
+      <div class="box">
+        <h3>End-to-End Query-Agnostic Gap (Exp. 8–10)</h3>
+        <p>When <em>every</em> chunk is encoded independently (Qwen2.5-1.5B, ~8k tokens, ~16 chunks): <strong>near ≤ 0.42</strong> vs. FULL <strong>0.69</strong>; <strong>clean ≤ 0.66</strong> vs. <strong>0.97</strong>. CONTRAST ≈ RAND (McNemar <em>p</em> = 0.815). Mean-shift <strong>hurts</strong> globally (ISO 0.17 → 0.04).</p>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Method (Exp. 9–10)</th><th>near (n=48)</th><th>clean (n=32)</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hl"><td>FULL / TRUE</td><td class="good">0.69 (33)</td><td class="good">0.97</td></tr>
+          <tr><td>ISO (no prefix)</td><td class="bad">0.17 (8)</td><td>0.50</td></tr>
+          <tr><td>RAND1K</td><td>0.29 (14)</td><td>0.62</td></tr>
+          <tr><td>KONLY / VONLY</td><td class="bad">0.00 / 0.00</td><td class="bad">0.09 / 0.06</td></tr>
+          <tr><td>SR_BOUND 5/15/30/50%</td><td>.21/.29/.33/<strong>.44</strong></td><td>.50/.44/.50/.53</td></tr>
+          <tr><td>SR_CB (oracle) 5–50%</td><td>.19/.25/.29/<strong>.42</strong></td><td>.47/.53/.50/.56</td></tr>
+        </tbody>
+      </table>
+
+      <div class="box accent-box">
+        <h3>Limitations &amp; Takeaway</h3>
+        <ul class="pts">
+          <li><strong>Scope:</strong> Synthetic single-token name→city task; e2e/SR on one model (Qwen2.5-1.5B CPU); SR_CB is an oracle selector; <strong>no claim</strong> CacheBlend fails on natural RAG.</li>
+          <li><strong>Takeaway:</strong> "Jane Smith" must be written while attending to look-alikes. Under dense collisions, 5–15% recompute recovers ≤0.29 and 50% takes <strong>2.0–2.2×</strong> FULL CPU time.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -328,6 +328,27 @@ footer{
   nav.top-links{gap:14px;flex-wrap:wrap;font-size:13px}
 }
 .asset-alt{margin-top:20px}
+.thread-alt{
+  margin-top:22px;
+  padding-top:18px;
+  border-top:1px dashed var(--rule-strong);
+}
+.thread-alt-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.thread-alt-title{
+  font-family:var(--mono);
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--ink2);
+}
 </style>
 </head>
 <body>
@@ -475,6 +496,33 @@ In controlled tests, showing it ~250 tokens of the look-alikes first brought acc
 
 The cause is what the chunk never saw, not long context itself.</pre>
           </div>
+
+          <div class="thread-alt">
+            <div class="thread-alt-head">
+              <span class="thread-alt-title">Thread version (≤280 each)</span>
+              <button class="btn solid" type="button" data-copy-thread="p2-thread">Copy whole thread</button>
+            </div>
+            <div class="tweets" data-thread="p2-thread">
+              <div class="tweet">
+                <div class="tweet-top">
+                  <div class="tweet-meta"><span class="tweet-idx">Tweet 1 / 2</span><span class="char-cnt"></span></div>
+                  <button class="btn subtle" type="button" data-copy>Copy</button>
+                </div>
+                <pre class="tweet-body">1/2 Your AI's saved memory has a look-alike problem.
+
+When a chunk of text gets cached alone, the model never sees the "Jane Smyth" sitting three paragraphs away from "Jane Smith". So it never records what tells them apart.</pre>
+              </div>
+              <div class="tweet">
+                <div class="tweet-top">
+                  <div class="tweet-meta"><span class="tweet-idx">Tweet 2 / 2</span><span class="char-cnt"></span></div>
+                  <button class="btn subtle" type="button" data-copy>Copy</button>
+                </div>
+                <pre class="tweet-body">2/2 In controlled tests, showing it ~250 tokens of the look-alikes first brought accuracy back up to 100%.
+
+The cause is what the chunk never saw, not long context itself.</pre>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="asset-stack">
@@ -528,6 +576,41 @@ The cause is what the chunk never saw, not long context itself.</pre>
 • …and at 50% it's slower than just reading the whole thing fresh
 
 Synthetic setting, one model, so not a general verdict. But "recompute a few tokens" has limits.</pre>
+          </div>
+
+          <div class="thread-alt">
+            <div class="thread-alt-head">
+              <span class="thread-alt-title">Thread version (≤280 each)</span>
+              <button class="btn solid" type="button" data-copy-thread="p3-thread">Copy whole thread</button>
+            </div>
+            <div class="tweets" data-thread="p3-thread">
+              <div class="tweet">
+                <div class="tweet-top">
+                  <div class="tweet-meta"><span class="tweet-idx">Tweet 1 / 3</span><span class="char-cnt"></span></div>
+                  <button class="btn subtle" type="button" data-copy>Copy</button>
+                </div>
+                <pre class="tweet-body">1/3 A result I didn't want: the standard fix doesn't work here.
+
+I tested "selective recompute" (redoing a few tokens, CacheBlend-style) on my look-alike benchmark.</pre>
+              </div>
+              <div class="tweet">
+                <div class="tweet-top">
+                  <div class="tweet-meta"><span class="tweet-idx">Tweet 2 / 3</span><span class="char-cnt"></span></div>
+                  <button class="btn subtle" type="button" data-copy>Copy</button>
+                </div>
+                <pre class="tweet-body">2/3 The numbers:
+• 5–15% of tokens: recovers essentially nothing (0.17 → ≤0.29)
+• 50%: recovers ~half the gap (0.42–0.44 vs 0.69 full)
+• …and at 50% it's slower than just reading the whole thing fresh</pre>
+              </div>
+              <div class="tweet">
+                <div class="tweet-top">
+                  <div class="tweet-meta"><span class="tweet-idx">Tweet 3 / 3</span><span class="char-cnt"></span></div>
+                  <button class="btn subtle" type="button" data-copy>Copy</button>
+                </div>
+                <pre class="tweet-body">3/3 Synthetic setting, one model, so not a general verdict. But "recompute a few tokens" has clear limits under dense look-alike collisions.</pre>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -583,6 +666,35 @@ Mixing keys and values from two different encodings is just catastrophic. You ca
 
 Always test the swap in both directions.</pre>
           </div>
+
+          <div class="thread-alt">
+            <div class="thread-alt-head">
+              <span class="thread-alt-title">Thread version (≤280 each)</span>
+              <button class="btn solid" type="button" data-copy-thread="p4-thread">Copy whole thread</button>
+            </div>
+            <div class="tweets" data-thread="p4-thread">
+              <div class="tweet">
+                <div class="tweet-top">
+                  <div class="tweet-meta"><span class="tweet-idx">Tweet 1 / 2</span><span class="char-cnt"></span></div>
+                  <button class="btn subtle" type="button" data-copy>Copy</button>
+                </div>
+                <pre class="tweet-body">1/2 Fun bug-that-wasn't-a-bug from my research:
+
+Early on, swapping in only the cached keys killed accuracy, so it looked like the damage lived in the keys.
+
+Wrong. Swapping only values also drops to 0.00—and leaving the isolated cache alone gets 0.17.</pre>
+              </div>
+              <div class="tweet">
+                <div class="tweet-top">
+                  <div class="tweet-meta"><span class="tweet-idx">Tweet 2 / 2</span><span class="char-cnt"></span></div>
+                  <button class="btn subtle" type="button" data-copy>Copy</button>
+                </div>
+                <pre class="tweet-body">2/2 Mixing keys and values from two different encodings is just catastrophic. You can't use that experiment to pin the damage on keys.
+
+Always test the swap in both directions.</pre>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="asset-stack">
@@ -637,6 +749,42 @@ Always test the swap in both directions.</pre>
 Biggest lesson: the controls matter more than the headline.
 
 Paper, code, video → arjunkshah12345-hash.github.io/context-rot</pre>
+          </div>
+
+          <div class="thread-alt">
+            <div class="thread-alt-head">
+              <span class="thread-alt-title">Thread version (≤280 each)</span>
+              <button class="btn solid" type="button" data-copy-thread="p5-thread">Copy whole thread</button>
+            </div>
+            <div class="tweets" data-thread="p5-thread">
+              <div class="tweet">
+                <div class="tweet-top">
+                  <div class="tweet-meta"><span class="tweet-idx">Tweet 1 / 3</span><span class="char-cnt"></span></div>
+                  <button class="btn subtle" type="button" data-copy>Copy</button>
+                </div>
+                <pre class="tweet-body">1/3 I'm a high school student and I just finished my first real ML research paper.
+
+• Built a pipeline moving saved KV-cache chunks between contexts in Qwen2.5 and Granite
+• Ran 10 experiments on free Kaggle GPUs + cloud CPUs</pre>
+              </div>
+              <div class="tweet">
+                <div class="tweet-top">
+                  <div class="tweet-meta"><span class="tweet-idx">Tweet 2 / 3</span><span class="char-cnt"></span></div>
+                  <button class="btn subtle" type="button" data-copy>Copy</button>
+                </div>
+                <pre class="tweet-body">2/3 • Checked every comparison with paired exact statistical tests
+• Rewrote my own headline claim when a control showed it was wrong
+
+Biggest lesson: the controls matter more than the headline.</pre>
+              </div>
+              <div class="tweet">
+                <div class="tweet-top">
+                  <div class="tweet-meta"><span class="tweet-idx">Tweet 3 / 3</span><span class="char-cnt"></span></div>
+                  <button class="btn subtle" type="button" data-copy>Copy</button>
+                </div>
+                <pre class="tweet-body">3/3 Paper, code, and explainer video are all open here → arjunkshah12345-hash.github.io/context-rot</pre>
+              </div>
+            </div>
           </div>
         </div>
 
