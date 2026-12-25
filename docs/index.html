@@ -783,7 +783,7 @@ footer{
       <p class="kicker">ENCODED ALONE, LOST IN A CROWD · KV-CACHE REUSE</p>
       <h1>AI’s saved memory forgets <em>look-alikes</em>.</h1>
       <p class="abstract">
-        On a 30k-token name-lookup task, reading a document fresh gets 94–100% accuracy. Reusing KV-cache chunks encoded alone drops to 28–50%—because <mark>notes written alone never see the look-alike names sitting elsewhere in the document</mark>. End-to-end repairs mostly fail to close the gap.
+        On name-lookup contexts up to 30k tokens, reading a document fresh gets 94–100% accuracy. Reusing KV-cache chunks encoded alone drops to 28–50%—because <mark>notes written alone never see the look-alike names sitting elsewhere in the document</mark>. End-to-end repairs mostly fail to close the gap.
       </p>
       <div class="inline-links">
         <a href="paper.pdf">Paper ↗</a>
@@ -1014,7 +1014,7 @@ footer{
         <div class="note-item rv">
           <span class="note-num">03 / NEGATIVE RESULT</span>
           <h3>Repairs fall short</h3>
-          <p>When every chunk is encoded query-agnostically (~8k tokens, ~16 chunks), contrast prefixes (0.38 raw, 0.42 +shift) do no better than random prefixes (0.33; p = 0.815). Even 50% selective recompute closes only half the gap at 2.0–2.2× full-prefill time.</p>
+          <p>When every chunk is encoded query-agnostically (~8k tokens, ~16 chunks), contrast prefixes (0.38 raw, 0.42 +shift) do no better than random prefixes (0.33; p = 0.815). Even 50% selective recompute closes only half the gap at 2.0–2.2× full-prefill time (Qwen2.5-1.5B). <strong>Model-dependent:</strong> on Granite-3.3-2B, isolated chunks still fail (0.30 vs. 0.65), but an unrelated prefix or 50% recompute closes the gap (0.78–0.83).</p>
           <div class="note-stat">≤ 0.42 end-to-end vs. 0.69 full prefill</div>
         </div>
       </div>
@@ -1041,7 +1041,7 @@ footer{
       <div class="ledger rv">
         <div class="ledger-cell">
           <span class="ledger-val bad">28–50%</span>
-          <span class="ledger-desc">Isolated chunk accuracy on look-alikes (vs. 94–100% full prefill at 30k tokens)</span>
+          <span class="ledger-desc">Isolated chunk accuracy on look-alikes (vs. 94–100% full prefill, contexts up to 30k tokens)</span>
         </div>
         <div class="ledger-cell">
           <span class="ledger-val">0.42</span>
