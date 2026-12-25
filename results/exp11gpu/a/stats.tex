@@ -1,0 +1,15 @@
+\begin{tabular}{llrrcc}
+\toprule
+Ctx & Method & Acc & $k/n$ & $p$ vs ISO & $p$ vs FULL\\
+\midrule
+near & FULL & 0.65 & 30/46 & 8.6e-04 & --\\
+near & TRUE & 0.61 & 14/23 & 0.012 & 1\\
+near & ISO & 0.30 & 14/46 & -- & 8.6e-04\\
+near & RAND1K & 0.80 & 37/46 & 1.5e-05 & 0.12\\
+near & KONLY & 0.04 & 2/46 & 4.9e-04 & 7.5e-09\\
+near & VONLY & 0.00 & 0/46 & 1.2e-04 & 1.9e-09\\
+near & SR\_RAND@50\% & 0.46 & 21/46 & 0.092 & 0.064\\
+near & SR\_BOUND@50\% & 0.83 & 38/46 & 8.0e-07 & 0.077\\
+near & SR\_CB@50\% & 0.78 & 36/46 & 2.7e-05 & 0.24\\
+\bottomrule
+\end{tabular}

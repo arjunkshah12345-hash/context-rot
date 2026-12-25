@@ -1014,7 +1014,7 @@ footer{
         <div class="note-item rv">
           <span class="note-num">03 / NEGATIVE RESULT</span>
           <h3>Repairs fall short</h3>
-          <p>When every chunk is encoded query-agnostically (~8k tokens, ~16 chunks), contrast prefixes (0.38 raw, 0.42 +shift) do no better than random prefixes (0.33; p = 0.815). Even 50% selective recompute closes only half the gap at 2.0–2.2× full-prefill time.</p>
+          <p>When every chunk is encoded query-agnostically (~8k tokens, ~16 chunks), contrast prefixes (0.38 raw, 0.42 +shift) do no better than random prefixes (0.33; p = 0.815). Even 50% selective recompute closes only half the gap at 2.0–2.2× full-prefill time (Qwen2.5-1.5B). <strong>Model-dependent:</strong> on Granite-3.3-2B, isolated chunks still fail (0.30 vs. 0.65), but an unrelated prefix or 50% recompute closes the gap (0.78–0.83).</p>
           <div class="note-stat">≤ 0.42 end-to-end vs. 0.69 full prefill</div>
         </div>
       </div>
