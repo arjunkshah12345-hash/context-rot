@@ -8,7 +8,7 @@
 
 ## Three headline numbers (center masthead)
 
-1. **94–100%** long-context accuracy at 30k tokens — the reader is fine; the damage is write-time.
+1. **94–100%** long-context accuracy at up to 30k tokens — the reader is fine; the damage is write-time.
 2. **92–100%** restored with a calibrated competitor prefix (SAME + shift) vs. **4–35%** for unrelated-name prefixes of the same length.
 3. **0.42–0.44 vs. 0.69** — selective recompute (even oracle CacheBlend-style) recovers essentially none of the near gap at 5–15% (≤0.29) and only about half at 50% (ISO 0.17).
 
@@ -78,7 +78,7 @@
 
 ## 30-second judge pitch
 
-“When systems cache a document’s KV states alone and reuse them later, accuracy can crash—but not because long contexts can’t be read. On a name-to-city task, full long-context accuracy stays 94–100% at 30k tokens. The damage is write-time: isolated chunks never saw look-alike names, so they can’t discriminate later. Encoding after competitor names restores up to 92–100% in controlled transplants. But end-to-end, query-agnostic fixes and even 5–15% selective recompute—including an oracle CacheBlend-style selector—don’t close the gap. Isolated caches fail when competitors exist because they never saw them.”
+“When systems cache a document’s KV states alone and reuse them later, accuracy can crash—but not because long contexts can’t be read. On a name-to-city task, full long-context accuracy stays 94–100% at up to 30k tokens. The damage is write-time: isolated chunks never saw look-alike names, so they can’t discriminate later. Encoding after competitor names restores up to 92–100% in controlled transplants. But end-to-end, query-agnostic fixes and even 5–15% selective recompute—including an oracle CacheBlend-style selector—don’t close the gap. Isolated caches fail when competitors exist because they never saw them.”
 
 ---
 
@@ -96,7 +96,7 @@
 ## 10 likely judge questions (concise honest answers)
 
 1. **Is this just “Lost in the Middle” / context rot from length?**  
-   No. Long-context accuracy stays 94–100% at 30k; the failure mode is isolated *write-time* KV reuse under look-alikes, not reading a long full-prefill context.
+   No. Long-context accuracy stays 94–100% at up to 30k tokens; the failure mode is isolated *write-time* KV reuse under look-alikes, not reading a long full-prefill context.
 
 2. **Did you invent a new serving system that beats CacheBlend?**  
    No. Contributions are mechanistic. On this synthetic directory, selective recompute (including an oracle selector) recovers essentially none of the gap at 5–15% and only about half at 50%; that is **not** a claim that CacheBlend fails on natural RAG.
