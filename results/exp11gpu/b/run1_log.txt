@@ -1,0 +1,108 @@
+=== Qwen/Qwen2.5-1.5B-Instruct task=prose layers=28 H=24 K_CHUNK=12 TRUE_EVERY=2
+[selfcheck-nopad seg 82] K=3.80e-05 Kref=3.19e+02
+[selfcheck-nopad seg 5] K=6.10e-05 Kref=3.19e+02
+[selfcheck seg 246 off 7706] rel max err K=0.0000 V=0.0000
+[selfcheck seg 82 off 2560] rel max err K=0.0000 V=0.0000
+[selfcheck seg 5 off 121] rel max err K=0.0000 V=0.0000
+[selfcheck S=ALL recompute] rel max err K=5.6095e-06 V=1.2861e-05 lp_full=-3.0342 lp_rc=-3.0342 dlp=0.0000
+[selfcheck S=ALL] PASS (oracle note: SR_CB uses FULL vs ISO layer-1 deviation = SR_CB_ORACLE)
+[near 0] t=466s nlook=4 n=7640 FULL:1 TRUE:1 ISO:0 RAND1K:0 SR_BOUND@0.5:0 SR_CB@0.5:1 | FULL=7.7s ISO_encode=6.9s TRUE=103.4s ISO=0.1s RAND1K=23.6s SR_BOUND@0.5=139.8s SR_CB@0.5=184.1s
+[near 1] t=816s nlook=4 n=7589 FULL:0 ISO:0 RAND1K:0 SR_BOUND@0.5:0 SR_CB@0.5:0 | FULL=8.4s ISO_encode=7.7s ISO=0.1s RAND1K=24.0s SR_BOUND@0.5=133.2s SR_CB@0.5=176.4s
+[near 2] t=1275s nlook=4 n=7554 FULL:1 TRUE:1 ISO:0 RAND1K:0 SR_BOUND@0.5:0 SR_CB@0.5:1 | FULL=8.2s ISO_encode=8.4s TRUE=101.4s ISO=0.1s RAND1K=23.0s SR_BOUND@0.5=133.5s SR_CB@0.5=184.2s
+[near 3] t=1635s nlook=4 n=7661 FULL:1 ISO:0 RAND1K:1 SR_BOUND@0.5:0 SR_CB@0.5:0 | FULL=8.6s ISO_encode=8.7s ISO=0.1s RAND1K=23.9s SR_BOUND@0.5=134.4s SR_CB@0.5=184.2s
+[near 4] t=2096s nlook=4 n=7714 FULL:0 TRUE:0 ISO:0 RAND1K:0 SR_BOUND@0.5:1 SR_CB@0.5:0 | FULL=8.4s ISO_encode=8.2s TRUE=101.6s ISO=0.1s RAND1K=23.0s SR_BOUND@0.5=137.5s SR_CB@0.5=182.2s
+[near 5] t=2465s nlook=4 n=7655 FULL:0 ISO:0 RAND1K:0 SR_BOUND@0.5:0 SR_CB@0.5:0 | FULL=8.4s ISO_encode=7.9s ISO=0.1s RAND1K=24.3s SR_BOUND@0.5=140.5s SR_CB@0.5=186.9s
+[near 6] t=2936s nlook=4 n=7677 FULL:1 TRUE:1 ISO:0 RAND1K:1 SR_BOUND@0.5:0 SR_CB@0.5:1 | FULL=8.1s ISO_encode=7.4s TRUE=103.0s ISO=0.1s RAND1K=23.8s SR_BOUND@0.5=141.4s SR_CB@0.5=186.8s
+[near 7] t=3304s nlook=4 n=7668 FULL:0 ISO:0 RAND1K:1 SR_BOUND@0.5:0 SR_CB@0.5:1 | FULL=8.2s ISO_encode=7.3s ISO=0.1s RAND1K=24.7s SR_BOUND@0.5=140.3s SR_CB@0.5=187.2s
+[near 8] t=3765s nlook=4 n=7612 FULL:1 TRUE:1 ISO:0 RAND1K:0 SR_BOUND@0.5:0 SR_CB@0.5:1 | FULL=8.0s ISO_encode=7.4s TRUE=104.1s ISO=0.1s RAND1K=23.5s SR_BOUND@0.5=135.7s SR_CB@0.5=182.7s
+[near 9] t=4114s nlook=4 n=7454 FULL:0 ISO:0 RAND1K:0 SR_BOUND@0.5:0 SR_CB@0.5:0 | FULL=7.9s ISO_encode=8.1s ISO=0.1s RAND1K=23.9s SR_BOUND@0.5=129.7s SR_CB@0.5=178.8s
+[near 10] t=4562s nlook=4 n=7543 FULL:1 TRUE:1 ISO:0 RAND1K:1 SR_BOUND@0.5:0 SR_CB@0.5:1 | FULL=7.9s ISO_encode=7.3s TRUE=101.7s ISO=0.1s RAND1K=23.3s SR_BOUND@0.5=130.6s SR_CB@0.5=176.7s
+[near 11] t=4924s nlook=4 n=7707 FULL:1 ISO:0 RAND1K:1 SR_BOUND@0.5:1 SR_CB@0.5:0 | FULL=8.2s ISO_encode=7.7s ISO=0.1s RAND1K=24.3s SR_BOUND@0.5=138.3s SR_CB@0.5=183.4s
+FAILED Qwen/Qwen2.5-1.5B-Instruct OutOfMemoryError('CUDA out of memory. Tried to allocate 674.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 634.81 MiB is free. Including non-PyTorch memory, this process has 13.94 GiB memory in use. Of the allocated memory 13.65 GiB is allocated by PyTorch, and 172.61 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)')
+Traceback (most recent call last):
+  File "/kaggle/src/script.py", line 511, in <module>
+    ALL[m] = run_model(m)
+             ~~~~~~~~~^^^
+  File "/kaggle/src/script.py", line 439, in run_model
+    mb = encode(items_true(s), n)
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/src/script.py", line 225, in encode
+    model(ids.to(DEV), attention_mask=mask.to(DEV), position_ids=pos.to(DEV), past_key_values=c,
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          use_cache=True, logits_to_keep=1)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py", line 841, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 476, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ~~~~~~~~~~^
+        input_ids=input_ids,
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py", line 915, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/output_capturing.py", line 253, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 411, in forward
+    hidden_states = decoder_layer(
+        hidden_states,
+    ...<6 lines>...
+        **kwargs,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py", line 93, in __call__
+    return super().__call__(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 298, in forward
+    hidden_states, _ = self.self_attn(
+                       ~~~~~~~~~~~~~~^
+        hidden_states=hidden_states,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 234, in forward
+    attn_output, attn_weights = attention_interface(
+                                ~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<7 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/integrations/sdpa_attention.py", line 92, in sdpa_attention_forward
+    attn_output = torch.nn.functional.scaled_dot_product_attention(
+        query,
+    ...<6 lines>...
+        **sdpa_kwargs,
+    )
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 674.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 634.81 MiB is free. Including non-PyTorch memory, this process has 13.94 GiB memory in use. Of the allocated memory 13.65 GiB is allocated by PyTorch, and 172.61 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+DONE

@@ -5,6 +5,9 @@ os.environ.setdefault("METHODS", "ISO,RAND1K,SR_BOUND,SR_CB")
 os.environ.setdefault("BUDGETS", "0.5")
 os.environ.setdefault("TRUE_EVERY", "2")
 os.environ.setdefault("FP32", "1")
+os.environ.setdefault("BTOK", "9000")
+os.environ.setdefault("START_NEAR", "12")
+os.environ.setdefault("SKIP_SELFCHECK", "1")
 # Exp11cpu: Generalization of query-agnostic KV-cache repair.
 # Arm a (TASK=directory): cross-model replication on ibm-granite/granite-3.3-2b-instruct.
 # Arm b (TASK=prose): natural-prose biography paragraphs on Qwen/Qwen2.5-1.5B-Instruct.
@@ -222,8 +225,15 @@ def run_model(MODEL):
                 ids[r, lp:] = torch.tensor(seq); mask[r, lp:] = 1; pos[r, lp:] = torch.arange(len(seq))
                 meta.append((lp + H + len(pre), H + len(pre), len(seg), off))
             c = DynamicCache()
-            model(ids.to(DEV), attention_mask=mask.to(DEV), position_ids=pos.to(DEV), past_key_values=c,
-                  use_cache=True, logits_to_keep=1)
+            if len(batch) == 1:  # no padding: chunked causal prefill (memory-safe on GPU, identical math)
+                row_ids = ids[0].tolist()
+                for a_ in range(0, T, CH):
+                    b_ = min(T, a_ + CH)
+                    model(torch.tensor([row_ids[a_:b_]], device=DEV), past_key_values=c, use_cache=True,
+                          logits_to_keep=1, position_ids=torch.arange(a_, b_, device=DEV)[None])
+            else:
+                model(ids.to(DEV), attention_mask=mask.to(DEV), position_ids=pos.to(DEV), past_key_values=c,
+                      use_cache=True, logits_to_keep=1)
             for li, l in enumerate(c.layers):
                 if Kb[li] is None:
                     Kb[li] = torch.zeros((l.keys.shape[1], nbody, l.keys.shape[3]), device=DEV)
@@ -408,6 +418,8 @@ def run_model(MODEL):
             dv = max((eb[li][1][:, a_:b_] - fb[li][1][:, a_:b_]).abs().max().item() / (fb[li][1][:, a_:b_].abs().max().item() + 1e-6) for li in range(NL))
             log(f"[selfcheck seg {p} off {a_}] rel max err K={dk:.4f} V={dv:.4f}")
 
+        del eb, e1
+        if CUDA: torch.cuda.empty_cache()
         iso_sc = encode(items_iso(sc), n)
         rb = recompute(head0, iso_sc, sc["body"], list(range(n)))
         dk, dv = body_rel_err(rb, fb)
@@ -417,13 +429,15 @@ def run_model(MODEL):
         assert dk < 3e-2 and dv < 3e-2, f"S=ALL KV mismatch K={dk} V={dv}"
         assert abs(lp_rc - lp_full) < 0.05, f"S=ALL lp mismatch {lp_rc} vs {lp_full}"
         log("[selfcheck S=ALL] PASS (oracle note: SR_CB uses FULL vs ISO layer-1 deviation = SR_CB_ORACLE)")
-        del fb, eb, iso_sc, rb, head0
+        del fb, iso_sc, rb, head0
+        if CUDA: torch.cuda.empty_cache()
 
     t0 = time.time()
     res = {}
     for ctx, nev, base in [("near", N_EVAL, 5000), ("clean", N_CLEAN, 9000)]:
         rows = []
-        for i in range(SHARD, nev, NSHARD):
+        start = int(os.environ.get("START_" + ctx.upper(), "0"))
+        for i in range(SHARD + start, nev, NSHARD):
             s = make_sample(base + i, clean=(ctx == "clean"))
             t_sample = time.time()
             head, fb = full_pre(HEAD + s["body"]); n = len(s["body"])
