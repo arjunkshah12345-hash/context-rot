@@ -1,0 +1,52 @@
+The run finished with `DONE` on a 4-CPU / 16 GB machine. Full `out/log.txt`:
+
+```
+=== Qwen/Qwen2.5-1.5B-Instruct task=prose layers=28 H=24 K_CHUNK=12 TRUE_EVERY=3
+[near 4] t=1238s nlook=4 n=7714 FULL:0 ISO:0 RAND1K:0 SR_BOUND@0.5:1 SR_CB@0.5:0 | FULL=176.1s ISO_encode=166.4s ISO=1.4s RAND1K=485.4s SR_BOUND@0.5=209.7s SR_CB@0.5=198.9s
+[near 12] t=4324s nlook=4 n=7647 FULL:0 TRUE:0 ISO:0 RAND1K:0 SR_BOUND@0.5:0 SR_CB@0.5:0 | FULL=170.9s ISO_encode=147.8s TRUE=1759.3s ISO=1.4s RAND1K=522.1s SR_BOUND@0.5=254.2s SR_CB@0.5=230.0s
+[near 20] t=5459s nlook=4 n=7612 FULL:1 ISO:0 RAND1K:0 SR_BOUND@0.5:0 SR_CB@0.5:0 | FULL=165.6s ISO_encode=139.6s ISO=1.3s RAND1K=438.5s SR_BOUND@0.5=190.0s SR_CB@0.5=200.3s
+[near 28] t=6755s nlook=4 n=7580 FULL:0 ISO:0 RAND1K:0 SR_BOUND@0.5:0 SR_CB@0.5:0 | FULL=172.2s ISO_encode=150.5s ISO=1.6s RAND1K=531.8s SR_BOUND@0.5=213.8s SR_CB@0.5=226.1s
+[near 36] t=10139s nlook=4 n=7688 FULL:0 TRUE:0 ISO:1 RAND1K:1 SR_BOUND@0.5:0 SR_CB@0.5:0 | FULL=203.5s ISO_encode=167.3s TRUE=2042.6s ISO=1.7s RAND1K=507.9s SR_BOUND@0.5=220.7s SR_CB@0.5=240.0s
+[near 44] t=11479s nlook=4 n=7686 FULL:0 ISO:0 RAND1K:0 SR_BOUND@0.5:0 SR_CB@0.5:0 | FULL=199.4s ISO_encode=175.7s ISO=1.6s RAND1K=534.4s SR_BOUND@0.5=216.6s SR_CB@0.5=212.1s
+--- Qwen/Qwen2.5-1.5B-Instruct near L=8000 n=6 mean_lookalikes=4.0
+   FULL                     acc=0.17 lp=-3.36
+   ISO                      acc=0.17 lp=-4.23
+   RAND1K                   acc=0.17 lp=-4.85
+   SR_BOUND@0.5             acc=0.17 lp=-5.37
+   SR_CB@0.5                acc=0.00 lp=-3.22
+   TRUE                     acc=0.00 lp=-3.05
+   timing FULL                 181.28s/sample
+   timing ISO                  1.49s/sample
+   timing ISO_encode           157.90s/sample
+   timing RAND1K               503.35s/sample
+   timing SR_BOUND@0.5         217.50s/sample
+   timing SR_CB@0.5            217.89s/sample
+   timing TRUE                 1900.97s/sample
+[clean 4] t=12501s nlook=0 n=7517 FULL:1 ISO:0 RAND1K:1 SR_BOUND@0.5:1 SR_CB@0.5:1 | FULL=160.3s ISO_encode=137.2s ISO=1.3s RAND1K=415.4s SR_BOUND@0.5=161.4s SR_CB@0.5=146.3s
+[clean 12] t=14702s nlook=0 n=7719 FULL:0 TRUE:0 ISO:1 RAND1K:1 SR_BOUND@0.5:0 SR_CB@0.5:1 | FULL=119.6s ISO_encode=136.2s TRUE=1332.0s ISO=0.9s RAND1K=308.9s SR_BOUND@0.5=145.9s SR_CB@0.5=156.9s
+[clean 20] t=15543s nlook=0 n=7486 FULL:0 ISO:0 RAND1K:0 SR_BOUND@0.5:0 SR_CB@0.5:0 | FULL=117.2s ISO_encode=92.2s ISO=1.0s RAND1K=333.7s SR_BOUND@0.5=133.2s SR_CB@0.5=163.5s
+[clean 28] t=16496s nlook=0 n=7715 FULL:1 ISO:0 RAND1K:0 SR_BOUND@0.5:0 SR_CB@0.5:0 | FULL=119.6s ISO_encode=125.8s ISO=1.1s RAND1K=373.0s SR_BOUND@0.5=160.5s SR_CB@0.5=173.6s
+--- Qwen/Qwen2.5-1.5B-Instruct clean L=8000 n=4 mean_lookalikes=0.0
+   FULL                     acc=0.50 lp=-2.03
+   ISO                      acc=0.25 lp=-3.47
+   RAND1K                   acc=0.50 lp=-3.82
+   SR_BOUND@0.5             acc=0.25 lp=-3.25
+   SR_CB@0.5                acc=0.50 lp=-2.95
+   TRUE                     acc=0.00 lp=-2.26
+   timing FULL                 129.18s/sample
+   timing ISO                  1.09s/sample
+   timing ISO_encode           122.85s/sample
+   timing RAND1K               357.74s/sample
+   timing SR_BOUND@0.5         150.26s/sample
+   timing SR_CB@0.5            160.06s/sample
+   timing TRUE                 1332.02s/sample
+DONE
+```
+
+Full `out/e2e.json`:
+
+```json
+{"Qwen/Qwen2.5-1.5B-Instruct": {"near": {"agg": {"FULL": {"acc": 0.16666666666666666, "lp": -3.3594642405708632, "n": 6}, "ISO": {"acc": 0.16666666666666666, "lp": -4.228410204251607, "n": 6}, "RAND1K": {"acc": 0.16666666666666666, "lp": -4.851951266328494, "n": 6}, "SR_BOUND@0.5": {"acc": 0.16666666666666666, "lp": -5.366016800204913, "n": 6}, "SR_CB@0.5": {"acc": 0.0, "lp": -3.2158276041348777, "n": 6}, "TRUE": {"acc": 0.0, "lp": -3.0471675395965576, "n": 2}}, "rows": [{"FULL": [-6.481983184814453, 0], "nlook": 4, "n": 7714, "seed": 5004, "i": 4, "timing": {"FULL": 176.08554816246033, "ISO_encode": 166.40299773216248, "ISO": 1.3765714168548584, "RAND1K": 485.42644929885864, "SR_BOUND@0.5": 209.65496802330017, "SR_CB@0.5": 198.89788794517517}, "ISO": [-7.599103927612305, 0], "RAND1K": [-6.795278549194336, 0], "SR_BOUND@0.5_frac": 0.5, "SR_BOUND@0.5": [-0.21432766318321228, 1], "SR_CB@0.5_frac": 0.5, "SR_CB@0.5_selector": "SR_CB_ORACLE", "SR_CB@0.5": [-5.061773300170898, 0]}, {"FULL": [-2.478095054626465, 0], "nlook": 4, "n": 7647, "seed": 5012, "i": 12, "timing": {"FULL": 170.9496772289276, "ISO_encode": 147.83435201644897, "TRUE": 1759.327730178833, "ISO": 1.368478536605835, "RAND1K": 522.0652832984924, "SR_BOUND@0.5": 254.2316334247589, "SR_CB@0.5": 230.03711342811584}, "TRUE": [-2.478121280670166, 0], "ISO": [-4.497951507568359, 0], "RAND1K": [-6.656167984008789, 0], "SR_BOUND@0.5_frac": 0.5000653851183471, "SR_BOUND@0.5": [-3.4575674533843994, 0], "SR_CB@0.5_frac": 0.5000653851183471, "SR_CB@0.5_selector": "SR_CB_ORACLE", "SR_CB@0.5": [-1.6157143115997314, 0]}, {"FULL": [-0.13987822830677032, 1], "nlook": 4, "n": 7612, "seed": 5020, "i": 20, "timing": {"FULL": 165.60679125785828, "ISO_encode": 139.6352400779724, "ISO": 1.2929210662841797, "RAND1K": 438.5180096626282, "SR_BOUND@0.5": 189.98390078544617, "SR_CB@0.5": 200.3146071434021}, "ISO": [-3.1832401752471924, 0], "RAND1K": [-4.4070281982421875, 0], "SR_BOUND@0.5_frac": 0.5, "SR_BOUND@0.5": [-4.190014362335205, 0], "SR_CB@0.5_frac": 0.5, "SR_CB@0.5_selector": "SR_CB_ORACLE", "SR_CB@0.5": [-2.254563331604004, 0]}, {"FULL": [-4.611807346343994, 0], "nlook": 4, "n": 7580, "seed": 5028, "i": 28, "timing": {"FULL": 172.18470907211304, "ISO_encode": 150.4535768032074, "ISO": 1.612337589263916, "RAND1K": 531.7539217472076, "SR_BOUND@0.5": 213.84906792640686, "SR_CB@0.5": 226.05136251449585}, "ISO": [-2.2875404357910156, 0], "RAND1K": [-5.218828201293945, 0], "SR_BOUND@0.5_frac": 0.5, "SR_BOUND@0.5": [-4.347562789916992, 0], "SR_CB@0.5_frac": 0.5, "SR_CB@0.5_selector": "SR_CB_ORACLE", "SR_CB@0.5": [-2.145742893218994, 0]}, {"FULL": [-3.6162028312683105, 0], "nlook": 4, "n": 7688, "seed": 5036, "i": 36, "timing": {"FULL": 203.47103810310364, "ISO_encode": 167.33808374404907, "TRUE": 2042.6129157543182, "ISO": 1.695678949356079, "RAND1K": 507.91256880760193, "SR_BOUND@0.5": 220.67823028564453, "SR_CB@0.5": 239.9820168018341}, "TRUE": [-3.616213798522949, 0], "ISO": [-1.0121254920959473, 1], "RAND1K": [-0.440638929605484, 1], "SR_BOUND@0.5_frac": 0.5, "SR_BOUND@0.5": [-8.774247169494629, 0], "SR_CB@0.5_frac": 0.5, "SR_CB@0.5_selector": "SR_CB_ORACLE", "SR_CB@0.5": [-1.5555363893508911, 0]}, {"FULL": [-2.8288187980651855, 0], "nlook": 4, "n": 7686, "seed": 5044, "i": 44, "timing": {"FULL": 199.35418820381165, "ISO_encode": 175.7190136909485, "ISO": 1.5724530220031738, "RAND1K": 534.4257550239563, "SR_BOUND@0.5": 216.58991384506226, "SR_CB@0.5": 212.05502939224243}, "ISO": [-6.790499687194824, 0], "RAND1K": [-5.593765735626221, 0], "SR_BOUND@0.5_frac": 0.5, "SR_BOUND@0.5": [-11.212381362915039, 0], "SR_CB@0.5_frac": 0.5, "SR_CB@0.5_selector": "SR_CB_ORACLE", "SR_CB@0.5": [-6.661635398864746, 0]}], "timing": {"FULL": 181.27532533804575, "ISO": 1.4864067633946736, "ISO_encode": 157.8972106774648, "RAND1K": 503.3503313064575, "SR_BOUND@0.5": 217.4979523817698, "SR_CB@0.5": 217.88966953754425, "TRUE": 1900.9703229665756}}, "clean": {"agg": {"FULL": {"acc": 0.5, "lp": -2.0303769739548443, "n": 4}, "ISO": {"acc": 0.25, "lp": -3.471502274274826, "n": 4}, "RAND1K": {"acc": 0.5, "lp": -3.8246142589487135, "n": 4}, "SR_BOUND@0.5": {"acc": 0.25, "lp": -3.2536275051534176, "n": 4}, "SR_CB@0.5": {"acc": 0.5, "lp": -2.953500234754756, "n": 4}, "TRUE": {"acc": 0.0, "lp": -2.263486623764038, "n": 1}}, "rows": [{"FULL": [-0.0006717570940963924, 1], "nlook": 0, "n": 7517, "seed": 9004, "i": 4, "timing": {"FULL": 160.25542497634888, "ISO_encode": 137.20481753349304, "ISO": 1.3401072025299072, "RAND1K": 415.3580300807953, "SR_BOUND@0.5": 161.36904096603394, "SR_CB@0.5": 146.32297158241272}, "ISO": [-3.2003159523010254, 0], "RAND1K": [-0.009821543470025063, 1], "SR_BOUND@0.5_frac": 0.49993348410270055, "SR_BOUND@0.5": [-0.0461953729391098, 1], "SR_CB@0.5_frac": 0.49993348410270055, "SR_CB@0.5_selector": "SR_CB_ORACLE", "SR_CB@0.5": [-0.002313201315701008, 1]}, {"FULL": [-2.2634663581848145, 0], "nlook": 0, "n": 7719, "seed": 9012, "i": 12, "timing": {"FULL": 119.59649729728699, "ISO_encode": 136.17102599143982, "TRUE": 1332.02277469635, "ISO": 0.9282829761505127, "RAND1K": 308.9470193386078, "SR_BOUND@0.5": 145.93926429748535, "SR_CB@0.5": 156.92294025421143}, "TRUE": [-2.263486623764038, 0], "ISO": [-1.2528351545333862, 1], "RAND1K": [-2.0554866790771484, 1], "SR_BOUND@0.5_frac": 0.5000647752299521, "SR_BOUND@0.5": [-2.7344274520874023, 0], "SR_CB@0.5_frac": 0.5000647752299521, "SR_CB@0.5_selector": "SR_CB_ORACLE", "SR_CB@0.5": [-0.3026178181171417, 1]}, {"FULL": [-4.255866050720215, 0], "nlook": 0, "n": 7486, "seed": 9020, "i": 20, "timing": {"FULL": 117.22797966003418, "ISO_encode": 92.23563814163208, "ISO": 0.9673962593078613, "RAND1K": 333.6726176738739, "SR_BOUND@0.5": 133.1861379146576, "SR_CB@0.5": 163.4630036354065}, "ISO": [-6.2506561279296875, 0], "RAND1K": [-11.193071365356445, 0], "SR_BOUND@0.5_frac": 0.5, "SR_BOUND@0.5": [-6.105897903442383, 0], "SR_CB@0.5_frac": 0.5, "SR_CB@0.5_selector": "SR_CB_ORACLE", "SR_CB@0.5": [-7.036563396453857, 0]}, {"FULL": [-1.6015037298202515, 1], "nlook": 0, "n": 7715, "seed": 9028, "i": 28, "timing": {"FULL": 119.63357353210449, "ISO_encode": 125.80510926246643, "ISO": 1.1195666790008545, "RAND1K": 372.9980719089508, "SR_BOUND@0.5": 160.5278341770172, "SR_CB@0.5": 173.55057454109192}, "ISO": [-3.182201862335205, 0], "RAND1K": [-2.0400774478912354, 0], "SR_BOUND@0.5_frac": 0.5000648088139987, "SR_BOUND@0.5": [-4.127989292144775, 0], "SR_CB@0.5_frac": 0.5000648088139987, "SR_CB@0.5_selector": "SR_CB_ORACLE", "SR_CB@0.5": [-4.472506523132324, 0]}], "timing": {"FULL": 129.17836886644363, "ISO": 1.088838279247284, "ISO_encode": 122.85414773225784, "RAND1K": 357.74393475055695, "SR_BOUND@0.5": 150.25556933879852, "SR_CB@0.5": 160.06487250328064, "TRUE": 1332.02277469635}}}}
+```
+
+Two environment notes: pip was PEP-668 blocked, so dependencies live in `~/exp/venv` (torch 2.16.0+cpu, transformers 5.2.0); and the job had to run in fp32 on a larger machine — the 8 GB box was OOM-killed by the 8000-token KV caches, and a bf16 attempt failed the script's own `S=ALL` self-check (KV rel err 0.35/0.91 vs the 3e-2 assertion), while fp32 passed it at ~1e-6.
