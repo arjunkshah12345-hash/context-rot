@@ -1,0 +1,19 @@
+\begin{tabular}{llrrcc}
+\toprule
+Ctx & Method & Acc & $k/n$ & $p$ vs ISO & $p$ vs FULL\\
+\midrule
+near & FULL & 0.54 & 26/48 & 0.015 & --\\
+near & TRUE & 0.50 & 12/24 & 0.092 & 1\\
+near & ISO & 0.27 & 13/48 & -- & 0.015\\
+near & RAND1K & 0.44 & 21/48 & 0.077 & 0.38\\
+near & SR\_BOUND@50\% & 0.31 & 15/48 & 0.79 & 0.027\\
+near & SR\_CB@50\% & 0.46 & 22/48 & 0.064 & 0.39\\
+\midrule
+clean & FULL & 0.72 & 23/32 & 0.013 & --\\
+clean & TRUE & 0.50 & 8/16 & 0.29 & 1\\
+clean & ISO & 0.41 & 13/32 & -- & 0.013\\
+clean & RAND1K & 0.59 & 19/32 & 0.11 & 0.34\\
+clean & SR\_BOUND@50\% & 0.25 & 8/32 & 0.23 & 2.7e-04\\
+clean & SR\_CB@50\% & 0.47 & 15/32 & 0.77 & 0.057\\
+\bottomrule
+\end{tabular}
