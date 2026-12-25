@@ -16,7 +16,8 @@ import sys
 from math import comb
 
 ORDER = ["FULL", "TRUE", "ISO", "RAND1K", "KONLY", "VONLY",
-         "SR_RAND@0.5", "SR_BOUND@0.5", "SR_CB@0.5"]
+         "SR_RAND@0.5", "SR_BOUND@0.5", "SR_CB@0.5",
+         "ISO_POS", "PAD1K", "RAND250", "RAND4K"]
 
 
 def wilson(k: int, n: int, z: float = 1.96):
